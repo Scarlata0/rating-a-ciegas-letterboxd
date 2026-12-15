@@ -74,11 +74,11 @@ def patch_smali(path):
 
 
 def rewrite_zip(src, dst, replace):
-    """Copy src to dst without signature files, replacing/adding entries from `replace`
+    """Copy src to dst without v1 signature files (other META-INF entries are app resources), replacing/adding entries from `replace`
     (name -> local file). Keeps each entry's compression (resources.arsc stays stored)."""
     with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, "w") as zout:
         for info in zin.infolist():
-            if info.filename.startswith("META-INF/") or info.filename in replace:
+            if re.fullmatch(r"META-INF/([^/]+\.(SF|RSA|DSA|EC|MF)|SIG-[^/]+)", info.filename) or info.filename in replace:
                 continue
             zout.writestr(info, zin.read(info.filename), compress_type=info.compress_type)
         for name, path in replace.items():

@@ -1,0 +1,40 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "com.scarlata.ratingciegas"
+    compileSdk 35
+    defaultConfig {
+        applicationId "com.scarlata.ratingciegas.patcher"
+        minSdk 31
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Signed with the debug key unless you configure your own.
+            signingConfig signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets {
+        main {
+            java.srcDirs += ["../core/src/main/java"]
+            // The classes injected into Letterboxd, shared with android/patch.py.
+            assets.srcDirs += ["../../smali"]
+        }
+    }
+    packaging {
+        resources { excludes += ["META-INF/DEPENDENCIES", "META-INF/LICENSE*", "META-INF/NOTICE*"] }
+    }
+}
+
+dependencies {
+    implementation "org.smali:smali:2.5.2"
+    implementation "org.smali:baksmali:2.5.2"
+    implementation "com.android.tools.build:apksig:8.7.3"
+}
