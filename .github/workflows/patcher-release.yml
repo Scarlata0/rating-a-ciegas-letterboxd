@@ -1,0 +1,37 @@
+name: Patcher APK
+
+on:
+  push:
+    tags: ["patcher-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Build
+        working-directory: android/patcher
+        run: ./gradlew assembleRelease --no-daemon
+      - name: Rename
+        run: |
+          cp android/patcher/app/build/outputs/apk/release/app-release.apk rating-a-ciegas-patcher.apk
+          sha256sum rating-a-ciegas-patcher.apk | tee rating-a-ciegas-patcher.apk.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rating-a-ciegas-patcher
+          path: rating-a-ciegas-patcher.apk*
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes ""
+          gh release upload "$GITHUB_REF_NAME" rating-a-ciegas-patcher.apk rating-a-ciegas-patcher.apk.sha256 --clobber
