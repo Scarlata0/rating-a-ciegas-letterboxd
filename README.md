@@ -35,5 +35,8 @@ Store screenshots and promo images are generated with `node store/generate-image
 
 Instalación desde el código y empaquetado: igual que en la sección en inglés. Los textos de las fichas de tienda están en [store/LISTING.es.md](store/LISTING.es.md).
 
+## Android app
+The Letterboxd Android app can be patched with the same behaviour. See [android/README.md](android/README.md). / También para la app de Android: ver [android/README.md](android/README.md).
+
 ## License
 [MIT](LICENSE)
