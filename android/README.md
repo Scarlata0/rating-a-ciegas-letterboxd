@@ -42,3 +42,13 @@ La app de Android no admite extensiones, así que aquí hay un **parche que apli
 Tras parchearla, la sección de puntuaciones de cada película muestra un recuadro con **Mostrar puntuación** (botón verde) → **¿Seguro?** → **Sí, enséñamela**. Si la película ya está marcada como vista, o la registras en la ficha, la nota aparece sola.
 
 Los pasos son los mismos de arriba: saca las piezas con `adb`, ejecuta `patch.py`, desinstala la oficial e instala las piezas parcheadas con `adb install-multiple`. Google Play no actualizará la app parcheada; guarda tu clave `.jks` para poder actualizarla sin desinstalar.
+
+---
+
+# Patcher app (no computer needed) / App parcheadora (sin ordenador)
+
+`android/patcher/` is a small Android app that does the same on the phone: it reads the Letterboxd app you installed from Google Play, patches it, signs it with a key kept in the phone's Keystore, asks you to uninstall the official app, installs the patched one and then offers to uninstall itself. Every install and uninstall step shows Android's own confirmation; an app cannot do them silently. It contains no Letterboxd code.
+
+Build: open `android/patcher` in Android Studio, or run `./gradlew assembleRelease` with the Android SDK installed (`local.properties` → `sdk.dir=...`).
+
+`android/patcher/` es una app que hace lo mismo en el móvil: lee la Letterboxd instalada desde Play, la parchea, la firma con una clave guardada en el Keystore del móvil, pide desinstalar la oficial, instala la parcheada y al final ofrece borrarse a sí misma. Android pide confirmación en cada instalación y desinstalación.
