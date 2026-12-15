@@ -2,11 +2,11 @@ plugins { id "com.android.application" }
 
 android {
     namespace "com.scarlata.ratingciegas"
-    compileSdk 35
+    compileSdk 34
     defaultConfig {
         applicationId "com.scarlata.ratingciegas.patcher"
         minSdk 31
-        targetSdk 35
+        targetSdk 34
         versionCode 1
         versionName "1.0.0"
     }
