@@ -1,0 +1,66 @@
+{
+  "extName": {
+    "message": "Blind Rating for Letterboxd"
+  },
+  "extShortName": {
+    "message": "Blind Rating"
+  },
+  "extDescription": {
+    "message": "Hides the average rating of every film on Letterboxd until you log it or choose to see it, like a spoiler warning."
+  },
+  "gateLabel": {
+    "message": "Rating hidden"
+  },
+  "gateTitle": {
+    "message": "Rating hidden"
+  },
+  "gateText": {
+    "message": "Log the film to see it, or reveal it now if you don't mind knowing what everyone thinks."
+  },
+  "gateShow": {
+    "message": "Show rating"
+  },
+  "confirmTitle": {
+    "message": "Are you sure?"
+  },
+  "confirmText": {
+    "message": "The average rating can shape what you expect from the film. There's no going back."
+  },
+  "confirmYes": {
+    "message": "Yes, show me"
+  },
+  "confirmNo": {
+    "message": "Never mind"
+  },
+  "popupLead": {
+    "message": "Each film's rating stays hidden until you mark it as watched or choose to see it."
+  },
+  "optReviewStars": {
+    "message": "Also hide star ratings in reviews and friends' activity"
+  },
+  "optRemember": {
+    "message": "Remember films I revealed manually"
+  },
+  "relock": {
+    "message": "Hide revealed films again"
+  },
+  "revealedCount": {
+    "message": "Revealed: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "watchedCount": {
+    "message": "Watched films detected: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "disclaimer": {
+    "message": "Unofficial extension, not affiliated with Letterboxd."
+  }
+}

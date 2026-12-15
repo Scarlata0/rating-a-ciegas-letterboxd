@@ -1,0 +1,93 @@
+/* Rating a ciegas: se aplica antes de que la página se pinte, así la nota no llega a verse ni un instante. */
+
+/* Nota media y distribución de la barra lateral */
+html:not(.lbxr-unlocked) section.ratings-histogram-chart .rating-histogram,
+html:not(.lbxr-unlocked) .averagerating {
+  display: none !important;
+}
+
+/* Estrellas de otros usuarios en reseñas y actividad de amigos (opcional, activado por defecto) */
+html:not(.lbxr-unlocked):not(.lbxr-review-stars-ok) .attribution-block .inline-rating,
+html:not(.lbxr-unlocked):not(.lbxr-review-stars-ok) .film-detail .rating,
+html:not(.lbxr-unlocked):not(.lbxr-review-stars-ok) .film-detail-meta .rating,
+html:not(.lbxr-unlocked):not(.lbxr-review-stars-ok) .activity-from-friends .rating,
+html:not(.lbxr-unlocked):not(.lbxr-review-stars-ok) .activity-from-friends .inline-rating {
+  display: none !important;
+}
+
+html.lbxr-unlocked .lbxr-gate {
+  display: none !important;
+}
+
+/* Aviso tipo spoiler */
+.lbxr-gate {
+  margin: 12px 0 4px;
+  padding: 16px 14px;
+  border: 1px dashed #456;
+  border-radius: 4px;
+  background: #1c2228;
+  color: #9ab;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.lbxr-gate .lbxr-title {
+  margin: 0 0 6px;
+  color: #def;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.lbxr-gate .lbxr-text {
+  margin: 0 0 12px;
+}
+
+.lbxr-gate .lbxr-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.lbxr-gate button {
+  appearance: none;
+  border: 0;
+  border-radius: 3px;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+}
+
+.lbxr-gate .lbxr-primary {
+  background: #00ac1c;
+  color: #fff;
+}
+
+.lbxr-gate .lbxr-primary:hover {
+  background: #00c020;
+}
+
+.lbxr-gate .lbxr-secondary {
+  background: #456;
+  color: #def;
+}
+
+.lbxr-gate .lbxr-secondary:hover {
+  background: #567;
+}
+
+.lbxr-gate button:focus-visible {
+  outline: 2px solid #40bcf4;
+  outline-offset: 2px;
+}
+
+.lbxr-gate[data-step="ask"] .lbxr-confirm,
+.lbxr-gate[data-step="confirm"] .lbxr-ask {
+  display: none;
+}

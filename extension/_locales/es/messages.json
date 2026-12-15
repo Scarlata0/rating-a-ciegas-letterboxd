@@ -1,0 +1,66 @@
+{
+  "extName": {
+    "message": "Rating a ciegas para Letterboxd"
+  },
+  "extShortName": {
+    "message": "Rating a ciegas"
+  },
+  "extDescription": {
+    "message": "Oculta la nota media de cada película en Letterboxd hasta que la registres o decidas verla, como un aviso de spoiler."
+  },
+  "gateLabel": {
+    "message": "Puntuación oculta"
+  },
+  "gateTitle": {
+    "message": "Puntuación oculta"
+  },
+  "gateText": {
+    "message": "Registra la película para verla, o desvélala ahora si no te importa saber lo que opina la gente."
+  },
+  "gateShow": {
+    "message": "Mostrar puntuación"
+  },
+  "confirmTitle": {
+    "message": "¿Seguro?"
+  },
+  "confirmText": {
+    "message": "La nota media puede condicionar lo que esperas de la película. No hay vuelta atrás."
+  },
+  "confirmYes": {
+    "message": "Sí, enséñamela"
+  },
+  "confirmNo": {
+    "message": "Mejor no"
+  },
+  "popupLead": {
+    "message": "La nota de cada película queda oculta hasta que la marques como vista o aceptes verla."
+  },
+  "optReviewStars": {
+    "message": "Ocultar también las estrellas de las reseñas y de la actividad de amigos"
+  },
+  "optRemember": {
+    "message": "Recordar las películas que he desvelado a mano"
+  },
+  "relock": {
+    "message": "Volver a ocultar las desveladas"
+  },
+  "revealedCount": {
+    "message": "Desveladas: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "watchedCount": {
+    "message": "Películas vistas detectadas: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "disclaimer": {
+    "message": "Extensión no oficial, sin relación con Letterboxd."
+  }
+}

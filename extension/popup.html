@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Blind Rating</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1 data-i18n="extShortName"></h1>
+  <p class="lead" data-i18n="popupLead"></p>
+
+  <label class="opt">
+    <input type="checkbox" id="hideReviewStars">
+    <span data-i18n="optReviewStars"></span>
+  </label>
+
+  <label class="opt">
+    <input type="checkbox" id="rememberReveals">
+    <span data-i18n="optRemember"></span>
+  </label>
+
+  <div class="row">
+    <button type="button" id="relock" data-i18n="relock"></button>
+    <span id="count" class="muted"></span>
+  </div>
+
+  <p class="muted small" id="watchedCount"></p>
+  <p class="muted small" data-i18n="disclaimer"></p>
+  <script src="popup.js"></script>
+</body>
+</html>
