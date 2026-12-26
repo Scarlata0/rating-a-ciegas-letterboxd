@@ -1,5 +1,5 @@
-// Firefox package only (build.sh leaves it out of Chrome's): a fourth button in Letterboxd's panel, next to
-// Watch, Like and Watchlist, that opens the film in the Nuvio app through its nuvio:// links.
+// Firefox package only (build.sh leaves it out of Chrome's): a row in Letterboxd's panel, below Watch,
+// Like and Watchlist, that opens the film in the Nuvio app through its nuvio:// links.
 // Nuvio decides the profile: its links can't name one.
 (() => {
   "use strict";
@@ -15,32 +15,21 @@
     return /^\d+$/.test(tmdbId || "") ? `nuvio://tmdb/${type}/${tmdbId}` : null;
   }
 
-  // Drawn like Letterboxd's own icons: same line, same color.
-  function icon() {
-    const make = (name, attrs) => {
-      const node = document.createElementNS("http://www.w3.org/2000/svg", name);
-      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-      return node;
-    };
-    const svg = make("svg", { viewBox: "0 0 30 30", width: 30, height: 30, "aria-hidden": "true" });
-    svg.append(make("circle", { cx: 15, cy: 15, r: 14 }), make("path", { d: "M12 9.5v11l9-5.5z" }));
-    return svg;
-  }
-
   function addButton() {
     const row = document.querySelector("#userpanel .actions-row1");
-    if (!row || row.querySelector(".lbxr-nuvio")) return;
+    if (!row || document.querySelector("#userpanel .lbxr-nuvio")) return;
     const href = nuvioLink();
     if (!href) return;
+    // Letterboxd's own classes, so it looks like the rest of the panel's rows.
+    const item = document.createElement("li");
+    item.className = "lbxr-nuvio row-fill";
     const link = document.createElement("a");
-    link.className = "lbxr-nuvio";
+    link.className = "menuitem";
     link.href = href;
     link.title = api.i18n.getMessage("nuvioTitle");
-    const label = document.createElement("span");
-    label.textContent = "Go to Nuvio";
-    link.append(icon(), label);
-    row.append(link);
-    row.classList.add("lbxr-has-nuvio");
+    link.textContent = "Go to Nuvio";
+    item.append(link);
+    row.after(item);
   }
 
   // The panel arrives after the page, and the film's ids are at the end of it.

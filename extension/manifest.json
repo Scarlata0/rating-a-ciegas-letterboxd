@@ -36,8 +36,7 @@
         "https://letterboxd.com/film/*"
       ],
       "css": [
-        "content.css",
-        "nuvio.css"
+        "content.css"
       ],
       "js": [
         "parsers.js",
