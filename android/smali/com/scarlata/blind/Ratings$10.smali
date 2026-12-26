@@ -1,6 +1,6 @@
-.class Lcom/scarlata/blind/FilmAffinity$7;
+.class Lcom/scarlata/blind/Ratings$10;
 .super Ljava/lang/Object;
-.source "FilmAffinity.java"
+.source "Ratings.java"
 
 # interfaces
 .implements Landroid/view/View$OnClickListener;
@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/scarlata/blind/FilmAffinity;->render(Lcom/scarlata/blind/FilmAffinity$Film;Landroid/widget/LinearLayout;Lorg/json/JSONObject;Ljava/lang/String;)V
+    value = Lcom/scarlata/blind/Ratings;->draw(Lcom/scarlata/blind/Ratings$Film;Lcom/scarlata/blind/Ratings$Source;Landroid/widget/LinearLayout;Lorg/json/JSONObject;Ljava/lang/String;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -32,10 +32,10 @@
         }
     .end annotation
 
-    .line 301
-    iput-object p1, p0, Lcom/scarlata/blind/FilmAffinity$7;->val$c:Landroid/content/Context;
+    .line 510
+    iput-object p1, p0, Lcom/scarlata/blind/Ratings$10;->val$c:Landroid/content/Context;
 
-    iput-object p2, p0, Lcom/scarlata/blind/FilmAffinity$7;->val$url:Ljava/lang/String;
+    iput-object p2, p0, Lcom/scarlata/blind/Ratings$10;->val$url:Ljava/lang/String;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
@@ -47,15 +47,15 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 304
+    .line 513
     :try_start_0
-    iget-object p1, p0, Lcom/scarlata/blind/FilmAffinity$7;->val$c:Landroid/content/Context;
+    iget-object p1, p0, Lcom/scarlata/blind/Ratings$10;->val$c:Landroid/content/Context;
 
     new-instance v0, Landroid/content/Intent;
 
     const-string v1, "android.intent.action.VIEW"
 
-    iget-object p0, p0, Lcom/scarlata/blind/FilmAffinity$7;->val$url:Ljava/lang/String;
+    iget-object p0, p0, Lcom/scarlata/blind/Ratings$10;->val$url:Ljava/lang/String;
 
     invoke-static {p0}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
 

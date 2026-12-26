@@ -36,8 +36,9 @@ import java.util.*;
 /**
  * Patches the Letterboxd app installed on this phone:
  * reads its APKs, injects the "Rating a ciegas" box, signs the result with a key kept in the
- * Android Keystore, asks to uninstall the official app, installs the patched one and finally
- * offers to uninstall itself. Every install/uninstall step needs the user's confirmation.
+ * Android Keystore, asks to uninstall the installed app, installs the patched one and finally
+ * offers to uninstall itself. If the installed app was patched by this same patcher, its key is the
+ * same, so it's updated in place and the session is kept. Every install/uninstall step needs the user's confirmation.
  */
 public class MainActivity extends Activity {
     static final String LBX = "com.letterboxd.letterboxd";
@@ -129,7 +130,7 @@ public class MainActivity extends Activity {
 
     void refresh() {
         boolean haveSigned = new File(signedDir(), "base.apk").exists();
-        if (step == Step.START && haveSigned) step = isInstalled(LBX) ? Step.READY_TO_UNINSTALL : Step.READY_TO_INSTALL;
+        if (step == Step.START && haveSigned) step = afterPatching();
         switch (step) {
             case START:
                 if (!isInstalled(LBX)) {
@@ -143,8 +144,8 @@ public class MainActivity extends Activity {
                 break;
             case READY_TO_UNINSTALL:
             case WAITING_UNINSTALL:
-                show("Parche listo. La versión parcheada va firmada con otra clave, así que primero hay que desinstalar la oficial (tendrás que volver a iniciar sesión).",
-                        "Desinstalar la oficial", true);
+                show("Parche listo. La versión nueva va firmada con otra clave, así que primero hay que desinstalar la Letterboxd actual (tendrás que volver a iniciar sesión).",
+                        "Desinstalar la actual", true);
                 break;
             case READY_TO_INSTALL:
                 show("Ahora instala la versión parcheada. Si Android lo pide, permite instalar apps desde aquí.", "Instalar Letterboxd parcheada", true);
@@ -153,7 +154,7 @@ public class MainActivity extends Activity {
                 show("Instalando…", "Instalando…", false);
                 break;
             case DONE:
-                show("Listo. Abre Letterboxd e inicia sesión. Para que no se pierda el parche, desactiva las actualizaciones automáticas de Letterboxd en Google Play.\n\nYa puedes borrar esta app.",
+                show("Listo. Abre Letterboxd e inicia sesión. Para que no se pierda el parche, desactiva las actualizaciones automáticas de Letterboxd en Google Play.\n\nSi conservas esta app, la próxima vez que parchees no tendrás que desinstalar Letterboxd ni volver a iniciar sesión.",
                         "Borrar esta app", true);
                 break;
         }
@@ -232,17 +233,28 @@ public class MainActivity extends Activity {
                     }
                 }
                 append("Firmado. Piezas: " + Arrays.toString(signedDir().list()));
-                ui.post(() -> { step = Step.READY_TO_UNINSTALL; refresh(); });
+                ui.post(() -> { step = afterPatching(); refresh(); });
             } catch (Patcher.UnsupportedVersion e) {
-                if ("already patched".equals(e.getMessage())) {
-                    fail("Tu Letterboxd ya está parcheada. Para volver a parchearla (por ejemplo tras una actualización), instala antes la oficial desde Google Play.");
-                    return;
-                }
                 fail("Esta versión de Letterboxd todavía no es compatible (" + e.getMessage() + ").");
             } catch (Throwable e) {
                 fail("Error: " + e);
             }
         }).start();
+    }
+
+    /** An app signed with this patcher's key can be updated in place; any other must be uninstalled first. */
+    Step afterPatching() {
+        try {
+            android.content.pm.Signature[] installed = getPackageManager()
+                    .getPackageInfo(LBX, PackageManager.GET_SIGNING_CERTIFICATES).signingInfo.getApkContentsSigners();
+            byte[] ours = signingKey().getCertificate().getEncoded();
+            boolean same = installed.length == 1 && Arrays.equals(installed[0].toByteArray(), ours);
+            return same ? Step.READY_TO_INSTALL : Step.READY_TO_UNINSTALL;
+        } catch (PackageManager.NameNotFoundException e) {
+            return Step.READY_TO_INSTALL;
+        } catch (Exception e) {
+            return Step.READY_TO_UNINSTALL;
+        }
     }
 
     void fail(String msg) {

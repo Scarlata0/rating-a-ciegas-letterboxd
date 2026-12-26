@@ -1,11 +1,11 @@
-.class interface abstract Lcom/scarlata/blind/FilmAffinity$Result;
+.class interface abstract Lcom/scarlata/blind/Ratings$Result;
 .super Ljava/lang/Object;
-.source "FilmAffinity.java"
+.source "Ratings.java"
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingClass;
-    value = Lcom/scarlata/blind/FilmAffinity;
+    value = Lcom/scarlata/blind/Ratings;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -15,5 +15,5 @@
 
 
 # virtual methods
-.method public abstract got(Ljava/lang/String;Ljava/lang/String;)V
+.method public abstract got(Ljava/lang/String;)V
 .end method
