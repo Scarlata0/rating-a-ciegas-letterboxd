@@ -7,9 +7,12 @@ TMP=$(mktemp -d)
 mkdir -p dist "$TMP/chrome" "$TMP/firefox"
 cp -r extension/. "$TMP/chrome/"
 cp -r extension/. "$TMP/firefox/"
+rm "$TMP/chrome/nuvio.js"
 python3 - "$TMP/chrome/manifest.json" <<'PY'
 import json, sys
 p = sys.argv[1]; m = json.load(open(p)); m.pop("browser_specific_settings", None)
+for c in m["content_scripts"]:  # The Nuvio button is only for Firefox.
+    c["js"].remove("nuvio.js")
 json.dump(m, open(p, "w"), ensure_ascii=False, indent=2)
 PY
 rm -f "dist/rating-a-ciegas-chrome-$VERSION.zip" "dist/rating-a-ciegas-firefox-$VERSION.zip"
