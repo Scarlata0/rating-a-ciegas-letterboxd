@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 431
+    .line 488
     iput-object p1, p0, Lcom/scarlata/blind/Ratings$8;->val$done:[Z
 
     iput-object p2, p0, Lcom/scarlata/blind/Ratings$8;->val$web:Landroid/webkit/WebView;
@@ -51,7 +51,7 @@
 .method public run()V
     .locals 3
 
-    .line 433
+    .line 490
     iget-object v0, p0, Lcom/scarlata/blind/Ratings$8;->val$done:[Z
 
     const/4 v1, 0x0
@@ -65,15 +65,15 @@
     :cond_0
     const/4 v2, 0x1
 
-    .line 434
+    .line 491
     aput-boolean v2, v0, v1
 
-    .line 435
+    .line 492
     iget-object v0, p0, Lcom/scarlata/blind/Ratings$8;->val$web:Landroid/webkit/WebView;
 
     invoke-virtual {v0}, Landroid/webkit/WebView;->destroy()V
 
-    .line 436
+    .line 493
     iget-object p0, p0, Lcom/scarlata/blind/Ratings$8;->val$result:Lcom/scarlata/blind/Ratings$Result;
 
     const-string v0, "{}"

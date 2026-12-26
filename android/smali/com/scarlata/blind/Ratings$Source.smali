@@ -40,37 +40,37 @@
 .method constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;III)V
     .locals 0
 
-    .line 117
+    .line 118
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 118
+    .line 119
     iput-object p1, p0, Lcom/scarlata/blind/Ratings$Source;->key:Ljava/lang/String;
 
-    .line 119
+    .line 120
     iput-object p2, p0, Lcom/scarlata/blind/Ratings$Source;->name:Ljava/lang/String;
 
-    .line 120
+    .line 121
     iput-object p3, p0, Lcom/scarlata/blind/Ratings$Source;->property:Ljava/lang/String;
 
-    .line 121
+    .line 122
     iput-object p4, p0, Lcom/scarlata/blind/Ratings$Source;->idPattern:Ljava/lang/String;
 
-    .line 122
+    .line 123
     iput-object p5, p0, Lcom/scarlata/blind/Ratings$Source;->page:Ljava/lang/String;
 
-    .line 123
+    .line 124
     iput-object p6, p0, Lcom/scarlata/blind/Ratings$Source;->reader:Ljava/lang/String;
 
-    .line 124
+    .line 125
     iput-object p7, p0, Lcom/scarlata/blind/Ratings$Source;->search:Ljava/lang/String;
 
-    .line 125
+    .line 126
     iput p8, p0, Lcom/scarlata/blind/Ratings$Source;->badge:I
 
-    .line 126
+    .line 127
     iput p9, p0, Lcom/scarlata/blind/Ratings$Source;->badgeText:I
 
-    .line 127
+    .line 128
     iput p10, p0, Lcom/scarlata/blind/Ratings$Source;->star:I
 
     return-void
@@ -83,7 +83,7 @@
 
     if-eqz p2, :cond_1
 
-    .line 131
+    .line 132
     invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
 
     move-result v0

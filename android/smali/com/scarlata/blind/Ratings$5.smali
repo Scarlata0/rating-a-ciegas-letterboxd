@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 281
+    .line 284
     iput-object p1, p0, Lcom/scarlata/blind/Ratings$5;->val$film:Lcom/scarlata/blind/Ratings$Film;
 
     iput-object p2, p0, Lcom/scarlata/blind/Ratings$5;->val$source:Lcom/scarlata/blind/Ratings$Source;
@@ -57,7 +57,7 @@
 
     const/4 v0, 0x0
 
-    .line 287
+    .line 290
     :try_start_0
     iget-object v1, p0, Lcom/scarlata/blind/Ratings$5;->val$film:Lcom/scarlata/blind/Ratings$Film;
 
@@ -69,7 +69,7 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_1
 
-    .line 288
+    .line 291
     :try_start_1
     iget-object v2, p0, Lcom/scarlata/blind/Ratings$5;->val$source:Lcom/scarlata/blind/Ratings$Source;
 
@@ -85,19 +85,9 @@
 
     if-eqz v1, :cond_0
 
-    new-instance v2, Ljava/io/File;
+    iget-object v2, p0, Lcom/scarlata/blind/Ratings$5;->val$c:Landroid/content/Context;
 
-    iget-object v3, p0, Lcom/scarlata/blind/Ratings$5;->val$c:Landroid/content/Context;
-
-    invoke-virtual {v3}, Landroid/content/Context;->getCacheDir()Ljava/io/File;
-
-    move-result-object v3
-
-    const-string v4, "lbxr-imdb.tsv.gz"
-
-    invoke-direct {v2, v3, v4}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
-
-    invoke-static {v2, v1}, Lcom/scarlata/blind/Ratings;->imdbRating(Ljava/io/File;Ljava/lang/String;)Lorg/json/JSONObject;
+    invoke-static {v2, v1}, Lcom/scarlata/blind/Ratings;->access$500(Landroid/content/Context;Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object v2
     :try_end_1
@@ -137,9 +127,9 @@
     :cond_1
     const/4 v2, 0x0
 
-    .line 295
+    .line 298
     :goto_2
-    invoke-static {}, Lcom/scarlata/blind/Ratings;->access$900()Landroid/os/Handler;
+    invoke-static {}, Lcom/scarlata/blind/Ratings;->access$1000()Landroid/os/Handler;
 
     move-result-object v3
 

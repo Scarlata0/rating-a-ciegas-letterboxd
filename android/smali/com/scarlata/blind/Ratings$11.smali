@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 652
+    .line 709
     iput-object p1, p0, Lcom/scarlata/blind/Ratings$11;->val$scores:Ljava/util/List;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public run()V
     .locals 2
 
-    .line 653
+    .line 710
     iget-object p0, p0, Lcom/scarlata/blind/Ratings$11;->val$scores:Ljava/util/List;
 
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;

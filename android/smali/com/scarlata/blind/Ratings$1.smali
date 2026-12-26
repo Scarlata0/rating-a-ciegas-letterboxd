@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 170
+    .line 171
     iput-object p1, p0, Lcom/scarlata/blind/Ratings$1;->val$fragment:Ljava/lang/Object;
 
     iput-object p2, p0, Lcom/scarlata/blind/Ratings$1;->val$all:Landroid/widget/LinearLayout;
@@ -51,7 +51,7 @@
 .method public run()V
     .locals 2
 
-    .line 171
+    .line 172
     iget-object v0, p0, Lcom/scarlata/blind/Ratings$1;->val$fragment:Ljava/lang/Object;
 
     iget-object v1, p0, Lcom/scarlata/blind/Ratings$1;->val$all:Landroid/widget/LinearLayout;

@@ -42,7 +42,7 @@
         }
     .end annotation
 
-    .line 452
+    .line 509
     iput-object p1, p0, Lcom/scarlata/blind/Ratings$9$1;->this$0:Lcom/scarlata/blind/Ratings$9;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -63,7 +63,7 @@
         }
     .end annotation
 
-    .line 452
+    .line 509
     check-cast p1, Ljava/lang/String;
 
     invoke-virtual {p0, p1}, Lcom/scarlata/blind/Ratings$9$1;->onReceiveValue(Ljava/lang/String;)V
@@ -74,7 +74,7 @@
 .method public onReceiveValue(Ljava/lang/String;)V
     .locals 3
 
-    .line 454
+    .line 511
     iget-object v0, p0, Lcom/scarlata/blind/Ratings$9$1;->this$0:Lcom/scarlata/blind/Ratings$9;
 
     iget-object v0, v0, Lcom/scarlata/blind/Ratings$9;->val$done:[Z
@@ -87,7 +87,7 @@
 
     return-void
 
-    .line 455
+    .line 512
     :cond_0
     iget-object v0, p0, Lcom/scarlata/blind/Ratings$9$1;->this$0:Lcom/scarlata/blind/Ratings$9;
 
@@ -97,8 +97,8 @@
 
     aput-boolean v2, v0, v1
 
-    .line 456
-    invoke-static {}, Lcom/scarlata/blind/Ratings;->access$900()Landroid/os/Handler;
+    .line 513
+    invoke-static {}, Lcom/scarlata/blind/Ratings;->access$1000()Landroid/os/Handler;
 
     move-result-object v0
 
@@ -108,14 +108,14 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 457
+    .line 514
     iget-object v0, p0, Lcom/scarlata/blind/Ratings$9$1;->this$0:Lcom/scarlata/blind/Ratings$9;
 
     iget-object v0, v0, Lcom/scarlata/blind/Ratings$9;->val$web:Landroid/webkit/WebView;
 
     invoke-virtual {v0}, Landroid/webkit/WebView;->destroy()V
 
-    .line 458
+    .line 515
     iget-object p0, p0, Lcom/scarlata/blind/Ratings$9$1;->this$0:Lcom/scarlata/blind/Ratings$9;
 
     iget-object p0, p0, Lcom/scarlata/blind/Ratings$9;->val$result:Lcom/scarlata/blind/Ratings$Result;

@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 252
+    .line 253
     iput-object p1, p0, Lcom/scarlata/blind/Ratings$4;->val$picked:Ljava/util/Set;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -45,7 +45,7 @@
 
     if-eqz p3, :cond_0
 
-    .line 254
+    .line 255
     iget-object p0, p0, Lcom/scarlata/blind/Ratings$4;->val$picked:Ljava/util/Set;
 
     invoke-static {}, Lcom/scarlata/blind/Ratings;->access$400()[Lcom/scarlata/blind/Ratings$Source;
@@ -60,7 +60,7 @@
 
     goto :goto_0
 
-    .line 255
+    .line 256
     :cond_0
     iget-object p0, p0, Lcom/scarlata/blind/Ratings$4;->val$picked:Ljava/util/Set;
 

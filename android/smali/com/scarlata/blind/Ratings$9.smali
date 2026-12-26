@@ -32,7 +32,7 @@
 .method constructor <init>(Ljava/lang/String;[ZLjava/lang/String;Ljava/lang/Runnable;Landroid/webkit/WebView;Lcom/scarlata/blind/Ratings$Result;)V
     .locals 0
 
-    .line 443
+    .line 500
     iput-object p1, p0, Lcom/scarlata/blind/Ratings$9;->val$site:Ljava/lang/String;
 
     iput-object p2, p0, Lcom/scarlata/blind/Ratings$9;->val$done:[Z
@@ -55,7 +55,7 @@
 .method public onPageFinished(Landroid/webkit/WebView;Ljava/lang/String;)V
     .locals 1
 
-    .line 451
+    .line 508
     iget-object p2, p0, Lcom/scarlata/blind/Ratings$9;->val$done:[Z
 
     const/4 v0, 0x0
@@ -66,7 +66,7 @@
 
     return-void
 
-    .line 452
+    .line 509
     :cond_0
     iget-object p2, p0, Lcom/scarlata/blind/Ratings$9;->val$js:Ljava/lang/String;
 
@@ -82,7 +82,7 @@
 .method public shouldInterceptRequest(Landroid/webkit/WebView;Landroid/webkit/WebResourceRequest;)Landroid/webkit/WebResourceResponse;
     .locals 1
 
-    .line 445
+    .line 502
     invoke-interface {p2}, Landroid/webkit/WebResourceRequest;->getUrl()Landroid/net/Uri;
 
     move-result-object p1
@@ -93,7 +93,7 @@
 
     if-eqz p1, :cond_1
 
-    .line 446
+    .line 503
     iget-object p2, p0, Lcom/scarlata/blind/Ratings$9;->val$site:Ljava/lang/String;
 
     invoke-virtual {p1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -127,7 +127,7 @@
 
     goto :goto_0
 
-    .line 447
+    .line 504
     :cond_1
     new-instance p0, Landroid/webkit/WebResourceResponse;
 

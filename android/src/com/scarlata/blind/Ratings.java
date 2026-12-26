@@ -61,6 +61,7 @@ import java.util.zip.GZIPInputStream;
 public final class Ratings {
     private static final String TAG = "lbxr-ext";
     private static final String FA = "https://www.filmaffinity.com/es/";
+    private static final String IMDB_API = "https://api.graphql.imdb.com/";
     private static final String IMDB_RATINGS = "https://datasets.imdbws.com/title.ratings.tsv.gz";
     private static final long DAY = 86400000L;
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
@@ -244,7 +245,7 @@ public final class Ratings {
         String[] names = new String[SOURCES.length];
         boolean[] on = new boolean[SOURCES.length];
         for (int i = 0; i < SOURCES.length; i++) {
-            names[i] = SOURCES[i].name + (SOURCES[i].key.equals("imdb") ? " (descarga 9 MB por semana)" : "");
+            names[i] = SOURCES[i].name;
             on[i] = picked.contains(SOURCES[i].key);
         }
         new AlertDialog.Builder(c, android.R.style.Theme_DeviceDefault_Dialog_Alert)
@@ -271,7 +272,9 @@ public final class Ratings {
         final Context c = box.getContext();
         try {
             JSONObject hit = new JSONObject(cache(c).getString(film.key + ":" + source.key, "{}"));
-            if (System.currentTimeMillis() - hit.optLong("at") < (hit.has("scores") ? 7 * DAY : DAY)) {
+            // IMDb without its chart came from the fallback file: try again sooner.
+            boolean complete = hit.has("scores") && (hit.has("bars") || !source.key.equals("imdb"));
+            if (System.currentTimeMillis() - hit.optLong("at") < (complete ? 7 * DAY : DAY)) {
                 render(film, source, box, hit, null);
                 return;
             }
@@ -285,7 +288,7 @@ public final class Ratings {
                 Exception error = null;
                 try {
                     id = film.idOn(source);
-                    if (source.key.equals("imdb") && id != null) imdb = imdbRating(new File(c.getCacheDir(), "lbxr-imdb.tsv.gz"), id);
+                    if (source.key.equals("imdb") && id != null) imdb = imdbRating(c, id);
                 } catch (Exception e) {
                     error = e;
                 }
@@ -337,12 +340,67 @@ public final class Ratings {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
         c.setConnectTimeout(10000);
         c.setReadTimeout(20000);
-        c.setRequestProperty("User-Agent", "RatingACiegas/1.2 (Android)");
+        c.setRequestProperty("User-Agent", "RatingACiegas/1.3 (Android)");
         return c;
     }
 
-    /** IMDb publishes every rating in one daily file (about 9 MB), which is kept for a week. */
-    static synchronized JSONObject imdbRating(File file, String id) throws Exception {
+    private static JSONObject imdbRating(Context c, String id) throws Exception {
+        try {
+            return imdbFromApi(id);
+        } catch (Exception e) {
+            return imdbFromFile(new File(c.getCacheDir(), "lbxr-imdb.tsv.gz"), id);
+        }
+    }
+
+    /**
+     * Average, votes and chart of one title. Null when it has no rating.
+     * IMDb only allows limited, private and non-commercial use of this API.
+     */
+    static JSONObject imdbFromApi(String id) throws Exception {
+        String query = "query ($id: ID!) { title(id: $id) { ratingsSummary { aggregateRating voteCount } "
+                + "aggregateRatingsBreakdown { histogram { histogramValues { rating voteCount } } } } }";
+        JSONObject body = new JSONObject().put("query", query).put("variables", new JSONObject().put("id", id));
+        HttpURLConnection c = open(IMDB_API);
+        try {
+            c.setDoOutput(true);
+            c.setRequestProperty("Content-Type", "application/json");
+            c.setRequestProperty("x-imdb-client-name", "blind-rating-for-letterboxd");
+            try (OutputStream out = c.getOutputStream()) {
+                out.write(body.toString().getBytes("UTF-8"));
+            }
+            JSONObject title;
+            try (InputStream in = c.getInputStream(); Scanner s = new Scanner(in, "UTF-8").useDelimiter("\\A")) {
+                title = new JSONObject(s.next()).getJSONObject("data").getJSONObject("title");
+            }
+            JSONObject summary = title.optJSONObject("ratingsSummary");
+            double avg = summary == null ? 0 : summary.optDouble("aggregateRating", 0);
+            if (!(avg > 0)) return null;
+            JSONObject rating = imdbScore(avg, summary.optInt("voteCount"));
+            JSONObject breakdown = title.optJSONObject("aggregateRatingsBreakdown");
+            JSONObject histogram = breakdown == null ? null : breakdown.optJSONObject("histogram");
+            JSONArray values = histogram == null ? null : histogram.optJSONArray("histogramValues");
+            if (values != null && values.length() > 0) {
+                int[] votes = new int[10];
+                for (int i = 0; i < values.length(); i++) {
+                    int score = values.getJSONObject(i).getInt("rating");
+                    if (score >= 1 && score <= 10) votes[score - 1] = values.getJSONObject(i).getInt("voteCount");
+                }
+                JSONArray bars = new JSONArray();
+                for (int v : votes) bars.put(v);
+                rating.put("bars", bars);
+            }
+            return rating;
+        } finally {
+            c.disconnect();
+        }
+    }
+
+    private static JSONObject imdbScore(double avg, int votes) throws JSONException {
+        return new JSONObject().put("scores", new JSONArray().put(new JSONObject().put("value", avg).put("max", 10))).put("votes", votes);
+    }
+
+    /** Fallback without a chart. IMDb publishes every rating in one daily file (about 9 MB), which is kept for a week. */
+    static synchronized JSONObject imdbFromFile(File file, String id) throws Exception {
         if (System.currentTimeMillis() - file.lastModified() > 7 * DAY) {
             File part = new File(file.getPath() + ".part");
             HttpURLConnection c = open(IMDB_RATINGS);
@@ -363,8 +421,7 @@ public final class Ratings {
             for (String line; (line = r.readLine()) != null; ) {
                 if (!line.startsWith(wanted)) continue;
                 String[] f = line.split("\t");
-                JSONObject score = new JSONObject().put("value", Double.parseDouble(f[1])).put("max", 10);
-                return new JSONObject().put("scores", new JSONArray().put(score)).put("votes", Integer.parseInt(f[2]));
+                return imdbScore(Double.parseDouble(f[1]), Integer.parseInt(f[2]));
             }
             return null;
         } catch (IOException e) {

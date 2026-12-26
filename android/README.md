@@ -4,7 +4,7 @@ The Letterboxd Android app cannot load browser extensions, so this folder holds 
 
 After patching, the ratings section of every film page shows a box with **Show rating** (green button) → **Are you sure?** → **Yes, show me**, like the browser extension. If the film is already marked as watched, or you log it while on the page, the rating appears on its own.
 
-Once the rating is visible, a FilmAffinity block appears below it (average, votes and 1–10 chart). Tap **⚙ Notas de otras webs** under it to add IMDb, Rotten Tomatoes or Metacritic, or to turn FilmAffinity off. Press a block to see its score out of 5; tap its badge to open the film on that site. The film is looked up on Wikidata and its page read in an off-screen WebView; IMDb's rating comes from its [public daily file](https://developer.imdb.com/non-commercial-datasets/) (about 9 MB, downloaded once a week, no chart). Nothing is requested while the rating is hidden.
+Once the rating is visible, a FilmAffinity block appears below it (average, votes and 1–10 chart). Tap **⚙ Notas de otras webs** under it to add IMDb, Rotten Tomatoes or Metacritic, or to turn FilmAffinity off. Press a block to see its score out of 5; tap its badge to open the film on that site. The film is looked up on Wikidata and its page read in an off-screen WebView; IMDb's average, votes and chart come from its API; if that fails, average and votes come from its [public daily file](https://developer.imdb.com/non-commercial-datasets/) (about 9 MB, kept for a week). Nothing is requested while the rating is hidden.
 
 Made for Letterboxd 3.6.13 (Android 12+). Other versions may need changes; the script stops with a clear message if the code it hooks has changed.
 
@@ -44,7 +44,7 @@ La app de Android no admite extensiones, así que aquí hay un **parche que apli
 
 Tras parchearla, la sección de puntuaciones de cada película muestra un recuadro con **Mostrar puntuación** (botón verde) → **¿Seguro?** → **Sí, enséñamela**. Si la película ya está marcada como vista, o la registras en la ficha, la nota aparece sola.
 
-Con la nota ya visible, debajo sale un bloque de FilmAffinity (media, votos y gráfica del 1 al 10). En **⚙ Notas de otras webs**, justo debajo, puedes añadir IMDb (media y votos, sin gráfica; descarga unos 9 MB por semana), Rotten Tomatoes y Metacritic, o quitar FilmAffinity. Al presionar un bloque, la nota pasa a ser sobre 5; al tocar su etiqueta se abre la ficha en esa web. Mientras la nota está oculta no se consulta nada.
+Con la nota ya visible, debajo sale un bloque de FilmAffinity (media, votos y gráfica del 1 al 10). En **⚙ Notas de otras webs**, justo debajo, puedes añadir IMDb (también con gráfica), Rotten Tomatoes y Metacritic, o quitar FilmAffinity. Al presionar un bloque, la nota pasa a ser sobre 5; al tocar su etiqueta se abre la ficha en esa web. Mientras la nota está oculta no se consulta nada.
 
 Los pasos son los mismos de arriba: saca las piezas con `adb`, ejecuta `patch.py`, desinstala la oficial e instala las piezas parcheadas con `adb install-multiple`. Google Play no actualizará la app parcheada; guarda tu clave `.jks` para poder actualizarla sin desinstalar.
 
