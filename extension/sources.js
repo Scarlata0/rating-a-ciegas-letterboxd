@@ -160,6 +160,9 @@
     );
   }
 
+  const votes = (n) => el("span", "lbxr-ext-votes", t("extVotes", n.toLocaleString(lang, { useGrouping: "always" })));
+  const stars = (n) => el("span", `lbxr-ext-stars lbxr-ext-stars-${n}`, ...Array.from({ length: n }, () => el("i")));
+
   function track({ value, max }) {
     const bar = el("i", "lbxr-ext-track");
     bar.style.setProperty("--w", `${(value / max) * 100}%`);
@@ -187,9 +190,7 @@
     badge.href = id ? link(id) : search(encodeURIComponent(pageFilm().titles[0] || ""));
     badge.target = "_blank";
     badge.rel = "noopener noreferrer";
-    const votes = status === "ok" && data.votes ? t("extVotes", data.votes.toLocaleString(lang, { useGrouping: "always" })) : null;
-    const box = el("section", `section lbxr-ext lbxr-ext-${source}`,
-      el("header", "lbxr-ext-header", badge, votes && el("span", "lbxr-ext-votes", votes)));
+    const box = el("section", `section lbxr-ext lbxr-box lbxr-ext-${source}`, badge);
 
     if (status !== "ok") {
       const key = { loading: "extLoading", none: "extNone", error: "extError", permission: "extPermission" }[status];
@@ -200,22 +201,56 @@
       ])));
     } else {
       box.append(el("div", "lbxr-ext-body",
-        el("span", "lbxr-ext-star", "★"),
+        stars(1),
         data.histogram ? chart(data.histogram, name) : track(data.scores[0]),
-        el("div", "lbxr-ext-score", scoreText(data.scores[0]), el("span", "lbxr-ext-star", "★★★★★"))));
+        scoreText(data.scores[0]),
+        data.votes ? votes(data.votes) : null,
+        stars(5)));
     }
     return box;
   }
+
+  // Gives Letterboxd's own chart the same box, label and vote count.
+  function frameLetterboxd() {
+    const box = document.querySelector("section.ratings-histogram-chart .rating-histogram");
+    const layout = box && box.querySelector(".layout");
+    if (!layout || box.querySelector(".lbxr-ext-name") || !document.documentElement.classList.contains("lbxr-unlocked")) return;
+    box.classList.add("lbxr-box");
+    box.prepend(el("span", "lbxr-ext-name", "Letterboxd"));
+    // "Weighted average of 4.45 based on 362,947 ratings"
+    const average = layout.querySelector(".averagerating");
+    const tip = average ? average.dataset.originalTitle || average.title || "" : "";
+    const count = tip.match(/([\d.,]+)\s+rating/);
+    if (count) layout.append(votes(Number(count[1].replace(/\D/g, ""))));
+    fit(box);
+  }
+
+  // The label sits over the lowest scores, whose bars are usually short. If one would reach it, the chart goes down.
+  function fit(box) {
+    const label = box.querySelector(".lbxr-ext-name").getBoundingClientRect();
+    box.style.setProperty("--head", "0px");
+    let head = 0;
+    for (const bar of box.querySelectorAll(".lbxr-ext-bar, .barcolumn > .bar")) {
+      const r = bar.getBoundingClientRect();
+      if (r.left < label.right + 4) head = Math.max(head, label.bottom + 4 - r.top);
+    }
+    box.style.setProperty("--head", `${Math.ceil(head)}px`);
+  }
+  addEventListener("resize", () => document.querySelectorAll(".lbxr-box").forEach(fit));
 
   function render() {
     const anchor = document.querySelector("section.ratings-histogram-chart");
     if (!anchor) return;
     document.querySelector(".lbxr-ext-all")?.remove();
-    if (shown.length) anchor.after(el("div", "lbxr-ext-all", ...shown.filter((s) => states[s]).map(block)));
+    if (!shown.length) return;
+    const all = el("div", "lbxr-ext-all", ...shown.filter((s) => states[s]).map(block));
+    anchor.after(all);
+    all.querySelectorAll(".lbxr-box").forEach(fit);
   }
 
   // Called often (on every page change), so it does nothing unless there's something new.
   function update(sources) {
+    frameLetterboxd();
     const wanted = Object.keys(SOURCES).filter((s) => sources.includes(s));
     // The IMDb link sits below the header, so wait until the whole page has been parsed.
     if (document.readyState === "loading" || !document.querySelector("section.ratings-histogram-chart")) return;

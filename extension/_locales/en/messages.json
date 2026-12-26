@@ -122,6 +122,6 @@
     "message": "Allow reading these sites"
   },
   "imdbCredit": {
-    "message": "IMDb ratings: Information courtesy of IMDb (https://www.imdb.com). Used with permission."
+    "message": "IMDb ratings come from its API, with no agreement with IMDb. When it does not answer, they come from its public dataset: Information courtesy of IMDb (https://www.imdb.com). Used with permission."
   }
 }

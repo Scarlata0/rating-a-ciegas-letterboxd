@@ -1,0 +1,29 @@
+name: Extension packages
+
+# Merging a new version in extension/manifest.json into main publishes both packages as the release v<version>.
+on:
+  push:
+    branches: [main]
+    paths: ["extension/**", "build.sh", ".github/workflows/extension-release.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: ./build.sh
+      - name: Publish release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(python3 -c "import json;print(json.load(open('extension/manifest.json'))['version'])")
+          if gh release view "v$VERSION" >/dev/null 2>&1; then echo "v$VERSION is already published"; exit 0; fi
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "Extensión $VERSION" --latest=false \
+            --notes "Paquetes de la extensión para Firefox y Chrome. En Firefox se instala desde https://addons.mozilla.org/firefox/addon/blind-rating-for-letterboxd/. En Chrome, descomprime el zip y cárgalo en chrome://extensions con el modo de desarrollador." \
+            dist/*.zip

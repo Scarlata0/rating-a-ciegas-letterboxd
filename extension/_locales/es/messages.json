@@ -122,6 +122,6 @@
     "message": "Dar permiso para leer estas webs"
   },
   "imdbCredit": {
-    "message": "Notas de IMDb: Information courtesy of IMDb (https://www.imdb.com). Used with permission."
+    "message": "Las notas de IMDb vienen de su API, sin acuerdo con IMDb. Si no responde, vienen de su fichero público: Information courtesy of IMDb (https://www.imdb.com). Used with permission."
   }
 }

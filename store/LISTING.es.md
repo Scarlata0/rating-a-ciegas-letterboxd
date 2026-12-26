@@ -5,8 +5,8 @@ Todo lo que hay que copiar y pegar al subir la extensión. Imágenes en `images/
 ## Paquetes
 | Tienda | Archivo |
 |---|---|
-| Chrome Web Store | `dist/rating-a-ciegas-chrome-1.3.2.zip` |
-| Firefox Add-ons (AMO) | `dist/rating-a-ciegas-firefox-1.3.2.zip` |
+| Chrome Web Store | `dist/rating-a-ciegas-chrome-1.4.0.zip` |
+| Firefox Add-ons (AMO) | `dist/rating-a-ciegas-firefox-1.4.0.zip` |
 
 El nombre, la descripción corta y los textos de la extensión salen solos en español o inglés según el idioma del navegador (`_locales/`).
 
@@ -38,7 +38,7 @@ Opciones
 Privacidad
 El autor no recibe ningún dato. Para mostrar las notas de otras webs, la extensión consulta la película desbloqueada en Wikidata y en las webs que elijas, sin cookies; puedes desactivarlas todas.
 
-Notas de IMDb: Information courtesy of IMDb (https://www.imdb.com). Used with permission.
+Las notas de IMDb vienen de su API, sin acuerdo con IMDb. Si no responde, vienen de su fichero público: Information courtesy of IMDb (https://www.imdb.com). Used with permission.
 
 Extensión no oficial, sin relación con Letterboxd, FilmAffinity, IMDb, Rotten Tomatoes ni Metacritic.
 ```
@@ -61,7 +61,7 @@ Options
 Privacy
 The author receives no data. To show other sites' ratings, the extension looks up the unlocked film on Wikidata and the sites you choose, without cookies; you can turn them all off.
 
-IMDb ratings: Information courtesy of IMDb (https://www.imdb.com). Used with permission.
+IMDb ratings come from its API, with no agreement with IMDb. When it does not answer, they come from its public dataset: Information courtesy of IMDb (https://www.imdb.com). Used with permission.
 
 Unofficial extension, not affiliated with Letterboxd, FilmAffinity, IMDb, Rotten Tomatoes or Metacritic.
 ```
@@ -71,7 +71,7 @@ Unofficial extension, not affiliated with Letterboxd, FilmAffinity, IMDb, Rotten
 ## Chrome Web Store (chrome.google.com/webstore/devconsole)
 Hace falta una cuenta de desarrollador (pago único de 5 USD, lo haces tú).
 
-**Pestaña Paquete:** sube `rating-a-ciegas-chrome-1.3.2.zip`.
+**Pestaña Paquete:** sube `rating-a-ciegas-chrome-1.4.0.zip`.
 
 **Ficha de Play Store → Store listing**
 - Categoría: Entretenimiento (Entertainment). Alternativa: Herramientas de búsqueda / Funcionales.
@@ -99,7 +99,7 @@ Hace falta una cuenta de desarrollador (pago único de 5 USD, lo haces tú).
 ## Firefox Add-ons (addons.mozilla.org/developers)
 Cuenta gratuita de Firefox. Si ya subiste antes una versión «sin listar» con el mismo id (`rating-a-ciegas@scarlata`), sube esta como **nueva versión** de ese mismo complemento y cambia la visibilidad a «En este sitio».
 
-1. **Submit a New Add-on** → «En este sitio» (listado) → sube `rating-a-ciegas-firefox-1.3.2.zip`.
+1. **Submit a New Add-on** → «En este sitio» (listado) → sube `rating-a-ciegas-firefox-1.4.0.zip`.
 2. Compatibilidad: Firefox y Firefox para Android.
 3. ¿Código fuente? **No** hace falta: el código no está minificado ni compilado.
 4. Ficha:
