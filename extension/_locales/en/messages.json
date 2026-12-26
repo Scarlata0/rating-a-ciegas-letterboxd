@@ -61,6 +61,32 @@
     }
   },
   "disclaimer": {
-    "message": "Unofficial extension, not affiliated with Letterboxd."
+    "message": "Unofficial extension, not affiliated with Letterboxd or FilmAffinity."
+  },
+  "faVotes": {
+    "message": "$N$ votes",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "faLoading": {
+    "message": "Looking up the rating…"
+  },
+  "faNone": {
+    "message": "No rating on FilmAffinity."
+  },
+  "faError": {
+    "message": "Couldn't read FilmAffinity. Open it from the link above."
+  },
+  "faChart": {
+    "message": "FilmAffinity vote distribution, from 1 to 10"
+  },
+  "optFilmAffinity": {
+    "message": "Also show the FilmAffinity rating (hidden until the Letterboxd one unlocks)"
+  },
+  "faGrant": {
+    "message": "Allow access to FilmAffinity"
   }
 }

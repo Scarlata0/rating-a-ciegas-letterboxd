@@ -61,6 +61,32 @@
     }
   },
   "disclaimer": {
-    "message": "Extensión no oficial, sin relación con Letterboxd."
+    "message": "Extensión no oficial, sin relación con Letterboxd ni con FilmAffinity."
+  },
+  "faVotes": {
+    "message": "$N$ votos",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "faLoading": {
+    "message": "Buscando la nota…"
+  },
+  "faNone": {
+    "message": "Sin nota en FilmAffinity."
+  },
+  "faError": {
+    "message": "No se pudo leer FilmAffinity. Ábrela desde el enlace de arriba."
+  },
+  "faChart": {
+    "message": "Distribución de votos en FilmAffinity, del 1 al 10"
+  },
+  "optFilmAffinity": {
+    "message": "Mostrar también la nota de FilmAffinity (oculta hasta que se desbloquee la de Letterboxd)"
+  },
+  "faGrant": {
+    "message": "Permitir acceso a FilmAffinity"
   }
 }
