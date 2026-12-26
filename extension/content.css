@@ -105,9 +105,17 @@ html:not(.lbxr-unlocked) .lbxr-ext-all {
   font-size: 13px;
 }
 
-/* Letterboxd leaves no margin above the first section of a group */
+/* Letterboxd's own rules remove the margin of the first section in a group, and win over ours.
+   The container sets the spacing instead. */
+.lbxr-ext-all {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-top: 32px;
+}
+
 .lbxr-ext-all > .lbxr-ext {
-  margin-top: 32px;
+  margin: 0 !important;
 }
 
 .lbxr-ext-imdb {

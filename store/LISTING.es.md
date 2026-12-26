@@ -5,8 +5,8 @@ Todo lo que hay que copiar y pegar al subir la extensión. Imágenes en `images/
 ## Paquetes
 | Tienda | Archivo |
 |---|---|
-| Chrome Web Store | `dist/rating-a-ciegas-chrome-1.3.0.zip` |
-| Firefox Add-ons (AMO) | `dist/rating-a-ciegas-firefox-1.3.0.zip` |
+| Chrome Web Store | `dist/rating-a-ciegas-chrome-1.3.1.zip` |
+| Firefox Add-ons (AMO) | `dist/rating-a-ciegas-firefox-1.3.1.zip` |
 
 El nombre, la descripción corta y los textos de la extensión salen solos en español o inglés según el idioma del navegador (`_locales/`).
 
@@ -71,7 +71,7 @@ Unofficial extension, not affiliated with Letterboxd, FilmAffinity, IMDb, Rotten
 ## Chrome Web Store (chrome.google.com/webstore/devconsole)
 Hace falta una cuenta de desarrollador (pago único de 5 USD, lo haces tú).
 
-**Pestaña Paquete:** sube `rating-a-ciegas-chrome-1.3.0.zip`.
+**Pestaña Paquete:** sube `rating-a-ciegas-chrome-1.3.1.zip`.
 
 **Ficha de Play Store → Store listing**
 - Categoría: Entretenimiento (Entertainment). Alternativa: Herramientas de búsqueda / Funcionales.
@@ -100,7 +100,7 @@ Hace falta una cuenta de desarrollador (pago único de 5 USD, lo haces tú).
 ## Firefox Add-ons (addons.mozilla.org/developers)
 Cuenta gratuita de Firefox. Si ya subiste antes una versión «sin listar» con el mismo id (`rating-a-ciegas@scarlata`), sube esta como **nueva versión** de ese mismo complemento y cambia la visibilidad a «En este sitio».
 
-1. **Submit a New Add-on** → «En este sitio» (listado) → sube `rating-a-ciegas-firefox-1.3.0.zip`.
+1. **Submit a New Add-on** → «En este sitio» (listado) → sube `rating-a-ciegas-firefox-1.3.1.zip`.
 2. Compatibilidad: Firefox y Firefox para Android.
 3. ¿Código fuente? **No** hace falta: el código no está minificado ni compilado.
 4. Ficha:
