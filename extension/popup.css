@@ -6,6 +6,11 @@ h1 { margin: 0 0 4px; color: #fff; font-size: 15px; }
 .row { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
 button { border: 0; border-radius: 3px; padding: 6px 10px; background: #456; color: #def; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
 button:hover { background: #567; }
+button[hidden] { display: none; }
 button:disabled { opacity: .5; cursor: default; }
 .muted { color: #678; }
 .small { font-size: 11px; margin: 10px 0 0; }
+fieldset { margin: 4px 0 12px; padding: 10px 0 0; border: 0; border-top: 1px solid #2c3440; }
+legend { padding: 0 8px 0 0; color: #fff; font-weight: 600; }
+fieldset .small { margin: 0 0 10px; }
+.opt small { display: block; }

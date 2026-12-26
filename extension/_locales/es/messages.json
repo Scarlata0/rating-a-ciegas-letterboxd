@@ -61,6 +61,67 @@
     }
   },
   "disclaimer": {
-    "message": "Extensión no oficial, sin relación con Letterboxd."
+    "message": "Extensión no oficial, sin relación con Letterboxd ni con las webs de las que muestra notas."
+  },
+  "extVotes": {
+    "message": "$N$ votos",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "extLoading": {
+    "message": "Buscando la nota…"
+  },
+  "extNone": {
+    "message": "Sin nota en $N$.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "extError": {
+    "message": "No se pudo leer $N$. Ábrela desde el enlace de arriba.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "extPermission": {
+    "message": "Falta el permiso para leer $N$. Dáselo desde el icono de la extensión.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "extChart": {
+    "message": "Distribución de votos en $N$, del 1 al 10",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "extUserScore": {
+    "message": "Usuarios"
+  },
+  "optSources": {
+    "message": "Notas de otras webs"
+  },
+  "optSourcesHelp": {
+    "message": "Salen debajo de la de Letterboxd cuando se desbloquea. Pasa el ratón por encima para verlas sobre 5."
+  },
+  "optImdbHelp": {
+    "message": "Descarga una vez por semana el archivo público de notas de IMDb (unos 9 MB). No incluye gráfica."
+  },
+  "grantAccess": {
+    "message": "Dar permiso para leer estas webs"
+  },
+  "imdbCredit": {
+    "message": "Notas de IMDb: Information courtesy of IMDb (https://www.imdb.com). Used with permission."
   }
 }

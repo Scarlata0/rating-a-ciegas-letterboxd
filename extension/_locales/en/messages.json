@@ -61,6 +61,67 @@
     }
   },
   "disclaimer": {
-    "message": "Unofficial extension, not affiliated with Letterboxd."
+    "message": "Unofficial extension, not affiliated with Letterboxd or the sites whose ratings it shows."
+  },
+  "extVotes": {
+    "message": "$N$ votes",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "extLoading": {
+    "message": "Looking up the rating…"
+  },
+  "extNone": {
+    "message": "No rating on $N$.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "extError": {
+    "message": "Couldn't read $N$. Open it from the link above.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "extPermission": {
+    "message": "Access to $N$ hasn't been allowed. Allow it from the extension's icon.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "extChart": {
+    "message": "$N$ vote distribution, from 1 to 10",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "extUserScore": {
+    "message": "Users"
+  },
+  "optSources": {
+    "message": "Ratings from other sites"
+  },
+  "optSourcesHelp": {
+    "message": "Shown below the Letterboxd one once it unlocks. Hover them to see them out of 5."
+  },
+  "optImdbHelp": {
+    "message": "Downloads IMDb's public ratings file once a week (about 9 MB). It has no chart."
+  },
+  "grantAccess": {
+    "message": "Allow reading these sites"
+  },
+  "imdbCredit": {
+    "message": "IMDb ratings: Information courtesy of IMDb (https://www.imdb.com). Used with permission."
   }
 }

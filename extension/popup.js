@@ -1,5 +1,14 @@
 const api = typeof browser !== "undefined" ? browser : chrome;
-const DEFAULT_SETTINGS = { hideReviewStars: true, rememberReveals: false };
+const DEFAULT_SETTINGS = { hideReviewStars: true, rememberReveals: false, sources: ["filmaffinity"] };
+const SITES = {
+  filmaffinity: ["https://*.filmaffinity.com/*", "https://query.wikidata.org/*"],
+  imdb: ["https://datasets.imdbws.com/*"],
+  rottentomatoes: ["https://*.rottentomatoes.com/*", "https://query.wikidata.org/*"],
+  metacritic: ["https://*.metacritic.com/*", "https://query.wikidata.org/*"],
+};
+const access = (sources) => ({ origins: [...new Set(sources.flatMap((s) => SITES[s]))] });
+const sourceBoxes = () => [...document.querySelectorAll('input[name="source"]')];
+const chosen = () => sourceBoxes().filter((b) => b.checked).map((b) => b.value);
 const $ = (id) => document.getElementById(id);
 const t = (key, ...subs) => api.i18n.getMessage(key, subs.map(String));
 
@@ -11,6 +20,11 @@ function render(data) {
   const s = { ...DEFAULT_SETTINGS, ...(data.settings || {}) };
   $("hideReviewStars").checked = s.hideReviewStars;
   $("rememberReveals").checked = s.rememberReveals;
+  sourceBoxes().forEach((b) => { b.checked = s.sources.includes(b.value); });
+  $("imdbCredit").hidden = !s.sources.includes("imdb");
+  // Firefox lets the user withhold site access, and doesn't grant new sites on update.
+  if (!s.sources.length) $("grant").hidden = true;
+  else api.permissions.contains(access(s.sources), (ok) => { $("grant").hidden = ok; });
   const revealed = Object.keys(data.revealed || {}).filter((k) => k !== "_relock").length;
   $("count").textContent = revealed ? t("revealedCount", revealed) : "";
   $("relock").disabled = !s.rememberReveals && revealed === 0;
@@ -23,11 +37,22 @@ function load() {
 }
 
 function saveSettings() {
-  const settings = { hideReviewStars: $("hideReviewStars").checked, rememberReveals: $("rememberReveals").checked };
+  const settings = { hideReviewStars: $("hideReviewStars").checked, rememberReveals: $("rememberReveals").checked, sources: chosen(), savedAt: Date.now() };
   api.storage.local.set({ settings }, load);
 }
 
 $("hideReviewStars").addEventListener("change", saveSettings);
 $("rememberReveals").addEventListener("change", saveSettings);
+sourceBoxes().forEach((box) => box.addEventListener("change", () => {
+  // Saved before asking: Firefox may close this popup while its permission prompt is open.
+  saveSettings();
+  if (box.checked) {
+    api.permissions.request(access([box.value]), (ok) => {
+      if (!ok) box.checked = false;
+      saveSettings();
+    });
+  }
+}));
+$("grant").addEventListener("click", () => api.permissions.request(access(chosen()), saveSettings));
 $("relock").addEventListener("click", () => api.storage.local.set({ revealed: { _relock: Date.now() } }, () => api.storage.local.set({ revealed: {} }, load)));
 load();

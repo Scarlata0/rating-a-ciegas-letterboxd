@@ -12,3 +12,4 @@ android/patcher/.gradle/
 android/patcher/build/
 android/patcher/app/build/
 android/patcher/local.properties
+__pycache__/

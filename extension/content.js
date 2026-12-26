@@ -9,7 +9,7 @@
   if (!slugMatch) return;
   const slug = slugMatch[1];
 
-  const DEFAULT_SETTINGS = { hideReviewStars: true, rememberReveals: false };
+  const DEFAULT_SETTINGS = { hideReviewStars: true, rememberReveals: false, sources: ["filmaffinity"] };
   let settings = { ...DEFAULT_SETTINGS };
   let watchedCache = {};
   let revealedCache = {};
@@ -46,6 +46,8 @@
     const unlocked = watchedNow || revealedThisVisit || (settings.rememberReveals && !!revealedCache[slug]);
     root.classList.toggle("lbxr-unlocked", unlocked);
     root.classList.toggle("lbxr-review-stars-ok", !settings.hideReviewStars);
+    // Nothing is shown or requested from other sites while the rating is still hidden.
+    LbxrSources.update(unlocked ? settings.sources : []);
   }
 
   function buildGate() {
@@ -156,7 +158,10 @@
 
   api.storage.onChanged.addListener((changes, area) => {
     if (area !== "local") return;
-    if (changes.settings) settings = { ...DEFAULT_SETTINGS, ...(changes.settings.newValue || {}) };
+    if (changes.settings) {
+      settings = { ...DEFAULT_SETTINGS, ...(changes.settings.newValue || {}) };
+      LbxrSources.retry();
+    }
     if (changes.watched) watchedCache = changes.watched.newValue || {};
     if (changes.revealed) {
       revealedCache = changes.revealed.newValue || {};
