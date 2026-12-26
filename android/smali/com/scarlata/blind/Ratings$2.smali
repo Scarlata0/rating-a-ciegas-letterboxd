@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 240
+    .line 293
     iput-object p1, p0, Lcom/scarlata/blind/Ratings$2;->val$all:Landroid/widget/LinearLayout;
 
     iput-object p2, p0, Lcom/scarlata/blind/Ratings$2;->val$film:Lcom/scarlata/blind/Ratings$Film;
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 0
 
-    .line 241
+    .line 294
     iget-object p1, p0, Lcom/scarlata/blind/Ratings$2;->val$all:Landroid/widget/LinearLayout;
 
     iget-object p0, p0, Lcom/scarlata/blind/Ratings$2;->val$film:Lcom/scarlata/blind/Ratings$Film;

@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 264
+    .line 317
     iput-object p1, p0, Lcom/scarlata/blind/Ratings$3;->val$c:Landroid/content/Context;
 
     iput-object p2, p0, Lcom/scarlata/blind/Ratings$3;->val$picked:Ljava/util/Set;
@@ -55,7 +55,7 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .locals 1
 
-    .line 266
+    .line 319
     iget-object p1, p0, Lcom/scarlata/blind/Ratings$3;->val$c:Landroid/content/Context;
 
     const-string p2, "lbxr_options"
@@ -80,7 +80,7 @@
 
     invoke-interface {p1}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 267
+    .line 320
     iget-object p1, p0, Lcom/scarlata/blind/Ratings$3;->val$all:Landroid/widget/LinearLayout;
 
     iget-object p0, p0, Lcom/scarlata/blind/Ratings$3;->val$film:Lcom/scarlata/blind/Ratings$Film;

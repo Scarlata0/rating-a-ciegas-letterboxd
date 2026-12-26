@@ -22,8 +22,10 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import org.json.JSONArray;
@@ -73,6 +75,8 @@ public final class Ratings {
     private static final String SEMIBOLD = "graphik_app_semibold";
     private static final String EXTRA_LIGHT = "graphik_app_extra_light";
     private static final int STAR = 11; // Side of Letterboxd's star icons, in sp.
+    private static final int PAD = 10; // Space inside each site's box, in dp.
+    private static final int GREEN = 0xff00e054; // Letterboxd's.
 
     /*
      * Each reader runs in the site's page and returns
@@ -112,7 +116,7 @@ public final class Ratings {
             new Source("rottentomatoes", "Rotten Tomatoes", "P1258", "(m|tv)/[\\w-]+", "https://www.rottentomatoes.com/%s",
                     READ_ROTTENTOMATOES, "https://www.rottentomatoes.com/search?search=%s", 0xfffa320a, 0xffffffff, 0),
             new Source("metacritic", "Metacritic", "P1712", "(movie|tv)/[\\w!-]+", "https://www.metacritic.com/%s/",
-                    READ_METACRITIC, "https://www.metacritic.com/search/%s/", 0xff00ce7a, 0xff000000, 0),
+                    READ_METACRITIC, "https://www.metacritic.com/search/%s/", 0xff14b8a6, 0xff000000, 0),
     };
 
     private Ratings() {}
@@ -143,6 +147,10 @@ public final class Ratings {
     /** Called by Blind every time the rating is shown. Safe to call repeatedly. */
     public static void attach(Object fragment, LinearLayout root) {
         try {
+            frameLetterboxd(fragment, root);
+        } catch (Throwable ignored) {
+        }
+        try {
             if (root.findViewWithTag(TAG) != null) return;
             LinearLayout all = column(root.getContext());
             all.setTag(TAG);
@@ -154,6 +162,49 @@ public final class Ratings {
         } catch (Throwable ignored) {
             // Never break the app's own page.
         }
+    }
+
+    /** Gives Letterboxd's own row the same box, label and vote count as ours. Runs on every update of the row. */
+    private static void frameLetterboxd(Object fragment, LinearLayout root) throws Exception {
+        Context c = root.getContext();
+        List<?> data = (List<?>) call(call(fragment, "getHistogramable$app"), "getRatingsHistogram");
+        if (data == null || data.isEmpty()) return;
+        JSONArray bars = new JSONArray();
+        long votes = 0;
+        for (Object bar : data) {
+            bars.put(((Number) call(bar, "getNormalizedWeight")).doubleValue());
+            votes += ((Number) call(bar, "getCount")).longValue();
+        }
+        LinearLayout row = (LinearLayout) root.findViewById(id(c, "oneStarRating")).getParent();
+        TextView count = root.findViewWithTag(TAG + "-votes");
+        TextView label = root.findViewWithTag(TAG + "-label");
+        if (count == null) {
+            row.setBackground(outline(c, GREEN));
+            if (row.getId() == View.NO_ID) row.setId(View.generateViewId());
+            label = badge(c, "Letterboxd", GREEN, 0xff14181c);
+            label.setTag(TAG + "-label");
+            RelativeLayout.LayoutParams at = new RelativeLayout.LayoutParams(-2, -2);
+            at.addRule(RelativeLayout.ALIGN_TOP, row.getId());
+            at.addRule(RelativeLayout.ALIGN_START, row.getId());
+            at.setMargins(dp(c, PAD), dp(c, PAD), 0, 0);
+            ((RelativeLayout) row.getParent()).addView(label, at);
+
+            TextView average = root.findViewById(id(c, "averageRating"));
+            average.setTextAlignment(View.TEXT_ALIGNMENT_GRAVITY);
+            average.setGravity(Gravity.CENTER_HORIZONTAL);
+            LinearLayout score = (LinearLayout) average.getParent();
+            count = votesText(c);
+            count.setTag(TAG + "-votes");
+            score.addView(count, 1);
+            score.getLayoutParams().width = scoreWidth(c);
+            LinearLayout.LayoutParams stars = (LinearLayout.LayoutParams) root.findViewById(id(c, "ratingView")).getLayoutParams();
+            stars.width = 5 * sp(c, STAR);
+            stars.gravity = Gravity.CENTER_HORIZONTAL;
+            score.requestLayout();
+        }
+        count.setText(votes(votes));
+        int pad = dp(c, PAD);
+        row.setPadding(pad, pad + headroom(row, label, bars), pad, pad);
     }
 
     private static void waitForFilm(final Object fragment, final LinearLayout all, final int tries) {
@@ -231,7 +282,9 @@ public final class Ratings {
             if (!chosen.contains(source.key)) continue;
             LinearLayout box = column(c);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-            lp.setMargins(0, dp(c, 14), 0, 0);
+            lp.setMargins(0, dp(c, 10), 0, 0);
+            box.setBackground(outline(c, source.star != 0 ? source.star : source.badge));
+            box.setPadding(dp(c, PAD), dp(c, PAD), dp(c, PAD), dp(c, PAD));
             all.addView(box, lp);
             start(film, source, box);
         }
@@ -584,29 +637,16 @@ public final class Ratings {
             }
         };
 
-        LinearLayout header = row(c);
-        header.setGravity(Gravity.CENTER_VERTICAL);
-        TextView name = text(c, source.name, source.badgeText, 11, SEMIBOLD);
-        name.setBackground(rounded(source.badge, dp(c, 3)));
-        name.setPadding(dp(c, 6), dp(c, 2), dp(c, 6), dp(c, 2));
-        header.addView(name);
-        header.addView(new View(c), new LinearLayout.LayoutParams(0, 1, 1f));
+        TextView label = badge(c, source.name, source.badge, source.badgeText);
         JSONArray scores = note != null || data == null ? null : data.optJSONArray("scores");
-        if (scores != null && data.optInt("votes") > 0) {
-            header.addView(text(c, NumberFormat.getIntegerInstance(ES).format(data.optInt("votes")) + " votos", 0xff667788, 12, REGULAR));
-        }
-        box.addView(header);
-        View line = new View(c);
-        line.setBackgroundColor(0xff445566);
-        LinearLayout.LayoutParams ll = new LinearLayout.LayoutParams(-1, Math.max(1, dp(c, 0.5f)));
-        ll.setMargins(0, dp(c, 5), 0, dp(c, 10));
-        box.addView(line, ll);
-
-        // With a rating, only the header opens the site: pressing the rest switches the scale.
-        header.setOnClickListener(open);
+        // With a rating, only the label opens the site: pressing the rest switches the scale.
+        label.setOnClickListener(open);
         box.setOnClickListener(scores != null ? null : open);
         box.setClickable(scores == null);
+        LinearLayout.LayoutParams above = new LinearLayout.LayoutParams(-2, -2);
+        above.setMargins(0, 0, 0, dp(c, 8));
         if (scores == null) {
+            box.addView(label, above);
             box.addView(text(c, note != null ? note : "Sin nota en " + source.name + ".", 0xff99aabb, 14, REGULAR));
             return;
         }
@@ -622,17 +662,19 @@ public final class Ratings {
                 JSONObject s = scores.optJSONObject(i);
                 LinearLayout r = row(c);
                 r.setGravity(Gravity.CENTER_VERTICAL);
-                r.setPadding(0, 0, 0, dp(c, 6));
+                if (i > 0) r.setPadding(0, dp(c, 6), 0, 0);
                 r.addView(text(c, s.optString("label"), 0xff99aabb, 14, REGULAR), new LinearLayout.LayoutParams(labels, -2));
                 r.addView(track(c, s), new LinearLayout.LayoutParams(0, dp(c, 8), 1f));
                 ScoreText t = new ScoreText(c, s);
                 t.view.setGravity(Gravity.END);
-                LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(5 * sp(c, STAR), -2);
+                LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(scoreWidth(c), -2);
                 tl.setMarginStart(dp(c, 8));
                 r.addView(t.view, tl);
                 shown.add(t);
                 body.addView(r);
             }
+            box.addView(label, above);
+            box.addView(body);
         } else {
             body = row(c);
             body.setGravity(Gravity.BOTTOM);
@@ -647,7 +689,11 @@ public final class Ratings {
             t.view.setLineHeight(sp(c, 24));
             t.view.setPadding(0, dp(c, 4), 0, dp(c, 4));
             score.addView(t.view, new LinearLayout.LayoutParams(-1, -2));
+            TextView count = votesText(c);
+            if (data.optInt("votes") > 0) count.setText(votes(data.optInt("votes")));
+            score.addView(count);
             LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(-2, -2);
+            sl.gravity = Gravity.CENTER_HORIZONTAL;
             sl.setMargins(0, dp(c, 4), 0, 0);
             score.addView(stars(c, star, source.star, 5), sl);
             score.measure(0, 0);
@@ -655,10 +701,15 @@ public final class Ratings {
             LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(0, bars != null ? height : dp(c, 8), 1f);
             cl.setMargins(dp(c, 8), 0, dp(c, 8), bars != null ? 0 : dp(c, 2));
             body.addView(bars != null ? chart(c, bars, height) : track(c, scores.optJSONObject(0)), cl);
-            body.addView(score, new LinearLayout.LayoutParams(5 * sp(c, STAR), -2));
+            body.addView(score, new LinearLayout.LayoutParams(scoreWidth(c), -2));
             shown.add(t);
+            // The label goes over the lowest scores, whose bars are usually short.
+            FrameLayout under = new FrameLayout(c);
+            if (bars != null) body.setPadding(0, headroom(box, label, bars), 0, 0);
+            under.addView(body);
+            under.addView(label, new FrameLayout.LayoutParams(-2, -2));
+            box.addView(under);
         }
-        box.addView(body);
         pressForStars(body, shown);
         if (source.key.equals("imdb") && !data.has("bars")) {
             // The wording IMDb asks for with its public ratings file, which is where a score without chart comes from.
@@ -668,11 +719,61 @@ public final class Ratings {
         }
     }
 
+    private static TextView badge(Context c, String name, int color, int textColor) {
+        TextView t = text(c, name, textColor, 11, SEMIBOLD);
+        t.setBackground(rounded(color, dp(c, 3)));
+        t.setPadding(dp(c, 6), dp(c, 2), dp(c, 6), dp(c, 2));
+        return t;
+    }
+
+    /** A thin, soft line in the site's color around all of its data. */
+    private static GradientDrawable outline(Context c, int color) {
+        GradientDrawable d = rounded(0, dp(c, 8));
+        d.setStroke(dp(c, 1), (color & 0xffffff) | 0x73000000);
+        return d;
+    }
+
+    private static TextView votesText(Context c) {
+        TextView t = text(c, "", 0xff667788, 10, REGULAR);
+        t.setGravity(Gravity.CENTER_HORIZONTAL);
+        t.setMaxLines(1);
+        t.setLayoutParams(new LinearLayout.LayoutParams(-1, -2));
+        return t;
+    }
+
+    private static String votes(long n) {
+        return NumberFormat.getIntegerInstance(ES).format(n) + " votos";
+    }
+
+    /** Room for the longest vote count, the same in every block so all the charts line up. */
+    private static int scoreWidth(Context c) {
+        return Math.max(5 * sp(c, STAR), (int) votesText(c).getPaint().measureText(votes(8888888)) + 2);
+    }
+
+    /** How much a chart has to go down so that no bar reaches the label drawn over its left side. */
+    private static int headroom(View box, View label, JSONArray bars) {
+        Context c = box.getContext();
+        int width = box.getWidth() > 0 ? box.getWidth() : c.getResources().getDisplayMetrics().widthPixels - dp(c, 32);
+        int left = sp(c, STAR) + dp(c, 8);
+        float bar = (width - 2 * dp(c, PAD) - left - dp(c, 8) - scoreWidth(c)) / 10f;
+        label.measure(0, 0);
+        TextView line = votesText(c);
+        line.measure(0, 0);
+        int height = sp(c, 24) + dp(c, 12) + sp(c, STAR) + line.getMeasuredHeight();
+        double max = 0, under = 0;
+        for (int i = 0; i < bars.length(); i++) {
+            max = Math.max(max, bars.optDouble(i, 0));
+            if (left + i * bar < label.getMeasuredWidth() + dp(c, 4)) under = Math.max(under, bars.optDouble(i, 0));
+        }
+        if (max <= 0) return 0;
+        return Math.max(0, (int) (height * under / max) + label.getMeasuredHeight() + dp(c, 4) - height);
+    }
+
     /** The star icon Letterboxd draws at the start of its own chart, or null. */
     private static Drawable letterboxdStar(View box) {
         try {
             Context c = box.getContext();
-            View icon = box.getRootView().findViewById(c.getResources().getIdentifier("oneStarRating", "id", c.getPackageName()));
+            View icon = box.getRootView().findViewById(id(c, "oneStarRating"));
             return ((ImageView) icon).getDrawable();
         } catch (Exception e) {
             return null;
@@ -801,6 +902,10 @@ public final class Ratings {
         t.setTypeface(font(c, font));
         t.setIncludeFontPadding(false);
         return t;
+    }
+
+    private static int id(Context c, String name) {
+        return c.getResources().getIdentifier(name, "id", c.getPackageName());
     }
 
     /** One of Letterboxd's own fonts, or the closest system one. */

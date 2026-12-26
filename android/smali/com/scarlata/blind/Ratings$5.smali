@@ -36,7 +36,7 @@
         }
     .end annotation
 
-    .line 288
+    .line 341
     iput-object p1, p0, Lcom/scarlata/blind/Ratings$5;->val$film:Lcom/scarlata/blind/Ratings$Film;
 
     iput-object p2, p0, Lcom/scarlata/blind/Ratings$5;->val$source:Lcom/scarlata/blind/Ratings$Source;
@@ -57,7 +57,7 @@
 
     const/4 v0, 0x0
 
-    .line 294
+    .line 347
     :try_start_0
     iget-object v1, p0, Lcom/scarlata/blind/Ratings$5;->val$film:Lcom/scarlata/blind/Ratings$Film;
 
@@ -69,7 +69,7 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_1
 
-    .line 295
+    .line 348
     :try_start_1
     iget-object v2, p0, Lcom/scarlata/blind/Ratings$5;->val$source:Lcom/scarlata/blind/Ratings$Source;
 
@@ -127,7 +127,7 @@
     :cond_1
     const/4 v2, 0x0
 
-    .line 302
+    .line 355
     :goto_2
     invoke-static {}, Lcom/scarlata/blind/Ratings;->access$1000()Landroid/os/Handler;
 
