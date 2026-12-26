@@ -115,11 +115,8 @@
   "optSourcesHelp": {
     "message": "Salen debajo de la de Letterboxd cuando se desbloquea. Pasa el ratón por encima para verlas sobre 5."
   },
-  "extImdbChart": {
-    "message": "Abrir en IMDb para cargar la gráfica"
-  },
   "optImdbHelp": {
-    "message": "Nota del archivo público de IMDb (unos 9 MB por semana). La gráfica aparece cuando abres la película en IMDb desde su bloque."
+    "message": "Nota y gráfica de IMDb. Si no responde, se usa su archivo público de notas (unos 9 MB, sin gráfica)."
   },
   "grantAccess": {
     "message": "Dar permiso para leer estas webs"

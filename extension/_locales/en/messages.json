@@ -115,11 +115,8 @@
   "optSourcesHelp": {
     "message": "Shown below the Letterboxd one once it unlocks. Hover them to see them out of 5."
   },
-  "extImdbChart": {
-    "message": "Open on IMDb to load the chart"
-  },
   "optImdbHelp": {
-    "message": "Rating from IMDb's public file (about 9 MB a week). The chart appears once you open the film on IMDb from its block."
+    "message": "IMDb rating and chart. If it doesn't answer, its public ratings file is used (about 9 MB, no chart)."
   },
   "grantAccess": {
     "message": "Allow reading these sites"

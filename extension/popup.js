@@ -2,7 +2,7 @@ const api = typeof browser !== "undefined" ? browser : chrome;
 const DEFAULT_SETTINGS = { hideReviewStars: true, rememberReveals: false, sources: ["filmaffinity"] };
 const SITES = {
   filmaffinity: ["https://*.filmaffinity.com/*", "https://query.wikidata.org/*"],
-  imdb: ["https://datasets.imdbws.com/*", "https://www.imdb.com/*"],
+  imdb: ["https://api.graphql.imdb.com/*", "https://datasets.imdbws.com/*"],
   rottentomatoes: ["https://*.rottentomatoes.com/*", "https://query.wikidata.org/*"],
   metacritic: ["https://*.metacritic.com/*", "https://query.wikidata.org/*"],
 };
