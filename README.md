@@ -43,4 +43,4 @@ The Letterboxd Android app can be patched with the same behaviour. See [android/
 ## License
 [MIT](LICENSE)
 
-IMDb ratings: Information courtesy of IMDb (https://www.imdb.com). Used with permission. They come from its API, for limited private and non-commercial use, or, when that doesn't answer, from its [non-commercial datasets](https://developer.imdb.com/non-commercial-datasets/) and are downloaded by each user's browser; none are included here.
+IMDb ratings come from its API, whose terms only allow limited private and non-commercial use (this project has no agreement with IMDb), or, when that doesn't answer, from its [non-commercial datasets](https://developer.imdb.com/non-commercial-datasets/), which ask for this notice: Information courtesy of IMDb (https://www.imdb.com). Used with permission. Each user's browser or phone downloads them; none are included here.

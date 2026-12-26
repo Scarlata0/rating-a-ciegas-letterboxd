@@ -19,6 +19,8 @@
 
 .field private static final ES:Ljava/util/Locale;
 
+.field private static final EXTRA_LIGHT:Ljava/lang/String; = "graphik_app_extra_light"
+
 .field private static final FA:Ljava/lang/String; = "https://www.filmaffinity.com/es/"
 
 .field private static final IMDB_API:Ljava/lang/String; = "https://api.graphql.imdb.com/"
@@ -33,7 +35,13 @@
 
 .field static final READ_ROTTENTOMATOES:Ljava/lang/String; = "(function(){var e=document.querySelector(\'#media-scorecard-json\');if(!e)return {found:false};var c=JSON.parse(e.textContent),s=[];[[\'Tomatometer\',c.criticsScore],[\'Popcornmeter\',c.audienceScore]].forEach(function(x){var v=parseFloat(x[1]&&x[1].scorePercent);if(!isNaN(v))s.push({label:x[0],value:v,max:100,percent:true})});return {found:true,scores:s}})()"
 
+.field private static final REGULAR:Ljava/lang/String; = "graphik_app_regular"
+
+.field private static final SEMIBOLD:Ljava/lang/String; = "graphik_app_semibold"
+
 .field private static final SOURCES:[Lcom/scarlata/blind/Ratings$Source;
+
+.field private static final STAR:I = 0xb
 
 .field private static final TAG:Ljava/lang/String; = "lbxr-ext"
 
@@ -42,7 +50,7 @@
 .method static constructor <clinit>()V
     .locals 24
 
-    .line 67
+    .line 70
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -53,7 +61,7 @@
 
     sput-object v0, Lcom/scarlata/blind/Ratings;->MAIN:Landroid/os/Handler;
 
-    .line 68
+    .line 71
     new-instance v0, Ljava/util/Locale;
 
     const-string v1, "es"
@@ -64,7 +72,7 @@
 
     const/4 v0, 0x4
 
-    .line 100
+    .line 107
     new-array v0, v0, [Lcom/scarlata/blind/Ratings$Source;
 
     new-instance v12, Lcom/scarlata/blind/Ratings$Source;
@@ -193,7 +201,7 @@
 .method private constructor <init>()V
     .locals 0
 
-    .line 111
+    .line 118
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -202,7 +210,7 @@
 .method static synthetic access$000(Ljava/lang/Object;Landroid/widget/LinearLayout;I)V
     .locals 0
 
-    .line 61
+    .line 64
     invoke-static {p0, p1, p2}, Lcom/scarlata/blind/Ratings;->waitForFilm(Ljava/lang/Object;Landroid/widget/LinearLayout;I)V
 
     return-void
@@ -216,7 +224,7 @@
         }
     .end annotation
 
-    .line 61
+    .line 64
     invoke-static {p0, p1}, Lcom/scarlata/blind/Ratings;->call(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
 
     move-result-object p0
@@ -227,7 +235,7 @@
 .method static synthetic access$1000()Landroid/os/Handler;
     .locals 1
 
-    .line 61
+    .line 64
     sget-object v0, Lcom/scarlata/blind/Ratings;->MAIN:Landroid/os/Handler;
 
     return-object v0
@@ -236,17 +244,17 @@
 .method static synthetic access$1100()Ljava/util/Locale;
     .locals 1
 
-    .line 61
+    .line 64
     sget-object v0, Lcom/scarlata/blind/Ratings;->ES:Ljava/util/Locale;
 
     return-object v0
 .end method
 
-.method static synthetic access$1200(Landroid/content/Context;Ljava/lang/String;IF)Landroid/widget/TextView;
+.method static synthetic access$1200(Landroid/content/Context;Ljava/lang/String;IFLjava/lang/String;)Landroid/widget/TextView;
     .locals 0
 
-    .line 61
-    invoke-static {p0, p1, p2, p3}, Lcom/scarlata/blind/Ratings;->text(Landroid/content/Context;Ljava/lang/String;IF)Landroid/widget/TextView;
+    .line 64
+    invoke-static {p0, p1, p2, p3, p4}, Lcom/scarlata/blind/Ratings;->text(Landroid/content/Context;Ljava/lang/String;IFLjava/lang/String;)Landroid/widget/TextView;
 
     move-result-object p0
 
@@ -256,7 +264,7 @@
 .method static synthetic access$200(Landroid/widget/LinearLayout;Lcom/scarlata/blind/Ratings$Film;)V
     .locals 0
 
-    .line 61
+    .line 64
     invoke-static {p0, p1}, Lcom/scarlata/blind/Ratings;->choose(Landroid/widget/LinearLayout;Lcom/scarlata/blind/Ratings$Film;)V
 
     return-void
@@ -265,7 +273,7 @@
 .method static synthetic access$300(Landroid/widget/LinearLayout;Lcom/scarlata/blind/Ratings$Film;)V
     .locals 0
 
-    .line 61
+    .line 64
     invoke-static {p0, p1}, Lcom/scarlata/blind/Ratings;->fill(Landroid/widget/LinearLayout;Lcom/scarlata/blind/Ratings$Film;)V
 
     return-void
@@ -274,7 +282,7 @@
 .method static synthetic access$400()[Lcom/scarlata/blind/Ratings$Source;
     .locals 1
 
-    .line 61
+    .line 64
     sget-object v0, Lcom/scarlata/blind/Ratings;->SOURCES:[Lcom/scarlata/blind/Ratings$Source;
 
     return-object v0
@@ -288,7 +296,7 @@
         }
     .end annotation
 
-    .line 61
+    .line 64
     invoke-static {p0, p1}, Lcom/scarlata/blind/Ratings;->imdbRating(Landroid/content/Context;Ljava/lang/String;)Lorg/json/JSONObject;
 
     move-result-object p0
@@ -299,7 +307,7 @@
 .method static synthetic access$600(Lcom/scarlata/blind/Ratings$Film;Lcom/scarlata/blind/Ratings$Source;Landroid/widget/LinearLayout;Ljava/lang/String;)V
     .locals 0
 
-    .line 61
+    .line 64
     invoke-static {p0, p1, p2, p3}, Lcom/scarlata/blind/Ratings;->readFilm(Lcom/scarlata/blind/Ratings$Film;Lcom/scarlata/blind/Ratings$Source;Landroid/widget/LinearLayout;Ljava/lang/String;)V
 
     return-void
@@ -308,7 +316,7 @@
 .method static synthetic access$700(Lcom/scarlata/blind/Ratings$Film;Lcom/scarlata/blind/Ratings$Source;Landroid/widget/LinearLayout;)V
     .locals 0
 
-    .line 61
+    .line 64
     invoke-static {p0, p1, p2}, Lcom/scarlata/blind/Ratings;->search(Lcom/scarlata/blind/Ratings$Film;Lcom/scarlata/blind/Ratings$Source;Landroid/widget/LinearLayout;)V
 
     return-void
@@ -317,7 +325,7 @@
 .method static synthetic access$800(Lcom/scarlata/blind/Ratings$Film;Lcom/scarlata/blind/Ratings$Source;Landroid/widget/LinearLayout;Ljava/lang/String;)V
     .locals 0
 
-    .line 61
+    .line 64
     invoke-static {p0, p1, p2, p3}, Lcom/scarlata/blind/Ratings;->unreadable(Lcom/scarlata/blind/Ratings$Film;Lcom/scarlata/blind/Ratings$Source;Landroid/widget/LinearLayout;Ljava/lang/String;)V
 
     return-void
@@ -326,7 +334,7 @@
 .method static synthetic access$900(Lcom/scarlata/blind/Ratings$Film;Lcom/scarlata/blind/Ratings$Source;Landroid/widget/LinearLayout;Ljava/lang/String;Lorg/json/JSONObject;)V
     .locals 0
 
-    .line 61
+    .line 64
     invoke-static {p0, p1, p2, p3, p4}, Lcom/scarlata/blind/Ratings;->done(Lcom/scarlata/blind/Ratings$Film;Lcom/scarlata/blind/Ratings$Source;Landroid/widget/LinearLayout;Ljava/lang/String;Lorg/json/JSONObject;)V
 
     return-void
@@ -335,7 +343,7 @@
 .method public static attach(Ljava/lang/Object;Landroid/widget/LinearLayout;)V
     .locals 5
 
-    .line 139
+    .line 146
     const-string v0, "lbxr-ext"
 
     :try_start_0
@@ -347,7 +355,7 @@
 
     return-void
 
-    .line 140
+    .line 147
     :cond_0
     invoke-virtual {p1}, Landroid/widget/LinearLayout;->getContext()Landroid/content/Context;
 
@@ -357,10 +365,10 @@
 
     move-result-object v1
 
-    .line 141
+    .line 148
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->setTag(Ljava/lang/Object;)V
 
-    .line 142
+    .line 149
     invoke-virtual {p1}, Landroid/widget/LinearLayout;->getContext()Landroid/content/Context;
 
     move-result-object v0
@@ -371,7 +379,7 @@
 
     move-result v0
 
-    .line 143
+    .line 150
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v3, -0x1
@@ -380,7 +388,7 @@
 
     invoke-direct {v2, v3, v4}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 144
+    .line 151
     invoke-virtual {p1}, Landroid/widget/LinearLayout;->getContext()Landroid/content/Context;
 
     move-result-object v3
@@ -395,10 +403,10 @@
 
     invoke-virtual {v2, v0, v4, v0, v3}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 145
+    .line 152
     invoke-virtual {p1, v1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 146
+    .line 153
     invoke-static {p0, v1, v4}, Lcom/scarlata/blind/Ratings;->waitForFilm(Ljava/lang/Object;Landroid/widget/LinearLayout;I)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
@@ -410,7 +418,7 @@
 .method private static cache(Landroid/content/Context;)Landroid/content/SharedPreferences;
     .locals 2
 
-    .line 524
+    .line 535
     const-string v0, "lbxr_ratings"
 
     const/4 v1, 0x0
@@ -436,7 +444,7 @@
 
     return-object v0
 
-    .line 761
+    .line 826
     :cond_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -448,10 +456,10 @@
 
     const/4 v1, 0x1
 
-    .line 762
+    .line 827
     invoke-virtual {p1, v1}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 763
+    .line 828
     invoke-virtual {p1, p0, v0}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
@@ -460,189 +468,123 @@
 .end method
 
 .method private static chart(Landroid/content/Context;Lorg/json/JSONArray;I)Landroid/widget/LinearLayout;
-    .locals 18
+    .locals 13
 
-    move-object/from16 v0, p0
+    .line 703
+    invoke-static {p0}, Lcom/scarlata/blind/Ratings;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
-    move-object/from16 v1, p1
+    move-result-object v0
 
-    .line 644
-    invoke-static/range {p0 .. p0}, Lcom/scarlata/blind/Ratings;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
+    const/16 v1, 0x50
 
-    move-result-object v2
+    .line 704
+    invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    const/16 v3, 0x50
+    const-wide/high16 v1, 0x3ff0000000000000L    # 1.0
 
-    .line 645
-    invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
+    const/4 v3, 0x0
 
-    const-wide/high16 v3, 0x3ff0000000000000L    # 1.0
+    move v4, v3
 
-    const/4 v5, 0x0
-
-    move v6, v5
-
-    .line 647
+    .line 706
     :goto_0
-    invoke-virtual/range {p1 .. p1}, Lorg/json/JSONArray;->length()I
+    invoke-virtual {p1}, Lorg/json/JSONArray;->length()I
 
-    move-result v7
+    move-result v5
 
-    const-wide/16 v8, 0x0
+    const-wide/16 v6, 0x0
 
-    if-ge v6, v7, :cond_0
+    if-ge v4, v5, :cond_0
 
-    invoke-virtual {v1, v6, v8, v9}, Lorg/json/JSONArray;->optDouble(ID)D
+    invoke-virtual {p1, v4, v6, v7}, Lorg/json/JSONArray;->optDouble(ID)D
 
-    move-result-wide v7
+    move-result-wide v5
 
-    invoke-static {v3, v4, v7, v8}, Ljava/lang/Math;->max(DD)D
+    invoke-static {v1, v2, v5, v6}, Ljava/lang/Math;->max(DD)D
 
-    move-result-wide v3
+    move-result-wide v1
 
-    add-int/lit8 v6, v6, 0x1
+    add-int/lit8 v4, v4, 0x1
 
     goto :goto_0
 
     :cond_0
-    const/high16 v6, 0x40000000    # 2.0f
+    move v4, v3
 
-    .line 648
-    invoke-static {v0, v6}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
-
-    move-result v6
-
-    int-to-float v6, v6
-
-    move v7, v5
-
-    .line 649
+    .line 707
     :goto_1
-    invoke-virtual/range {p1 .. p1}, Lorg/json/JSONArray;->length()I
-
-    move-result v10
-
-    if-ge v7, v10, :cond_1
-
-    .line 650
-    new-instance v10, Landroid/view/View;
-
-    invoke-direct {v10, v0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
-
-    const v11, -0xbbaa9a
-
-    const/4 v12, 0x0
-
-    .line 651
-    invoke-static {v11, v12}, Lcom/scarlata/blind/Ratings;->rounded(IF)Landroid/graphics/drawable/GradientDrawable;
-
-    move-result-object v11
-
-    const/16 v13, 0x8
-
-    .line 652
-    new-array v13, v13, [F
-
-    aput v6, v13, v5
-
-    const/4 v14, 0x1
-
-    aput v6, v13, v14
-
-    const/4 v14, 0x2
-
-    aput v6, v13, v14
-
-    const/4 v14, 0x3
-
-    aput v6, v13, v14
-
-    const/4 v14, 0x4
-
-    aput v12, v13, v14
-
-    const/4 v14, 0x5
-
-    aput v12, v13, v14
-
-    const/4 v14, 0x6
-
-    aput v12, v13, v14
-
-    const/4 v14, 0x7
-
-    aput v12, v13, v14
-
-    invoke-virtual {v11, v13}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadii([F)V
-
-    .line 653
-    invoke-virtual {v10, v11}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
-
-    .line 654
-    new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/high16 v12, 0x3f800000    # 1.0f
-
-    .line 655
-    invoke-static {v0, v12}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
-
-    move-result v13
-
-    move/from16 v14, p2
-
-    move v15, v6
-
-    int-to-double v5, v14
-
-    invoke-virtual {v1, v7, v8, v9}, Lorg/json/JSONArray;->optDouble(ID)D
-
-    move-result-wide v16
-
-    mul-double v5, v5, v16
-
-    div-double/2addr v5, v3
-
-    double-to-int v5, v5
-
-    invoke-static {v13, v5}, Ljava/lang/Math;->max(II)I
+    invoke-virtual {p1}, Lorg/json/JSONArray;->length()I
 
     move-result v5
 
-    const/4 v6, 0x0
+    if-ge v4, v5, :cond_2
 
-    invoke-direct {v11, v6, v5, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    .line 708
+    new-instance v5, Landroid/view/View;
 
-    .line 656
-    invoke-static {v0, v12}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
+    invoke-direct {v5, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    move-result v5
+    const v8, -0xbbaa9a
 
-    invoke-virtual {v11, v5}, Landroid/widget/LinearLayout$LayoutParams;->setMarginEnd(I)V
+    .line 709
+    invoke-virtual {v5, v8}, Landroid/view/View;->setBackgroundColor(I)V
 
-    .line 657
-    invoke-virtual {v2, v10, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    .line 710
+    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
 
-    add-int/lit8 v7, v7, 0x1
+    int-to-double v9, p2
 
-    move v5, v6
+    .line 711
+    invoke-virtual {p1, v4, v6, v7}, Lorg/json/JSONArray;->optDouble(ID)D
 
-    move v6, v15
+    move-result-wide v11
+
+    mul-double/2addr v9, v11
+
+    div-double/2addr v9, v1
+
+    double-to-int v9, v9
+
+    const/4 v10, 0x1
+
+    invoke-static {v10, v9}, Ljava/lang/Math;->max(II)I
+
+    move-result v9
+
+    const/high16 v10, 0x3f800000    # 1.0f
+
+    invoke-direct {v8, v3, v9, v10}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    if-lez v4, :cond_1
+
+    .line 712
+    invoke-static {p0, v10}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
+
+    move-result v9
+
+    invoke-virtual {v8, v9}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
+
+    .line 713
+    :cond_1
+    invoke-virtual {v0, v5, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    add-int/lit8 v4, v4, 0x1
 
     goto :goto_1
 
-    :cond_1
-    return-object v2
+    :cond_2
+    return-object v0
 .end method
 
 .method private static choose(Landroid/widget/LinearLayout;Lcom/scarlata/blind/Ratings$Film;)V
     .locals 7
 
-    .line 243
+    .line 247
     invoke-virtual {p0}, Landroid/widget/LinearLayout;->getContext()Landroid/content/Context;
 
     move-result-object v0
 
-    .line 244
+    .line 248
     new-instance v1, Ljava/util/HashSet;
 
     invoke-static {v0}, Lcom/scarlata/blind/Ratings;->chosen(Landroid/content/Context;)Ljava/util/Set;
@@ -651,21 +593,21 @@
 
     invoke-direct {v1, v2}, Ljava/util/HashSet;-><init>(Ljava/util/Collection;)V
 
-    .line 245
+    .line 249
     sget-object v2, Lcom/scarlata/blind/Ratings;->SOURCES:[Lcom/scarlata/blind/Ratings$Source;
 
     array-length v3, v2
 
     new-array v3, v3, [Ljava/lang/String;
 
-    .line 246
+    .line 250
     array-length v2, v2
 
     new-array v2, v2, [Z
 
     const/4 v4, 0x0
 
-    .line 247
+    .line 251
     :goto_0
     sget-object v5, Lcom/scarlata/blind/Ratings;->SOURCES:[Lcom/scarlata/blind/Ratings$Source;
 
@@ -673,14 +615,14 @@
 
     if-ge v4, v6, :cond_0
 
-    .line 248
+    .line 252
     aget-object v6, v5, v4
 
     iget-object v6, v6, Lcom/scarlata/blind/Ratings$Source;->name:Ljava/lang/String;
 
     aput-object v6, v3, v4
 
-    .line 249
+    .line 253
     aget-object v5, v5, v4
 
     iget-object v5, v5, Lcom/scarlata/blind/Ratings$Source;->key:Ljava/lang/String;
@@ -695,7 +637,7 @@
 
     goto :goto_0
 
-    .line 251
+    .line 255
     :cond_0
     new-instance v4, Landroid/app/AlertDialog$Builder;
 
@@ -705,7 +647,7 @@
 
     const-string v5, "Notas de otras webs"
 
-    .line 252
+    .line 256
     invoke-virtual {v4, v5}, Landroid/app/AlertDialog$Builder;->setTitle(Ljava/lang/CharSequence;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v4
@@ -714,7 +656,7 @@
 
     invoke-direct {v5, v1}, Lcom/scarlata/blind/Ratings$4;-><init>(Ljava/util/Set;)V
 
-    .line 253
+    .line 257
     invoke-virtual {v4, v3, v2, v5}, Landroid/app/AlertDialog$Builder;->setMultiChoiceItems([Ljava/lang/CharSequence;[ZLandroid/content/DialogInterface$OnMultiChoiceClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v2
@@ -723,7 +665,7 @@
 
     const/4 v4, 0x0
 
-    .line 259
+    .line 263
     invoke-virtual {v2, v3, v4}, Landroid/app/AlertDialog$Builder;->setNegativeButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object v2
@@ -732,14 +674,14 @@
 
     invoke-direct {v3, v0, v1, p0, p1}, Lcom/scarlata/blind/Ratings$3;-><init>(Landroid/content/Context;Ljava/util/Set;Landroid/widget/LinearLayout;Lcom/scarlata/blind/Ratings$Film;)V
 
-    .line 260
+    .line 264
     const-string p0, "Guardar"
 
     invoke-virtual {v2, p0, v3}, Landroid/app/AlertDialog$Builder;->setPositiveButton(Ljava/lang/CharSequence;Landroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p0
 
-    .line 266
+    .line 270
     invoke-virtual {p0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
     return-void
@@ -758,7 +700,7 @@
         }
     .end annotation
 
-    .line 215
+    .line 222
     const-string v0, "lbxr_options"
 
     const/4 v1, 0x0
@@ -769,7 +711,7 @@
 
     const-string v0, "filmaffinity"
 
-    .line 216
+    .line 223
     invoke-static {v0}, Ljava/util/Collections;->singleton(Ljava/lang/Object;)Ljava/util/Set;
 
     move-result-object v0
@@ -786,23 +728,38 @@
 .method private static column(Landroid/content/Context;)Landroid/widget/LinearLayout;
     .locals 1
 
-    .line 735
+    .line 785
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     const/4 p0, 0x1
 
-    .line 736
+    .line 786
     invoke-virtual {v0, p0}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     return-object v0
 .end method
 
+.method static desktop(Ljava/lang/String;)Ljava/lang/String;
+    .locals 2
+
+    .line 531
+    const-string v0, " Mobile "
+
+    const-string v1, " "
+
+    invoke-virtual {p0, v0, v1}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
 .method private static done(Lcom/scarlata/blind/Ratings$Film;Lcom/scarlata/blind/Ratings$Source;Landroid/widget/LinearLayout;Ljava/lang/String;Lorg/json/JSONObject;)V
     .locals 7
 
-    .line 529
+    .line 540
     const-string v0, "bars"
 
     const-string v1, "votes"
@@ -813,7 +770,7 @@
 
     const/4 v3, 0x0
 
-    .line 531
+    .line 542
     :try_start_0
     const-string v4, "at"
 
@@ -831,7 +788,7 @@
     :try_end_0
     .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 532
+    .line 543
     const-string p3, "scores"
 
     if-nez p4, :cond_0
@@ -849,14 +806,14 @@
     :goto_0
     if-eqz v4, :cond_1
 
-    .line 533
+    .line 544
     invoke-virtual {v4}, Lorg/json/JSONArray;->length()I
 
     move-result v5
 
     if-lez v5, :cond_1
 
-    .line 534
+    .line 545
     invoke-virtual {v2, p3, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
     move-result-object p3
@@ -867,14 +824,14 @@
 
     invoke-virtual {p3, v1, v4}, Lorg/json/JSONObject;->put(Ljava/lang/String;I)Lorg/json/JSONObject;
 
-    .line 535
+    .line 546
     invoke-virtual {p4, v0}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 
     move-result-object p3
 
     if-eqz p3, :cond_1
 
-    .line 536
+    .line 547
     invoke-virtual {p3}, Lorg/json/JSONArray;->length()I
 
     move-result p4
@@ -887,7 +844,7 @@
     :try_end_1
     .catch Lorg/json/JSONException; {:try_start_1 .. :try_end_1} :catch_0
 
-    .line 540
+    .line 551
     :catch_0
     :cond_1
     invoke-virtual {p2}, Landroid/widget/LinearLayout;->getContext()Landroid/content/Context;
@@ -898,12 +855,12 @@
 
     move-result-object p3
 
-    .line 541
+    .line 552
     invoke-interface {p3}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
     move-result-object p4
 
-    .line 542
+    .line 553
     invoke-interface {p3}, Landroid/content/SharedPreferences;->getAll()Ljava/util/Map;
 
     move-result-object p3
@@ -918,7 +875,7 @@
 
     invoke-interface {p4}, Landroid/content/SharedPreferences$Editor;->clear()Landroid/content/SharedPreferences$Editor;
 
-    .line 543
+    .line 554
     :cond_2
     new-instance p3, Ljava/lang/StringBuilder;
 
@@ -950,7 +907,7 @@
 
     invoke-interface {p3}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 544
+    .line 555
     invoke-static {p0, p1, p2, v2, v3}, Lcom/scarlata/blind/Ratings;->render(Lcom/scarlata/blind/Ratings$Film;Lcom/scarlata/blind/Ratings$Source;Landroid/widget/LinearLayout;Lorg/json/JSONObject;Ljava/lang/String;)V
 
     return-void
@@ -959,7 +916,7 @@
 .method private static dp(Landroid/content/Context;F)I
     .locals 0
 
-    .line 756
+    .line 821
     invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
 
     move-result-object p0
@@ -982,7 +939,7 @@
 .end method
 
 .method private static draw(Lcom/scarlata/blind/Ratings$Film;Lcom/scarlata/blind/Ratings$Source;Landroid/widget/LinearLayout;Lorg/json/JSONObject;Ljava/lang/String;)V
-    .locals 19
+    .locals 22
 
     move-object/from16 v0, p1
 
@@ -990,12 +947,12 @@
 
     move-object/from16 v2, p3
 
-    .line 564
+    .line 575
     invoke-virtual/range {p2 .. p2}, Landroid/widget/LinearLayout;->getContext()Landroid/content/Context;
 
     move-result-object v3
 
-    .line 565
+    .line 576
     invoke-virtual/range {p2 .. p2}, Landroid/widget/LinearLayout;->removeAllViews()V
 
     if-nez v2, :cond_0
@@ -1004,7 +961,7 @@
 
     goto :goto_0
 
-    .line 566
+    .line 577
     :cond_0
     const-string v5, "id"
 
@@ -1019,49 +976,46 @@
 
     move-result-object v5
 
-    .line 567
+    .line 578
     new-instance v6, Lcom/scarlata/blind/Ratings$10;
 
     invoke-direct {v6, v3, v5}, Lcom/scarlata/blind/Ratings$10;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 576
+    .line 587
     invoke-static {v3}, Lcom/scarlata/blind/Ratings;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v5
 
     const/16 v7, 0x10
 
-    .line 577
+    .line 588
     invoke-virtual {v5, v7}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 578
+    .line 589
     iget-object v8, v0, Lcom/scarlata/blind/Ratings$Source;->name:Ljava/lang/String;
 
     iget v9, v0, Lcom/scarlata/blind/Ratings$Source;->badgeText:I
 
-    const/high16 v10, 0x41300000    # 11.0f
+    const-string v10, "graphik_app_semibold"
 
-    invoke-static {v3, v8, v9, v10}, Lcom/scarlata/blind/Ratings;->text(Landroid/content/Context;Ljava/lang/String;IF)Landroid/widget/TextView;
+    const/high16 v11, 0x41300000    # 11.0f
+
+    invoke-static {v3, v8, v9, v11, v10}, Lcom/scarlata/blind/Ratings;->text(Landroid/content/Context;Ljava/lang/String;IFLjava/lang/String;)Landroid/widget/TextView;
 
     move-result-object v8
 
-    .line 579
-    sget-object v9, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
-
-    invoke-virtual {v8, v9}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
-
-    .line 580
+    .line 590
     iget v9, v0, Lcom/scarlata/blind/Ratings$Source;->badge:I
 
-    const/high16 v11, 0x40400000    # 3.0f
+    const/high16 v10, 0x40400000    # 3.0f
 
-    invoke-static {v3, v11}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
+    invoke-static {v3, v10}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
 
-    move-result v11
+    move-result v10
 
-    int-to-float v11, v11
+    int-to-float v10, v10
 
-    invoke-static {v9, v11}, Lcom/scarlata/blind/Ratings;->rounded(IF)Landroid/graphics/drawable/GradientDrawable;
+    invoke-static {v9, v10}, Lcom/scarlata/blind/Ratings;->rounded(IF)Landroid/graphics/drawable/GradientDrawable;
 
     move-result-object v9
 
@@ -1069,10 +1023,10 @@
 
     const/high16 v9, 0x40c00000    # 6.0f
 
-    .line 581
+    .line 591
     invoke-static {v3, v9}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
 
-    move-result v11
+    move-result v10
 
     const/high16 v12, 0x40000000    # 2.0f
 
@@ -1088,17 +1042,17 @@
 
     move-result v15
 
-    invoke-virtual {v8, v11, v13, v14, v15}, Landroid/widget/TextView;->setPadding(IIII)V
+    invoke-virtual {v8, v10, v13, v14, v15}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 582
+    .line 592
     invoke-virtual {v5, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 583
+    .line 593
     new-instance v8, Landroid/view/View;
 
     invoke-direct {v8, v3}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    new-instance v11, Landroid/widget/LinearLayout$LayoutParams;
+    new-instance v10, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v13, 0x0
 
@@ -1106,9 +1060,9 @@
 
     const/high16 v15, 0x3f800000    # 1.0f
 
-    invoke-direct {v11, v13, v14, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    invoke-direct {v10, v13, v14, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    invoke-virtual {v5, v8, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v5, v8, v10}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     if-nez p4, :cond_2
 
@@ -1116,7 +1070,7 @@
 
     goto :goto_1
 
-    .line 584
+    .line 594
     :cond_1
     const-string v8, "scores"
 
@@ -1131,144 +1085,143 @@
     const/4 v8, 0x0
 
     :goto_2
+    const/high16 v10, 0x41400000    # 12.0f
+
+    .line 595
+    const-string v4, "graphik_app_regular"
+
     if-eqz v8, :cond_3
 
-    .line 585
-    const-string v11, "votes"
+    const-string v12, "votes"
 
-    invoke-virtual {v2, v11}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
+    invoke-virtual {v2, v12}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
 
     move-result v16
 
     if-lez v16, :cond_3
 
-    .line 586
-    new-instance v4, Ljava/lang/StringBuilder;
+    .line 596
+    new-instance v11, Ljava/lang/StringBuilder;
 
-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
 
     sget-object v17, Lcom/scarlata/blind/Ratings;->ES:Ljava/util/Locale;
 
     invoke-static/range {v17 .. v17}, Ljava/text/NumberFormat;->getIntegerInstance(Ljava/util/Locale;)Ljava/text/NumberFormat;
 
-    move-result-object v12
+    move-result-object v15
 
-    invoke-virtual {v2, v11}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
+    invoke-virtual {v2, v12}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
 
-    move-result v11
+    move-result v12
 
     move-object/from16 v18, v8
 
-    int-to-long v7, v11
+    int-to-long v7, v12
 
-    invoke-virtual {v12, v7, v8}, Ljava/text/NumberFormat;->format(J)Ljava/lang/String;
+    invoke-virtual {v15, v7, v8}, Ljava/text/NumberFormat;->format(J)Ljava/lang/String;
 
     move-result-object v7
 
-    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v11, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     const-string v7, " votos"
 
-    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v11, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v11}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v7
 
-    const v7, -0x998878
+    const v8, -0x998878
 
-    invoke-static {v3, v4, v7, v10}, Lcom/scarlata/blind/Ratings;->text(Landroid/content/Context;Ljava/lang/String;IF)Landroid/widget/TextView;
+    invoke-static {v3, v7, v8, v10, v4}, Lcom/scarlata/blind/Ratings;->text(Landroid/content/Context;Ljava/lang/String;IFLjava/lang/String;)Landroid/widget/TextView;
 
-    move-result-object v4
+    move-result-object v7
 
-    invoke-virtual {v5, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v5, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
     goto :goto_3
 
     :cond_3
     move-object/from16 v18, v8
 
-    .line 588
+    .line 598
     :goto_3
     invoke-virtual {v1, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 589
-    new-instance v4, Landroid/view/View;
+    .line 599
+    new-instance v7, Landroid/view/View;
 
-    invoke-direct {v4, v3}, Landroid/view/View;-><init>(Landroid/content/Context;)V
+    invoke-direct {v7, v3}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    const v7, -0xbbaa9a
+    const v8, -0xbbaa9a
 
-    .line 590
-    invoke-virtual {v4, v7}, Landroid/view/View;->setBackgroundColor(I)V
+    .line 600
+    invoke-virtual {v7, v8}, Landroid/view/View;->setBackgroundColor(I)V
 
-    .line 591
-    new-instance v7, Landroid/widget/LinearLayout$LayoutParams;
+    .line 601
+    new-instance v8, Landroid/widget/LinearLayout$LayoutParams;
 
-    const/high16 v8, 0x3f000000    # 0.5f
+    const/high16 v11, 0x3f000000    # 0.5f
 
-    invoke-static {v3, v8}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
-
-    move-result v8
-
-    invoke-static {v14, v8}, Ljava/lang/Math;->max(II)I
-
-    move-result v8
-
-    const/4 v11, -0x1
-
-    invoke-direct {v7, v11, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    const/high16 v8, 0x40a00000    # 5.0f
-
-    .line 592
-    invoke-static {v3, v8}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
+    invoke-static {v3, v11}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
 
     move-result v11
 
-    const/high16 v12, 0x41200000    # 10.0f
+    invoke-static {v14, v11}, Ljava/lang/Math;->max(II)I
 
-    invoke-static {v3, v12}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
+    move-result v11
 
-    move-result v14
+    const/4 v12, -0x1
 
-    invoke-virtual {v7, v13, v11, v13, v14}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
+    invoke-direct {v8, v12, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 593
-    invoke-virtual {v1, v4, v7}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    const/high16 v11, 0x40a00000    # 5.0f
 
-    .line 596
+    .line 602
+    invoke-static {v3, v11}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
+
+    move-result v11
+
+    const/high16 v15, 0x41200000    # 10.0f
+
+    invoke-static {v3, v15}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
+
+    move-result v12
+
+    invoke-virtual {v8, v13, v11, v13, v12}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
+
+    .line 603
+    invoke-virtual {v1, v7, v8}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 606
     invoke-virtual {v5, v6}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     if-eqz v18, :cond_4
 
-    const/4 v4, 0x0
+    const/4 v6, 0x0
 
-    goto :goto_4
-
+    .line 607
     :cond_4
-    move-object v4, v6
-
-    .line 597
-    :goto_4
-    invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+    invoke-virtual {v1, v6}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
     if-nez v18, :cond_5
 
-    const/4 v4, 0x1
+    move v5, v14
 
-    goto :goto_5
+    goto :goto_4
 
     :cond_5
-    move v4, v13
+    move v5, v13
 
-    .line 598
-    :goto_5
-    invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->setClickable(Z)V
-
-    const/high16 v4, 0x41500000    # 13.0f
+    .line 608
+    :goto_4
+    invoke-virtual {v1, v5}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
     const v5, -0x665545
+
+    const/high16 v6, 0x41600000    # 14.0f
 
     if-nez v18, :cond_7
 
@@ -1276,15 +1229,15 @@
 
     move-object/from16 v0, p4
 
-    goto :goto_6
+    goto :goto_5
 
-    .line 600
+    .line 610
     :cond_6
     new-instance v2, Ljava/lang/StringBuilder;
 
-    const-string v6, "Sin nota en "
+    const-string v7, "Sin nota en "
 
-    invoke-direct {v2, v6}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+    invoke-direct {v2, v7}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
     iget-object v0, v0, Lcom/scarlata/blind/Ratings$Source;->name:Ljava/lang/String;
 
@@ -1298,8 +1251,8 @@
 
     move-result-object v0
 
-    :goto_6
-    invoke-static {v3, v0, v5, v4}, Lcom/scarlata/blind/Ratings;->text(Landroid/content/Context;Ljava/lang/String;IF)Landroid/widget/TextView;
+    :goto_5
+    invoke-static {v3, v0, v5, v6, v4}, Lcom/scarlata/blind/Ratings;->text(Landroid/content/Context;Ljava/lang/String;IFLjava/lang/String;)Landroid/widget/TextView;
 
     move-result-object v0
 
@@ -1307,256 +1260,409 @@
 
     return-void
 
-    .line 604
+    .line 614
     :cond_7
-    new-instance v6, Ljava/util/ArrayList;
+    new-instance v7, Ljava/util/ArrayList;
 
-    invoke-direct {v6}, Ljava/util/ArrayList;-><init>()V
+    invoke-direct {v7}, Ljava/util/ArrayList;-><init>()V
 
-    move-object/from16 v7, v18
+    move-object/from16 v8, v18
 
-    .line 606
-    invoke-virtual {v7, v13}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+    .line 616
+    invoke-virtual {v8, v13}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v11
 
-    const-string v14, "label"
+    const-string v12, "label"
 
-    invoke-virtual {v11, v14}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
+    invoke-virtual {v11, v12}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
 
     move-result v11
 
-    const/high16 v8, 0x41000000    # 8.0f
+    const-string v15, "bars"
 
-    if-eqz v11, :cond_8
+    if-eqz v11, :cond_9
 
-    .line 607
+    .line 617
     invoke-static {v3}, Lcom/scarlata/blind/Ratings;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
-
-    move-result-object v0
-
-    move v2, v13
-
-    .line 608
-    :goto_7
-    invoke-virtual {v7}, Lorg/json/JSONArray;->length()I
-
-    move-result v10
-
-    if-ge v2, v10, :cond_c
-
-    .line 609
-    invoke-virtual {v7, v2}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
-
-    move-result-object v10
-
-    .line 610
-    invoke-static {v3}, Lcom/scarlata/blind/Ratings;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v11
 
-    const/16 v12, 0x10
-
-    .line 611
-    invoke-virtual {v11, v12}, Landroid/widget/LinearLayout;->setGravity(I)V
-
-    .line 612
-    invoke-static {v3, v9}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
-
-    move-result v12
-
-    invoke-virtual {v11, v13, v13, v13, v12}, Landroid/widget/LinearLayout;->setPadding(IIII)V
-
-    .line 613
-    invoke-virtual {v10, v14}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v12
-
-    invoke-static {v3, v12, v5, v4}, Lcom/scarlata/blind/Ratings;->text(Landroid/content/Context;Ljava/lang/String;IF)Landroid/widget/TextView;
-
-    move-result-object v12
-
-    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/high16 v5, 0x42c00000    # 96.0f
-
-    invoke-static {v3, v5}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
-
-    move-result v5
-
-    const/4 v9, -0x2
-
-    invoke-direct {v4, v5, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v11, v12, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 614
-    invoke-static {v3, v10}, Lcom/scarlata/blind/Ratings;->track(Landroid/content/Context;Lorg/json/JSONObject;)Landroid/widget/LinearLayout;
-
-    move-result-object v4
-
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
-
-    invoke-static {v3, v8}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
-
-    move-result v12
-
-    invoke-direct {v5, v13, v12, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
-
-    invoke-virtual {v11, v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
-    .line 615
-    new-instance v4, Lcom/scarlata/blind/Ratings$ScoreText;
-
-    const/high16 v5, 0x41a00000    # 20.0f
-
-    invoke-direct {v4, v3, v10, v5}, Lcom/scarlata/blind/Ratings$ScoreText;-><init>(Landroid/content/Context;Lorg/json/JSONObject;F)V
-
-    .line 616
-    iget-object v5, v4, Lcom/scarlata/blind/Ratings$ScoreText;->view:Landroid/widget/TextView;
-
-    const v10, 0x800005
-
-    invoke-virtual {v5, v10}, Landroid/widget/TextView;->setGravity(I)V
-
-    .line 617
-    iget-object v5, v4, Lcom/scarlata/blind/Ratings$ScoreText;->view:Landroid/widget/TextView;
-
-    const/high16 v10, 0x41200000    # 10.0f
-
-    invoke-static {v3, v10}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
-
-    move-result v12
-
-    invoke-virtual {v5, v12, v13, v13, v13}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 618
-    iget-object v5, v4, Lcom/scarlata/blind/Ratings$ScoreText;->view:Landroid/widget/TextView;
-
-    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
-
-    const/high16 v8, 0x42a80000    # 84.0f
-
-    invoke-static {v3, v8}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
-
-    move-result v8
-
-    invoke-direct {v12, v8, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
-
-    invoke-virtual {v11, v5, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
-
     .line 619
-    invoke-interface {v6, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    const-string v14, "Popcornmeter"
+
+    invoke-static {v3, v14, v13, v6, v4}, Lcom/scarlata/blind/Ratings;->text(Landroid/content/Context;Ljava/lang/String;IFLjava/lang/String;)Landroid/widget/TextView;
+
+    move-result-object v18
 
     .line 620
-    invoke-virtual {v0, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    add-int/lit8 v2, v2, 0x1
-
-    move v12, v10
-
-    const/high16 v4, 0x41500000    # 13.0f
-
-    const v5, -0x665545
-
-    const/high16 v8, 0x41000000    # 8.0f
-
-    const/high16 v9, 0x40c00000    # 6.0f
-
-    goto :goto_7
-
-    .line 623
-    :cond_8
-    invoke-static {v3}, Lcom/scarlata/blind/Ratings;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
-
-    move-result-object v4
-
-    const/16 v5, 0x50
-
-    .line 624
-    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->setGravity(I)V
-
-    .line 625
-    const-string v5, "\u2605"
-
-    iget v8, v0, Lcom/scarlata/blind/Ratings$Source;->star:I
-
-    invoke-static {v3, v5, v8, v10}, Lcom/scarlata/blind/Ratings;->text(Landroid/content/Context;Ljava/lang/String;IF)Landroid/widget/TextView;
+    invoke-virtual/range {v18 .. v18}, Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
 
     move-result-object v5
 
-    invoke-virtual {v4, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-virtual {v5, v14}, Landroid/text/TextPaint;->measureText(Ljava/lang/String;)F
+
+    move-result v5
+
+    float-to-int v5, v5
+
+    invoke-static {v3, v10}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
+
+    move-result v10
+
+    add-int/2addr v5, v10
+
+    move v10, v13
+
+    .line 621
+    :goto_6
+    invoke-virtual {v8}, Lorg/json/JSONArray;->length()I
+
+    move-result v14
+
+    if-ge v10, v14, :cond_8
+
+    .line 622
+    invoke-virtual {v8, v10}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v14
+
+    .line 623
+    invoke-static {v3}, Lcom/scarlata/blind/Ratings;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
+
+    move-result-object v6
+
+    const/16 v13, 0x10
+
+    .line 624
+    invoke-virtual {v6, v13}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 625
+    invoke-static {v3, v9}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
+
+    move-result v13
+
+    const/4 v9, 0x0
+
+    invoke-virtual {v6, v9, v9, v9, v13}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
     .line 626
-    const-string v5, "bars"
+    invoke-virtual {v14, v12}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-virtual {v2, v5}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+    move-result-object v13
 
-    move-result-object v2
+    move-object/from16 v19, v12
+
+    const v9, -0x665545
+
+    const/high16 v12, 0x41600000    # 14.0f
+
+    invoke-static {v3, v13, v9, v12, v4}, Lcom/scarlata/blind/Ratings;->text(Landroid/content/Context;Ljava/lang/String;IFLjava/lang/String;)Landroid/widget/TextView;
+
+    move-result-object v13
+
+    new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v12, -0x2
+
+    invoke-direct {v9, v5, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v6, v13, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 627
-    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+    invoke-static {v3, v14}, Lcom/scarlata/blind/Ratings;->track(Landroid/content/Context;Lorg/json/JSONObject;)Landroid/widget/LinearLayout;
 
-    const/high16 v8, 0x42600000    # 56.0f
+    move-result-object v9
 
-    if-eqz v2, :cond_9
+    new-instance v12, Landroid/widget/LinearLayout$LayoutParams;
 
-    move v9, v8
+    move/from16 p0, v5
 
-    goto :goto_8
+    const/high16 v13, 0x41000000    # 8.0f
 
-    :cond_9
-    const/high16 v9, 0x41000000    # 8.0f
+    invoke-static {v3, v13}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
 
-    :goto_8
-    invoke-static {v3, v9}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
+    move-result v5
 
-    move-result v9
+    move-object/from16 v21, v4
 
-    invoke-direct {v5, v13, v9, v15}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+    const/4 v4, 0x0
 
-    const/high16 v9, 0x40a00000    # 5.0f
+    const/high16 v13, 0x3f800000    # 1.0f
+
+    invoke-direct {v12, v4, v5, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    invoke-virtual {v6, v9, v12}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
     .line 628
+    new-instance v4, Lcom/scarlata/blind/Ratings$ScoreText;
+
+    invoke-direct {v4, v3, v14}, Lcom/scarlata/blind/Ratings$ScoreText;-><init>(Landroid/content/Context;Lorg/json/JSONObject;)V
+
+    .line 629
+    iget-object v5, v4, Lcom/scarlata/blind/Ratings$ScoreText;->view:Landroid/widget/TextView;
+
+    const v9, 0x800005
+
+    invoke-virtual {v5, v9}, Landroid/widget/TextView;->setGravity(I)V
+
+    .line 630
+    new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v9, 0x41300000    # 11.0f
+
+    invoke-static {v3, v9}, Lcom/scarlata/blind/Ratings;->sp(Landroid/content/Context;F)I
+
+    move-result v12
+
+    const/4 v9, 0x5
+
+    mul-int/2addr v12, v9
+
+    const/4 v9, -0x2
+
+    invoke-direct {v5, v12, v9}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    const/high16 v9, 0x41000000    # 8.0f
+
+    .line 631
     invoke-static {v3, v9}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
 
-    move-result v11
+    move-result v12
 
-    invoke-static {v3, v9}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
+    invoke-virtual {v5, v12}, Landroid/widget/LinearLayout$LayoutParams;->setMarginStart(I)V
 
-    move-result v9
+    .line 632
+    iget-object v9, v4, Lcom/scarlata/blind/Ratings$ScoreText;->view:Landroid/widget/TextView;
 
-    if-eqz v2, :cond_a
+    invoke-virtual {v6, v9, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    move v12, v13
+    .line 633
+    invoke-interface {v7, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
-    goto :goto_9
+    .line 634
+    invoke-virtual {v11, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    :cond_a
-    const/high16 v12, 0x40000000    # 2.0f
+    add-int/lit8 v10, v10, 0x1
 
+    move/from16 v5, p0
+
+    move-object/from16 v12, v19
+
+    move-object/from16 v4, v21
+
+    const/high16 v6, 0x41600000    # 14.0f
+
+    const/high16 v9, 0x40c00000    # 6.0f
+
+    const/4 v13, 0x0
+
+    goto/16 :goto_6
+
+    :cond_8
+    move-object/from16 v21, v4
+
+    goto/16 :goto_a
+
+    :cond_9
+    move-object/from16 v21, v4
+
+    .line 637
+    invoke-static {v3}, Lcom/scarlata/blind/Ratings;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
+
+    move-result-object v11
+
+    const/16 v4, 0x50
+
+    .line 638
+    invoke-virtual {v11, v4}, Landroid/widget/LinearLayout;->setGravity(I)V
+
+    .line 640
+    invoke-static/range {p2 .. p2}, Lcom/scarlata/blind/Ratings;->letterboxdStar(Landroid/view/View;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v4
+
+    .line 641
+    iget v5, v0, Lcom/scarlata/blind/Ratings$Source;->star:I
+
+    const/4 v6, 0x1
+
+    invoke-static {v3, v4, v5, v6}, Lcom/scarlata/blind/Ratings;->stars(Landroid/content/Context;Landroid/graphics/drawable/Drawable;II)Landroid/widget/LinearLayout;
+
+    move-result-object v5
+
+    invoke-virtual {v11, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
+    .line 642
+    invoke-virtual {v2, v15}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
+
+    move-result-object v5
+
+    .line 643
+    invoke-static {v3}, Lcom/scarlata/blind/Ratings;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
+
+    move-result-object v9
+
+    .line 644
+    new-instance v10, Lcom/scarlata/blind/Ratings$ScoreText;
+
+    const/4 v12, 0x0
+
+    invoke-virtual {v8, v12}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+
+    move-result-object v13
+
+    invoke-direct {v10, v3, v13}, Lcom/scarlata/blind/Ratings$ScoreText;-><init>(Landroid/content/Context;Lorg/json/JSONObject;)V
+
+    .line 645
+    iget-object v12, v10, Lcom/scarlata/blind/Ratings$ScoreText;->view:Landroid/widget/TextView;
+
+    invoke-virtual {v12, v6}, Landroid/widget/TextView;->setGravity(I)V
+
+    .line 646
+    iget-object v12, v10, Lcom/scarlata/blind/Ratings$ScoreText;->view:Landroid/widget/TextView;
+
+    invoke-virtual {v12, v6}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
+
+    .line 647
+    iget-object v6, v10, Lcom/scarlata/blind/Ratings$ScoreText;->view:Landroid/widget/TextView;
+
+    const/high16 v12, 0x41c00000    # 24.0f
+
+    invoke-static {v3, v12}, Lcom/scarlata/blind/Ratings;->sp(Landroid/content/Context;F)I
+
+    move-result v12
+
+    invoke-virtual {v6, v12}, Landroid/widget/TextView;->setLineHeight(I)V
+
+    .line 648
+    iget-object v6, v10, Lcom/scarlata/blind/Ratings$ScoreText;->view:Landroid/widget/TextView;
+
+    const/high16 v12, 0x40800000    # 4.0f
+
+    invoke-static {v3, v12}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
+
+    move-result v13
+
+    invoke-static {v3, v12}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
+
+    move-result v14
+
+    const/4 v12, 0x0
+
+    invoke-virtual {v6, v12, v13, v12, v14}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 649
+    iget-object v6, v10, Lcom/scarlata/blind/Ratings$ScoreText;->view:Landroid/widget/TextView;
+
+    new-instance v13, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/4 v12, -0x2
+
+    const/4 v14, -0x1
+
+    invoke-direct {v13, v14, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v9, v6, v13}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 650
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v6, v12, v12}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    const/high16 v12, 0x40800000    # 4.0f
+
+    .line 651
     invoke-static {v3, v12}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
 
     move-result v12
 
-    :goto_9
-    invoke-virtual {v5, v11, v13, v9, v12}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
+    const/4 v13, 0x0
 
-    if-eqz v2, :cond_b
+    invoke-virtual {v6, v13, v12, v13, v13}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 629
-    invoke-static {v3, v8}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
+    .line 652
+    iget v12, v0, Lcom/scarlata/blind/Ratings$Source;->star:I
 
-    move-result v8
+    const/4 v14, 0x5
 
-    invoke-static {v3, v2, v8}, Lcom/scarlata/blind/Ratings;->chart(Landroid/content/Context;Lorg/json/JSONArray;I)Landroid/widget/LinearLayout;
+    invoke-static {v3, v4, v12, v14}, Lcom/scarlata/blind/Ratings;->stars(Landroid/content/Context;Landroid/graphics/drawable/Drawable;II)Landroid/widget/LinearLayout;
+
+    move-result-object v4
+
+    invoke-virtual {v9, v4, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 653
+    invoke-virtual {v9, v13, v13}, Landroid/widget/LinearLayout;->measure(II)V
+
+    .line 654
+    invoke-virtual {v9}, Landroid/widget/LinearLayout;->getMeasuredHeight()I
+
+    move-result v4
+
+    .line 655
+    new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
+
+    if-eqz v5, :cond_a
+
+    move v14, v4
+
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    const/high16 v12, 0x41000000    # 8.0f
+
+    goto :goto_7
+
+    :cond_a
+    const/high16 v12, 0x41000000    # 8.0f
+
+    invoke-static {v3, v12}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
+
+    move-result v14
+
+    const/high16 v2, 0x3f800000    # 1.0f
+
+    :goto_7
+    invoke-direct {v6, v13, v14, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
+
+    .line 656
+    invoke-static {v3, v12}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
+
+    move-result v2
+
+    invoke-static {v3, v12}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
+
+    move-result v14
+
+    if-eqz v5, :cond_b
+
+    move v12, v13
+
+    goto :goto_8
+
+    :cond_b
+    const/high16 v12, 0x40000000    # 2.0f
+
+    invoke-static {v3, v12}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
+
+    move-result v20
+
+    move/from16 v12, v20
+
+    :goto_8
+    invoke-virtual {v6, v2, v13, v14, v12}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
+
+    if-eqz v5, :cond_c
+
+    .line 657
+    invoke-static {v3, v5, v4}, Lcom/scarlata/blind/Ratings;->chart(Landroid/content/Context;Lorg/json/JSONArray;I)Landroid/widget/LinearLayout;
 
     move-result-object v2
 
-    goto :goto_a
+    goto :goto_9
 
-    :cond_b
-    invoke-virtual {v7, v13}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+    :cond_c
+    invoke-virtual {v8, v13}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v2
 
@@ -1564,86 +1670,105 @@
 
     move-result-object v2
 
+    :goto_9
+    invoke-virtual {v11, v2, v6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 658
+    new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
+
+    const/high16 v4, 0x41300000    # 11.0f
+
+    invoke-static {v3, v4}, Lcom/scarlata/blind/Ratings;->sp(Landroid/content/Context;F)I
+
+    move-result v4
+
+    const/4 v5, 0x5
+
+    mul-int/2addr v4, v5
+
+    const/4 v5, -0x2
+
+    invoke-direct {v2, v4, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v11, v9, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    .line 659
+    invoke-interface {v7, v10}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    .line 661
     :goto_a
-    invoke-virtual {v4, v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+    invoke-virtual {v1, v11}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 630
-    invoke-static {v3}, Lcom/scarlata/blind/Ratings;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
+    .line 662
+    invoke-static {v11, v7}, Lcom/scarlata/blind/Ratings;->pressForStars(Landroid/view/View;Ljava/util/List;)V
 
-    move-result-object v2
+    .line 663
+    iget-object v0, v0, Lcom/scarlata/blind/Ratings$Source;->key:Ljava/lang/String;
 
-    const/4 v5, 0x1
+    const-string v2, "imdb"
 
-    .line 631
-    invoke-virtual {v2, v5}, Landroid/widget/LinearLayout;->setGravity(I)V
+    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    .line 632
-    new-instance v8, Lcom/scarlata/blind/Ratings$ScoreText;
+    move-result v0
 
-    invoke-virtual {v7, v13}, Lorg/json/JSONArray;->optJSONObject(I)Lorg/json/JSONObject;
+    if-eqz v0, :cond_d
 
-    move-result-object v7
+    move-object/from16 v0, p3
 
-    const/high16 v9, 0x41e00000    # 28.0f
+    invoke-virtual {v0, v15}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
 
-    invoke-direct {v8, v3, v7, v9}, Lcom/scarlata/blind/Ratings$ScoreText;-><init>(Landroid/content/Context;Lorg/json/JSONObject;F)V
+    move-result v0
 
-    .line 633
-    iget-object v7, v8, Lcom/scarlata/blind/Ratings$ScoreText;->view:Landroid/widget/TextView;
+    if-nez v0, :cond_d
 
-    invoke-virtual {v7, v5}, Landroid/widget/TextView;->setGravity(I)V
+    .line 665
+    const-string v0, "Information courtesy of IMDb (https://www.imdb.com). Used with permission."
 
-    .line 634
-    iget-object v5, v8, Lcom/scarlata/blind/Ratings$ScoreText;->view:Landroid/widget/TextView;
+    const v2, -0xaa9989
 
-    invoke-virtual {v2, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    move-object/from16 v5, v21
 
-    .line 635
-    const-string v5, "\u2605\u2605\u2605\u2605\u2605"
+    const/high16 v4, 0x41200000    # 10.0f
 
-    iget v0, v0, Lcom/scarlata/blind/Ratings$Source;->star:I
-
-    invoke-static {v3, v5, v0, v10}, Lcom/scarlata/blind/Ratings;->text(Landroid/content/Context;Ljava/lang/String;IF)Landroid/widget/TextView;
+    invoke-static {v3, v0, v2, v4, v5}, Lcom/scarlata/blind/Ratings;->text(Landroid/content/Context;Ljava/lang/String;IFLjava/lang/String;)Landroid/widget/TextView;
 
     move-result-object v0
 
-    invoke-virtual {v2, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    const/high16 v2, 0x41000000    # 8.0f
 
-    .line 636
-    invoke-virtual {v4, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    .line 666
+    invoke-static {v3, v2}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
 
-    .line 637
-    invoke-interface {v6, v8}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    move-result v2
 
-    move-object v0, v4
+    const/4 v3, 0x0
 
-    .line 639
-    :cond_c
+    invoke-virtual {v0, v3, v2, v3, v3}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 667
     invoke-virtual {v1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 640
-    invoke-static {v0, v6}, Lcom/scarlata/blind/Ratings;->pressForStars(Landroid/view/View;Ljava/util/List;)V
-
+    :cond_d
     return-void
 .end method
 
 .method private static fill(Landroid/widget/LinearLayout;Lcom/scarlata/blind/Ratings$Film;)V
     .locals 12
 
-    .line 220
+    .line 227
     invoke-virtual {p0}, Landroid/widget/LinearLayout;->getContext()Landroid/content/Context;
 
     move-result-object v0
 
-    .line 221
+    .line 228
     invoke-virtual {p0}, Landroid/widget/LinearLayout;->removeAllViews()V
 
-    .line 222
+    .line 229
     invoke-static {v0}, Lcom/scarlata/blind/Ratings;->chosen(Landroid/content/Context;)Ljava/util/Set;
 
     move-result-object v1
 
-    .line 223
+    .line 230
     sget-object v2, Lcom/scarlata/blind/Ratings;->SOURCES:[Lcom/scarlata/blind/Ratings$Source;
 
     array-length v3, v2
@@ -1659,7 +1784,7 @@
 
     aget-object v7, v2, v5
 
-    .line 224
+    .line 231
     iget-object v8, v7, Lcom/scarlata/blind/Ratings$Source;->key:Ljava/lang/String;
 
     invoke-interface {v1, v8}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
@@ -1670,13 +1795,13 @@
 
     goto :goto_1
 
-    .line 225
+    .line 232
     :cond_0
     invoke-static {v0}, Lcom/scarlata/blind/Ratings;->column(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v8
 
-    .line 226
+    .line 233
     new-instance v9, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v10, -0x1
@@ -1685,17 +1810,17 @@
 
     invoke-direct {v9, v10, v11}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 227
+    .line 234
     invoke-static {v0, v6}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
 
     move-result v6
 
     invoke-virtual {v9, v4, v6, v4, v4}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 228
+    .line 235
     invoke-virtual {p0, v8, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 229
+    .line 236
     invoke-static {p1, v7, v8}, Lcom/scarlata/blind/Ratings;->start(Lcom/scarlata/blind/Ratings$Film;Lcom/scarlata/blind/Ratings$Source;Landroid/widget/LinearLayout;)V
 
     :goto_1
@@ -1704,64 +1829,115 @@
     goto :goto_0
 
     :cond_1
-    const v2, -0x998878
-
-    const/high16 v3, 0x41400000    # 12.0f
-
-    .line 231
-    const-string v5, "\u2699 Notas de otras webs"
-
-    invoke-static {v0, v5, v2, v3}, Lcom/scarlata/blind/Ratings;->text(Landroid/content/Context;Ljava/lang/String;IF)Landroid/widget/TextView;
-
-    move-result-object v2
-
-    .line 232
-    invoke-static {v0, v6}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
-
-    move-result v3
-
-    const/high16 v5, 0x41000000    # 8.0f
-
-    invoke-static {v0, v5}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
-
-    move-result v5
-
-    invoke-virtual {v2, v4, v3, v4, v5}, Landroid/widget/TextView;->setPadding(IIII)V
-
-    .line 233
-    new-instance v3, Lcom/scarlata/blind/Ratings$2;
-
-    invoke-direct {v3, p0, p1}, Lcom/scarlata/blind/Ratings$2;-><init>(Landroid/widget/LinearLayout;Lcom/scarlata/blind/Ratings$Film;)V
-
-    invoke-virtual {v2, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
-
-    .line 236
-    invoke-virtual {p0, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
-
-    .line 237
-    const-string p1, "imdb"
-
-    invoke-interface {v1, p1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
-
-    move-result p1
-
-    if-eqz p1, :cond_2
-
-    const p1, -0xaa9989
-
-    const/high16 v1, 0x41200000    # 10.0f
+    const/high16 v1, 0x41400000    # 12.0f
 
     .line 238
-    const-string v2, "Information courtesy of IMDb (https://www.imdb.com). Used with permission."
+    const-string v2, "graphik_app_regular"
 
-    invoke-static {v0, v2, p1, v1}, Lcom/scarlata/blind/Ratings;->text(Landroid/content/Context;Ljava/lang/String;IF)Landroid/widget/TextView;
+    const-string v3, "\u2699 Notas de otras webs"
 
-    move-result-object p1
+    const v5, -0x998878
 
-    invoke-virtual {p0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+    invoke-static {v0, v3, v5, v1, v2}, Lcom/scarlata/blind/Ratings;->text(Landroid/content/Context;Ljava/lang/String;IFLjava/lang/String;)Landroid/widget/TextView;
 
-    :cond_2
+    move-result-object v1
+
+    .line 239
+    invoke-static {v0, v6}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
+
+    move-result v2
+
+    const/high16 v3, 0x41000000    # 8.0f
+
+    invoke-static {v0, v3}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
+
+    move-result v0
+
+    invoke-virtual {v1, v4, v2, v4, v0}, Landroid/widget/TextView;->setPadding(IIII)V
+
+    .line 240
+    new-instance v0, Lcom/scarlata/blind/Ratings$2;
+
+    invoke-direct {v0, p0, p1}, Lcom/scarlata/blind/Ratings$2;-><init>(Landroid/widget/LinearLayout;Lcom/scarlata/blind/Ratings$Film;)V
+
+    invoke-virtual {v1, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
+
+    .line 243
+    invoke-virtual {p0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
+
     return-void
+.end method
+
+.method private static font(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/Typeface;
+    .locals 3
+
+    .line 809
+    :try_start_0
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    const-string v2, "font"
+
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {v1, p1, v2, p0}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result p0
+
+    invoke-virtual {v0, p0}, Landroid/content/res/Resources;->getFont(I)Landroid/graphics/Typeface;
+
+    move-result-object p0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-object p0
+
+    .line 811
+    :catch_0
+    const-string p0, "graphik_app_semibold"
+
+    invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_0
+
+    sget-object p0, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
+
+    return-object p0
+
+    .line 812
+    :cond_0
+    const-string p0, "graphik_app_extra_light"
+
+    invoke-virtual {p1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1
+
+    const-string p0, "sans-serif-light"
+
+    goto :goto_0
+
+    :cond_1
+    const-string p0, "sans-serif"
+
+    :goto_0
+    const/4 p1, 0x0
+
+    invoke-static {p0, p1}, Landroid/graphics/Typeface;->create(Ljava/lang/String;I)Landroid/graphics/Typeface;
+
+    move-result-object p0
+
+    return-object p0
 .end method
 
 .method static imdbFromApi(Ljava/lang/String;)Lorg/json/JSONObject;
@@ -1772,12 +1948,12 @@
         }
     .end annotation
 
-    .line 360
+    .line 364
     const-string v0, "voteCount"
 
     const-string v1, "UTF-8"
 
-    .line 362
+    .line 366
     new-instance v2, Lorg/json/JSONObject;
 
     invoke-direct {v2}, Lorg/json/JSONObject;-><init>()V
@@ -1806,7 +1982,7 @@
 
     move-result-object p0
 
-    .line 363
+    .line 367
     const-string v2, "https://api.graphql.imdb.com/"
 
     invoke-static {v2}, Lcom/scarlata/blind/Ratings;->open(Ljava/lang/String;)Ljava/net/HttpURLConnection;
@@ -1815,32 +1991,32 @@
 
     const/4 v3, 0x1
 
-    .line 365
+    .line 369
     :try_start_0
     invoke-virtual {v2, v3}, Ljava/net/HttpURLConnection;->setDoOutput(Z)V
 
-    .line 366
+    .line 370
     const-string v4, "Content-Type"
 
     const-string v5, "application/json"
 
     invoke-virtual {v2, v4, v5}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 367
+    .line 371
     const-string v4, "x-imdb-client-name"
 
     const-string v5, "blind-rating-for-letterboxd"
 
     invoke-virtual {v2, v4, v5}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 368
+    .line 372
     invoke-virtual {v2}, Ljava/net/HttpURLConnection;->getOutputStream()Ljava/io/OutputStream;
 
     move-result-object v4
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_6
 
-    .line 369
+    .line 373
     :try_start_1
     invoke-virtual {p0}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
 
@@ -1856,11 +2032,11 @@
 
     if-eqz v4, :cond_0
 
-    .line 370
+    .line 374
     :try_start_2
     invoke-virtual {v4}, Ljava/io/OutputStream;->close()V
 
-    .line 372
+    .line 376
     :cond_0
     invoke-virtual {v2}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
@@ -1881,7 +2057,7 @@
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_2
 
-    .line 373
+    .line 377
     :try_start_4
     new-instance v4, Lorg/json/JSONObject;
 
@@ -1907,7 +2083,7 @@
 
     if-eqz v1, :cond_1
 
-    .line 374
+    .line 378
     :try_start_5
     invoke-virtual {v1}, Ljava/util/Scanner;->close()V
     :try_end_5
@@ -1919,7 +2095,7 @@
     :try_start_6
     invoke-virtual {p0}, Ljava/io/InputStream;->close()V
 
-    .line 375
+    .line 379
     :cond_2
     const-string p0, "ratingsSummary"
 
@@ -1935,7 +2111,7 @@
 
     goto :goto_0
 
-    .line 376
+    .line 380
     :cond_3
     const-string v1, "aggregateRating"
 
@@ -1952,12 +2128,12 @@
 
     if-gtz v1, :cond_4
 
-    .line 394
+    .line 398
     invoke-virtual {v2}, Ljava/net/HttpURLConnection;->disconnect()V
 
     return-object v5
 
-    .line 378
+    .line 382
     :cond_4
     :try_start_7
     invoke-virtual {p0, v0}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
@@ -1968,7 +2144,7 @@
 
     move-result-object p0
 
-    .line 379
+    .line 383
     const-string v1, "aggregateRatingsBreakdown"
 
     invoke-virtual {v4, v1}, Lorg/json/JSONObject;->optJSONObject(Ljava/lang/String;)Lorg/json/JSONObject;
@@ -1981,7 +2157,7 @@
 
     goto :goto_1
 
-    .line 380
+    .line 384
     :cond_5
     const-string v4, "histogram"
 
@@ -1994,7 +2170,7 @@
 
     goto :goto_2
 
-    .line 381
+    .line 385
     :cond_6
     const-string v4, "histogramValues"
 
@@ -2005,7 +2181,7 @@
     :goto_2
     if-eqz v5, :cond_a
 
-    .line 382
+    .line 386
     invoke-virtual {v5}, Lorg/json/JSONArray;->length()I
 
     move-result v1
@@ -2014,14 +2190,14 @@
 
     const/16 v1, 0xa
 
-    .line 383
+    .line 387
     new-array v4, v1, [I
 
     const/4 v6, 0x0
 
     move v7, v6
 
-    .line 384
+    .line 388
     :goto_3
     invoke-virtual {v5}, Lorg/json/JSONArray;->length()I
 
@@ -2029,7 +2205,7 @@
 
     if-ge v7, v8, :cond_8
 
-    .line 385
+    .line 389
     invoke-virtual {v5, v7}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v8
@@ -2046,7 +2222,7 @@
 
     add-int/lit8 v8, v8, -0x1
 
-    .line 386
+    .line 390
     invoke-virtual {v5, v7}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v9
@@ -2062,7 +2238,7 @@
 
     goto :goto_3
 
-    .line 388
+    .line 392
     :cond_8
     new-instance v0, Lorg/json/JSONArray;
 
@@ -2071,7 +2247,7 @@
     :goto_4
     if-ge v6, v1, :cond_9
 
-    .line 389
+    .line 393
     aget v3, v4, v6
 
     invoke-virtual {v0, v3}, Lorg/json/JSONArray;->put(I)Lorg/json/JSONArray;
@@ -2080,7 +2256,7 @@
 
     goto :goto_4
 
-    .line 390
+    .line 394
     :cond_9
     const-string v1, "bars"
 
@@ -2088,7 +2264,7 @@
     :try_end_7
     .catchall {:try_start_7 .. :try_end_7} :catchall_6
 
-    .line 394
+    .line 398
     :cond_a
     invoke-virtual {v2}, Ljava/net/HttpURLConnection;->disconnect()V
 
@@ -2099,7 +2275,7 @@
 
     if-eqz v1, :cond_b
 
-    .line 372
+    .line 376
     :try_start_8
     invoke-virtual {v1}, Ljava/util/Scanner;->close()V
     :try_end_8
@@ -2148,7 +2324,7 @@
 
     if-eqz v4, :cond_d
 
-    .line 368
+    .line 372
     :try_start_c
     invoke-virtual {v4}, Ljava/io/OutputStream;->close()V
     :try_end_c
@@ -2171,10 +2347,10 @@
     :catchall_6
     move-exception p0
 
-    .line 394
+    .line 398
     invoke-virtual {v2}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 395
+    .line 399
     throw p0
 .end method
 
@@ -2190,7 +2366,7 @@
 
     monitor-enter v0
 
-    .line 404
+    .line 408
     :try_start_0
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
@@ -2210,7 +2386,7 @@
 
     if-lez v1, :cond_5
 
-    .line 405
+    .line 409
     new-instance v1, Ljava/io/File;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -2233,7 +2409,7 @@
 
     invoke-direct {v1, v3}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    .line 406
+    .line 410
     const-string v3, "https://datasets.imdbws.com/title.ratings.tsv.gz"
 
     invoke-static {v3}, Lcom/scarlata/blind/Ratings;->open(Ljava/lang/String;)Ljava/net/HttpURLConnection;
@@ -2242,7 +2418,7 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_7
 
-    .line 407
+    .line 411
     :try_start_1
     invoke-virtual {v3}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
@@ -2258,11 +2434,11 @@
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_2
 
-    .line 408
+    .line 412
     :try_start_3
     new-array v6, v2, [B
 
-    .line 409
+    .line 413
     :goto_0
     invoke-virtual {v4, v6}, Ljava/io/InputStream;->read([B)I
 
@@ -2276,7 +2452,7 @@
 
     goto :goto_0
 
-    .line 410
+    .line 414
     :cond_0
     invoke-virtual {v1, p0}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
 
@@ -2286,7 +2462,7 @@
 
     if-eqz v6, :cond_2
 
-    .line 411
+    .line 415
     :try_start_4
     invoke-virtual {v5}, Ljava/io/OutputStream;->close()V
     :try_end_4
@@ -2300,7 +2476,7 @@
     .catch Ljava/io/IOException; {:try_start_5 .. :try_end_5} :catch_0
     .catchall {:try_start_5 .. :try_end_5} :catchall_4
 
-    .line 415
+    .line 419
     :cond_1
     :goto_1
     :try_start_6
@@ -2310,7 +2486,7 @@
 
     goto :goto_5
 
-    .line 410
+    .line 414
     :cond_2
     :try_start_7
     new-instance v6, Ljava/io/IOException;
@@ -2326,7 +2502,7 @@
     :catchall_0
     move-exception v6
 
-    .line 407
+    .line 411
     :try_start_8
     invoke-virtual {v5}, Ljava/io/OutputStream;->close()V
     :try_end_8
@@ -2378,11 +2554,11 @@
     :catch_0
     move-exception v4
 
-    .line 412
+    .line 416
     :try_start_c
     invoke-virtual {v1}, Ljava/io/File;->delete()Z
 
-    .line 413
+    .line 417
     invoke-virtual {p0}, Ljava/io/File;->exists()Z
 
     move-result v1
@@ -2396,17 +2572,17 @@
     :try_end_c
     .catchall {:try_start_c .. :try_end_c} :catchall_4
 
-    .line 415
+    .line 419
     :goto_4
     :try_start_d
     invoke-virtual {v3}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 416
+    .line 420
     throw p0
     :try_end_d
     .catchall {:try_start_d .. :try_end_d} :catchall_7
 
-    .line 418
+    .line 422
     :cond_5
     :goto_5
     :try_start_e
@@ -2431,7 +2607,7 @@
     .catch Ljava/io/IOException; {:try_start_e .. :try_end_e} :catch_1
     .catchall {:try_start_e .. :try_end_e} :catchall_7
 
-    .line 420
+    .line 424
     :try_start_f
     new-instance v2, Ljava/lang/StringBuilder;
 
@@ -2447,7 +2623,7 @@
 
     move-result-object p1
 
-    .line 421
+    .line 425
     :goto_6
     invoke-virtual {v1}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
 
@@ -2455,7 +2631,7 @@
 
     if-eqz v2, :cond_7
 
-    .line 422
+    .line 426
     invoke-virtual {v2, p1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v3
@@ -2464,7 +2640,7 @@
 
     goto :goto_6
 
-    .line 423
+    .line 427
     :cond_6
     const-string p1, "\t"
 
@@ -2474,7 +2650,7 @@
 
     const/4 v2, 0x1
 
-    .line 424
+    .line 428
     aget-object v2, p1, v2
 
     invoke-static {v2}, Ljava/lang/Double;->parseDouble(Ljava/lang/String;)D
@@ -2495,19 +2671,19 @@
     :try_end_f
     .catchall {:try_start_f .. :try_end_f} :catchall_5
 
-    .line 427
+    .line 431
     :try_start_10
     invoke-virtual {v1}, Ljava/io/BufferedReader;->close()V
     :try_end_10
     .catch Ljava/io/IOException; {:try_start_10 .. :try_end_10} :catch_1
     .catchall {:try_start_10 .. :try_end_10} :catchall_7
 
-    .line 424
+    .line 428
     monitor-exit v0
 
     return-object p1
 
-    .line 427
+    .line 431
     :cond_7
     :try_start_11
     invoke-virtual {v1}, Ljava/io/BufferedReader;->close()V
@@ -2515,7 +2691,7 @@
     .catch Ljava/io/IOException; {:try_start_11 .. :try_end_11} :catch_1
     .catchall {:try_start_11 .. :try_end_11} :catchall_7
 
-    .line 426
+    .line 430
     monitor-exit v0
 
     const/4 p0, 0x0
@@ -2525,7 +2701,7 @@
     :catchall_5
     move-exception p1
 
-    .line 418
+    .line 422
     :try_start_12
     invoke-virtual {v1}, Ljava/io/BufferedReader;->close()V
     :try_end_12
@@ -2548,11 +2724,11 @@
     :catch_1
     move-exception p1
 
-    .line 428
+    .line 432
     :try_start_14
     invoke-virtual {p0}, Ljava/io/File;->delete()Z
 
-    .line 429
+    .line 433
     throw p1
 
     :catchall_7
@@ -2573,7 +2749,7 @@
         }
     .end annotation
 
-    .line 349
+    .line 353
     :try_start_0
     invoke-static {p1}, Lcom/scarlata/blind/Ratings;->imdbFromApi(Ljava/lang/String;)Lorg/json/JSONObject;
 
@@ -2583,7 +2759,7 @@
 
     return-object p0
 
-    .line 351
+    .line 355
     :catch_0
     new-instance v0, Ljava/io/File;
 
@@ -2610,7 +2786,7 @@
         }
     .end annotation
 
-    .line 399
+    .line 403
     new-instance v0, Lorg/json/JSONObject;
 
     invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
@@ -2656,6 +2832,57 @@
     return-object p0
 .end method
 
+.method private static letterboxdStar(Landroid/view/View;)Landroid/graphics/drawable/Drawable;
+    .locals 4
+
+    .line 674
+    :try_start_0
+    invoke-virtual {p0}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    .line 675
+    invoke-virtual {p0}, Landroid/view/View;->getRootView()Landroid/view/View;
+
+    move-result-object p0
+
+    invoke-virtual {v0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    const-string v2, "oneStarRating"
+
+    const-string v3, "id"
+
+    invoke-virtual {v0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v2, v3, v0}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v0
+
+    invoke-virtual {p0, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object p0
+
+    .line 676
+    check-cast p0, Landroid/widget/ImageView;
+
+    invoke-virtual {p0}, Landroid/widget/ImageView;->getDrawable()Landroid/graphics/drawable/Drawable;
+
+    move-result-object p0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-object p0
+
+    :catch_0
+    const/4 p0, 0x0
+
+    return-object p0
+.end method
+
 .method private static open(Ljava/lang/String;)Ljava/net/HttpURLConnection;
     .locals 2
     .annotation system Ldalvik/annotation/Throws;
@@ -2664,7 +2891,7 @@
         }
     .end annotation
 
-    .line 340
+    .line 344
     new-instance v0, Ljava/net/URL;
 
     invoke-direct {v0, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
@@ -2677,15 +2904,15 @@
 
     const/16 v0, 0x2710
 
-    .line 341
+    .line 345
     invoke-virtual {p0, v0}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
     const/16 v0, 0x4e20
 
-    .line 342
+    .line 346
     invoke-virtual {p0, v0}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
-    .line 343
+    .line 347
     const-string v0, "User-Agent"
 
     const-string v1, "RatingACiegas/1.3 (Android)"
@@ -2707,12 +2934,12 @@
         }
     .end annotation
 
-    .line 709
+    .line 759
     new-instance v0, Lcom/scarlata/blind/Ratings$11;
 
     invoke-direct {v0, p1}, Lcom/scarlata/blind/Ratings$11;-><init>(Ljava/util/List;)V
 
-    .line 712
+    .line 762
     new-instance v1, Lcom/scarlata/blind/Ratings$12;
 
     invoke-direct {v1, v0, p1}, Lcom/scarlata/blind/Ratings$12;-><init>(Ljava/lang/Runnable;Ljava/util/List;)V
@@ -2725,7 +2952,7 @@
 .method private static read(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Lcom/scarlata/blind/Ratings$Result;)V
     .locals 8
 
-    .line 482
+    .line 486
     :try_start_0
     new-instance v7, Landroid/webkit/WebView;
 
@@ -2739,26 +2966,26 @@
 
     const/4 p0, 0x1
 
-    .line 487
+    .line 491
     new-array v2, p0, [Z
 
     const/4 v0, 0x0
 
     aput-boolean v0, v2, v0
 
-    .line 488
+    .line 492
     new-instance v4, Lcom/scarlata/blind/Ratings$8;
 
     invoke-direct {v4, v2, v7, p3}, Lcom/scarlata/blind/Ratings$8;-><init>([ZLandroid/webkit/WebView;Lcom/scarlata/blind/Ratings$Result;)V
 
-    .line 496
+    .line 500
     sget-object v0, Lcom/scarlata/blind/Ratings;->MAIN:Landroid/os/Handler;
 
     const-wide/16 v5, 0x61a8
 
     invoke-virtual {v0, v4, v5, v6}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 497
+    .line 501
     invoke-static {p1}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
 
     move-result-object v0
@@ -2775,21 +3002,40 @@
 
     move-result-object v1
 
-    .line 498
+    .line 502
     invoke-virtual {v7}, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;
 
     move-result-object v0
 
     invoke-virtual {v0, p0}, Landroid/webkit/WebSettings;->setJavaScriptEnabled(Z)V
 
-    .line 499
+    .line 503
     invoke-virtual {v7}, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;
 
     move-result-object v0
 
     invoke-virtual {v0, p0}, Landroid/webkit/WebSettings;->setBlockNetworkImage(Z)V
 
-    .line 500
+    .line 506
+    invoke-virtual {v7}, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;
+
+    move-result-object p0
+
+    invoke-virtual {v7}, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Landroid/webkit/WebSettings;->getUserAgentString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lcom/scarlata/blind/Ratings;->desktop(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Landroid/webkit/WebSettings;->setUserAgentString(Ljava/lang/String;)V
+
+    .line 507
     new-instance p0, Lcom/scarlata/blind/Ratings$9;
 
     move-object v0, p0
@@ -2804,12 +3050,12 @@
 
     invoke-virtual {v7, p0}, Landroid/webkit/WebView;->setWebViewClient(Landroid/webkit/WebViewClient;)V
 
-    .line 520
+    .line 527
     invoke-virtual {v7, p1}, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V
 
     return-void
 
-    .line 484
+    .line 488
     :catchall_0
     const-string p0, "{}"
 
@@ -2821,7 +3067,7 @@
 .method private static readFilm(Lcom/scarlata/blind/Ratings$Film;Lcom/scarlata/blind/Ratings$Source;Landroid/widget/LinearLayout;Ljava/lang/String;)V
     .locals 3
 
-    .line 436
+    .line 440
     invoke-virtual {p1, p0, p3}, Lcom/scarlata/blind/Ratings$Source;->link(Lcom/scarlata/blind/Ratings$Film;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
@@ -2840,7 +3086,7 @@
 .method private static render(Lcom/scarlata/blind/Ratings$Film;Lcom/scarlata/blind/Ratings$Source;Landroid/widget/LinearLayout;Lorg/json/JSONObject;Ljava/lang/String;)V
     .locals 0
 
-    .line 557
+    .line 568
     :try_start_0
     invoke-static {p0, p1, p2, p3, p4}, Lcom/scarlata/blind/Ratings;->draw(Lcom/scarlata/blind/Ratings$Film;Lcom/scarlata/blind/Ratings$Source;Landroid/widget/LinearLayout;Lorg/json/JSONObject;Ljava/lang/String;)V
     :try_end_0
@@ -2848,7 +3094,7 @@
 
     goto :goto_0
 
-    .line 559
+    .line 570
     :catchall_0
     invoke-virtual {p2}, Landroid/widget/LinearLayout;->removeAllViews()V
 
@@ -2864,17 +3110,17 @@
         }
     .end annotation
 
-    .line 313
+    .line 317
     new-instance v0, Lorg/json/JSONObject;
 
     invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
 
-    .line 314
+    .line 318
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 315
+    .line 319
     iget-object v2, p0, Lcom/scarlata/blind/Ratings$Film;->imdb:Ljava/lang/String;
 
     invoke-virtual {v2}, Ljava/lang/String;->isEmpty()Z
@@ -2895,7 +3141,7 @@
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 316
+    .line 320
     :cond_0
     iget-object v2, p0, Lcom/scarlata/blind/Ratings$Film;->tmdb:Ljava/lang/String;
 
@@ -2905,7 +3151,7 @@
 
     if-nez v2, :cond_2
 
-    .line 317
+    .line 321
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->length()I
 
     move-result v2
@@ -2916,7 +3162,7 @@
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 318
+    .line 322
     :cond_1
     const-string v2, "{ ?f wdt:P4947 \""
 
@@ -2928,7 +3174,7 @@
 
     invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 320
+    .line 324
     :cond_2
     invoke-virtual {v1}, Ljava/lang/StringBuilder;->length()I
 
@@ -2938,7 +3184,7 @@
 
     return-object v0
 
-    .line 321
+    .line 325
     :cond_3
     const-string p0, "SELECT DISTINCT * WHERE { { SELECT DISTINCT ?f WHERE { "
 
@@ -2952,7 +3198,7 @@
 
     invoke-virtual {p0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 322
+    .line 326
     sget-object p0, Lcom/scarlata/blind/Ratings;->SOURCES:[Lcom/scarlata/blind/Ratings$Source;
 
     array-length v3, p0
@@ -2988,11 +3234,11 @@
 
     goto :goto_0
 
-    .line 323
+    .line 327
     :cond_4
     invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 324
+    .line 328
     new-instance p0, Ljava/lang/StringBuilder;
 
     const-string v3, "https://query.wikidata.org/sparql?format=json&query="
@@ -3019,7 +3265,7 @@
 
     move-result-object p0
 
-    .line 325
+    .line 329
     :try_start_0
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
@@ -3040,7 +3286,7 @@
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_2
 
-    .line 326
+    .line 330
     :try_start_2
     new-instance v4, Lorg/json/JSONObject;
 
@@ -3076,7 +3322,7 @@
 
     move v5, v2
 
-    .line 327
+    .line 331
     :goto_2
     invoke-virtual {v4}, Lorg/json/JSONArray;->length()I
 
@@ -3084,7 +3330,7 @@
 
     if-ge v5, v6, :cond_8
 
-    .line 328
+    .line 332
     sget-object v6, Lcom/scarlata/blind/Ratings;->SOURCES:[Lcom/scarlata/blind/Ratings$Source;
 
     array-length v7, v6
@@ -3096,7 +3342,7 @@
 
     aget-object v9, v6, v8
 
-    .line 329
+    .line 333
     invoke-virtual {v4, v5}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v10
@@ -3109,7 +3355,7 @@
 
     if-eqz v10, :cond_6
 
-    .line 330
+    .line 334
     iget-object v11, v9, Lcom/scarlata/blind/Ratings$Source;->key:Ljava/lang/String;
 
     invoke-virtual {v0, v11}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
@@ -3143,7 +3389,7 @@
     :cond_8
     if-eqz v3, :cond_9
 
-    .line 334
+    .line 338
     :try_start_3
     invoke-virtual {v3}, Ljava/util/Scanner;->close()V
     :try_end_3
@@ -3157,7 +3403,7 @@
     :try_end_4
     .catchall {:try_start_4 .. :try_end_4} :catchall_4
 
-    .line 335
+    .line 339
     :cond_a
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
@@ -3168,7 +3414,7 @@
 
     if-eqz v3, :cond_b
 
-    .line 325
+    .line 329
     :try_start_5
     invoke-virtual {v3}, Ljava/util/Scanner;->close()V
     :try_end_5
@@ -3215,25 +3461,25 @@
     :catchall_4
     move-exception v0
 
-    .line 335
+    .line 339
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 336
+    .line 340
     throw v0
 .end method
 
 .method private static rounded(IF)Landroid/graphics/drawable/GradientDrawable;
     .locals 1
 
-    .line 728
+    .line 778
     new-instance v0, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v0}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 729
+    .line 779
     invoke-virtual {v0, p0}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 730
+    .line 780
     invoke-virtual {v0, p1}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
     return-object v0
@@ -3242,14 +3488,14 @@
 .method private static row(Landroid/content/Context;)Landroid/widget/LinearLayout;
     .locals 1
 
-    .line 741
+    .line 791
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
     const/4 p0, 0x0
 
-    .line 742
+    .line 792
     invoke-virtual {v0, p0}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
     return-object v0
@@ -3258,7 +3504,7 @@
 .method private static search(Lcom/scarlata/blind/Ratings$Film;Lcom/scarlata/blind/Ratings$Source;Landroid/widget/LinearLayout;)V
     .locals 3
 
-    .line 451
+    .line 455
     new-instance v0, Ljava/lang/StringBuilder;
 
     const-string v1, "(function(titles,year){var n=function(s){return s.normalize(\'NFD\').replace(/[\\u0300-\\u036f]/g,\'\').toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu,\' \').trim()};var w=titles.filter(Boolean).map(n),ids={};document.querySelectorAll(\'a[href*=\"/film\"]\').forEach(function(a){var m=a.href.match(/\\/film(\\d+)\\.html/),t=n(a.title||a.textContent);if(!m||!t||w.indexOf(t)<0)return;var c=a.closest(\'.se-it\')||a.closest(\'.movie-card, li, tr\')||a.parentElement;var y=c.textContent.match(/(?:19|20)\\d{2}/g)||[];if(year&&y.some(function(v){return Math.abs(v-year)<=1}))ids[m[1]]=1});var d=location.pathname.match(/\\/film(\\d+)\\.html/);return {found:!!document.querySelector(\'form[action*=\"search.php\"]\'),ids:d?[d[1]]:Object.keys(ids)}})("
@@ -3271,7 +3517,7 @@
 
     iget-object v2, p0, Lcom/scarlata/blind/Ratings$Film;->title:Ljava/lang/String;
 
-    .line 461
+    .line 465
     invoke-virtual {v1, v2}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
     move-result-object v1
@@ -3302,7 +3548,7 @@
 
     const/4 v1, 0x0
 
-    .line 462
+    .line 466
     invoke-virtual {p1, p0, v1}, Lcom/scarlata/blind/Ratings$Source;->link(Lcom/scarlata/blind/Ratings$Film;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -3316,17 +3562,135 @@
     return-void
 .end method
 
+.method private static sp(Landroid/content/Context;F)I
+    .locals 1
+
+    .line 817
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+
+    move-result-object p0
+
+    const/4 v0, 0x2
+
+    invoke-static {v0, p1, p0}, Landroid/util/TypedValue;->applyDimension(IFLandroid/util/DisplayMetrics;)F
+
+    move-result p0
+
+    const/high16 p1, 0x3f000000    # 0.5f
+
+    add-float/2addr p0, p1
+
+    float-to-int p0, p0
+
+    return p0
+.end method
+
+.method private static stars(Landroid/content/Context;Landroid/graphics/drawable/Drawable;II)Landroid/widget/LinearLayout;
+    .locals 6
+
+    .line 683
+    invoke-static {p0}, Lcom/scarlata/blind/Ratings;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
+
+    move-result-object v0
+
+    const/high16 v1, 0x41300000    # 11.0f
+
+    .line 684
+    invoke-static {p0, v1}, Lcom/scarlata/blind/Ratings;->sp(Landroid/content/Context;F)I
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    :goto_0
+    if-ge v2, p3, :cond_1
+
+    if-eqz p1, :cond_0
+
+    .line 687
+    invoke-virtual {p1}, Landroid/graphics/drawable/Drawable;->getConstantState()Landroid/graphics/drawable/Drawable$ConstantState;
+
+    move-result-object v3
+
+    if-eqz v3, :cond_0
+
+    .line 688
+    new-instance v3, Landroid/widget/ImageView;
+
+    invoke-direct {v3, p0}, Landroid/widget/ImageView;-><init>(Landroid/content/Context;)V
+
+    .line 689
+    invoke-virtual {p1}, Landroid/graphics/drawable/Drawable;->getConstantState()Landroid/graphics/drawable/Drawable$ConstantState;
+
+    move-result-object v4
+
+    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v5
+
+    invoke-virtual {v4, v5}, Landroid/graphics/drawable/Drawable$ConstantState;->newDrawable(Landroid/content/res/Resources;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Landroid/graphics/drawable/Drawable;->mutate()Landroid/graphics/drawable/Drawable;
+
+    move-result-object v4
+
+    invoke-virtual {v3, v4}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    .line 690
+    invoke-virtual {v3, p2}, Landroid/widget/ImageView;->setColorFilter(I)V
+
+    goto :goto_1
+
+    :cond_0
+    const/high16 v3, 0x41100000    # 9.0f
+
+    .line 693
+    const-string v4, "graphik_app_regular"
+
+    const-string v5, "\u2605"
+
+    invoke-static {p0, v5, p2, v3, v4}, Lcom/scarlata/blind/Ratings;->text(Landroid/content/Context;Ljava/lang/String;IFLjava/lang/String;)Landroid/widget/TextView;
+
+    move-result-object v3
+
+    const/16 v4, 0x11
+
+    .line 694
+    invoke-virtual {v3, v4}, Landroid/widget/TextView;->setGravity(I)V
+
+    .line 697
+    :goto_1
+    new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
+
+    invoke-direct {v4, v1, v1}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
+
+    invoke-virtual {v0, v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    return-object v0
+.end method
+
 .method private static start(Lcom/scarlata/blind/Ratings$Film;Lcom/scarlata/blind/Ratings$Source;Landroid/widget/LinearLayout;)V
     .locals 8
 
-    .line 272
+    .line 276
     invoke-virtual {p2}, Landroid/widget/LinearLayout;->getContext()Landroid/content/Context;
 
     move-result-object v0
 
     const/4 v1, 0x0
 
-    .line 274
+    .line 278
     :try_start_0
     new-instance v2, Lorg/json/JSONObject;
 
@@ -3362,7 +3726,7 @@
 
     invoke-direct {v2, v3}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
-    .line 276
+    .line 280
     const-string v3, "scores"
 
     invoke-virtual {v2, v3}, Lorg/json/JSONObject;->has(Ljava/lang/String;)Z
@@ -3397,7 +3761,7 @@
     :cond_1
     const/4 v3, 0x0
 
-    .line 277
+    .line 281
     :goto_0
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
@@ -3425,21 +3789,21 @@
 
     if-gez v3, :cond_3
 
-    .line 278
+    .line 282
     invoke-static {p0, p1, p2, v2, v1}, Lcom/scarlata/blind/Ratings;->render(Lcom/scarlata/blind/Ratings$Film;Lcom/scarlata/blind/Ratings$Source;Landroid/widget/LinearLayout;Lorg/json/JSONObject;Ljava/lang/String;)V
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
     return-void
 
-    .line 283
+    .line 287
     :catch_0
     :cond_3
     const-string v2, "Buscando la nota\u2026"
 
     invoke-static {p0, p1, p2, v1, v2}, Lcom/scarlata/blind/Ratings;->render(Lcom/scarlata/blind/Ratings$Film;Lcom/scarlata/blind/Ratings$Source;Landroid/widget/LinearLayout;Lorg/json/JSONObject;Ljava/lang/String;)V
 
-    .line 284
+    .line 288
     new-instance v1, Ljava/lang/Thread;
 
     new-instance v2, Lcom/scarlata/blind/Ratings$5;
@@ -3448,32 +3812,39 @@
 
     invoke-direct {v1, v2}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;)V
 
-    .line 308
+    .line 312
     invoke-virtual {v1}, Ljava/lang/Thread;->start()V
 
     return-void
 .end method
 
-.method private static text(Landroid/content/Context;Ljava/lang/String;IF)Landroid/widget/TextView;
+.method private static text(Landroid/content/Context;Ljava/lang/String;IFLjava/lang/String;)Landroid/widget/TextView;
     .locals 1
 
-    .line 747
+    .line 797
     new-instance v0, Landroid/widget/TextView;
 
     invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 748
+    .line 798
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 749
+    .line 799
     invoke-virtual {v0, p2}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 750
+    .line 800
     invoke-virtual {v0, p3}, Landroid/widget/TextView;->setTextSize(F)V
+
+    .line 801
+    invoke-static {p0, p4}, Lcom/scarlata/blind/Ratings;->font(Landroid/content/Context;Ljava/lang/String;)Landroid/graphics/Typeface;
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
     const/4 p0, 0x0
 
-    .line 751
+    .line 802
     invoke-virtual {v0, p0}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
     return-object v0
@@ -3482,14 +3853,14 @@
 .method private static track(Landroid/content/Context;Lorg/json/JSONObject;)Landroid/widget/LinearLayout;
     .locals 7
 
-    .line 664
+    .line 720
     invoke-static {p0}, Lcom/scarlata/blind/Ratings;->row(Landroid/content/Context;)Landroid/widget/LinearLayout;
 
     move-result-object v0
 
     const/high16 v1, 0x40000000    # 2.0f
 
-    .line 665
+    .line 721
     invoke-static {p0, v1}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
 
     move-result v2
@@ -3504,12 +3875,12 @@
 
     invoke-virtual {v0, v2}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 666
+    .line 722
     new-instance v2, Landroid/view/View;
 
     invoke-direct {v2, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 667
+    .line 723
     invoke-static {p0, v1}, Lcom/scarlata/blind/Ratings;->dp(Landroid/content/Context;F)I
 
     move-result v1
@@ -3524,7 +3895,7 @@
 
     invoke-virtual {v2, v1}, Landroid/view/View;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 668
+    .line 724
     const-string v1, "value"
 
     invoke-virtual {p1, v1}, Lorg/json/JSONObject;->optDouble(Ljava/lang/String;)D
@@ -3541,7 +3912,7 @@
 
     double-to-float p1, v3
 
-    .line 669
+    .line 725
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v3, 0x0
@@ -3552,7 +3923,7 @@
 
     invoke-virtual {v0, v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 670
+    .line 726
     new-instance v1, Landroid/view/View;
 
     invoke-direct {v1, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
@@ -3573,12 +3944,12 @@
 .method private static unreadable(Lcom/scarlata/blind/Ratings$Film;Lcom/scarlata/blind/Ratings$Source;Landroid/widget/LinearLayout;Ljava/lang/String;)V
     .locals 2
 
-    .line 548
+    .line 559
     new-instance v0, Lorg/json/JSONObject;
 
     invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
 
-    .line 549
+    .line 560
     :try_start_0
     const-string v1, "id"
 
@@ -3586,7 +3957,7 @@
     :try_end_0
     .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 550
+    .line 561
     :catch_0
     new-instance p3, Ljava/lang/StringBuilder;
 
@@ -3614,7 +3985,7 @@
 .method private static waitForFilm(Ljava/lang/Object;Landroid/widget/LinearLayout;I)V
     .locals 7
 
-    .line 155
+    .line 162
     :try_start_0
     invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
@@ -3635,7 +4006,7 @@
 
     aget-object v4, v0, v2
 
-    .line 156
+    .line 163
     invoke-virtual {v4}, Ljava/lang/reflect/Method;->getName()Ljava/lang/String;
 
     move-result-object v5
@@ -3658,10 +4029,10 @@
 
     if-gt v5, v6, :cond_1
 
-    .line 157
+    .line 164
     invoke-virtual {v4, v6}, Ljava/lang/reflect/Method;->setAccessible(Z)V
 
-    .line 158
+    .line 165
     invoke-virtual {v4}, Ljava/lang/reflect/Method;->getParameterTypes()[Ljava/lang/Class;
 
     move-result-object v0
@@ -3695,7 +4066,7 @@
 
     goto :goto_0
 
-    .line 162
+    .line 169
     :cond_2
     :goto_2
     const-string v0, "getFilm"
@@ -3712,7 +4083,7 @@
 
     if-eqz v0, :cond_3
 
-    .line 164
+    .line 171
     new-instance p0, Lcom/scarlata/blind/Ratings$Film;
 
     invoke-direct {p0, v0}, Lcom/scarlata/blind/Ratings$Film;-><init>(Ljava/lang/Object;)V
@@ -3728,7 +4099,7 @@
 
     if-ge p2, v0, :cond_4
 
-    .line 171
+    .line 178
     sget-object v0, Lcom/scarlata/blind/Ratings;->MAIN:Landroid/os/Handler;
 
     new-instance v1, Lcom/scarlata/blind/Ratings$1;
