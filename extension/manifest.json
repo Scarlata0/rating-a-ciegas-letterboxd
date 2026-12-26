@@ -18,6 +18,11 @@
     "https://*.filmaffinity.com/*",
     "https://query.wikidata.org/*"
   ],
+  "optional_host_permissions": [
+    "https://datasets.imdbws.com/*",
+    "https://*.rottentomatoes.com/*",
+    "https://*.metacritic.com/*"
+  ],
   "background": {
     "service_worker": "background.js",
     "scripts": [
@@ -33,7 +38,8 @@
         "content.css"
       ],
       "js": [
-        "filmaffinity.js",
+        "parsers.js",
+        "sources.js",
         "content.js"
       ],
       "run_at": "document_start"

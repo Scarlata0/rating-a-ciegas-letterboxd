@@ -61,9 +61,9 @@
     }
   },
   "disclaimer": {
-    "message": "Extensión no oficial, sin relación con Letterboxd ni con FilmAffinity."
+    "message": "Extensión no oficial, sin relación con Letterboxd ni con las webs de las que muestra notas."
   },
-  "faVotes": {
+  "extVotes": {
     "message": "$N$ votos",
     "placeholders": {
       "n": {
@@ -71,22 +71,57 @@
       }
     }
   },
-  "faLoading": {
+  "extLoading": {
     "message": "Buscando la nota…"
   },
-  "faNone": {
-    "message": "Sin nota en FilmAffinity."
+  "extNone": {
+    "message": "Sin nota en $N$.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
-  "faError": {
-    "message": "No se pudo leer FilmAffinity. Ábrela desde el enlace de arriba."
+  "extError": {
+    "message": "No se pudo leer $N$. Ábrela desde el enlace de arriba.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
-  "faChart": {
-    "message": "Distribución de votos en FilmAffinity, del 1 al 10"
+  "extPermission": {
+    "message": "Falta el permiso para leer $N$. Dáselo desde el icono de la extensión.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
-  "optFilmAffinity": {
-    "message": "Mostrar también la nota de FilmAffinity (oculta hasta que se desbloquee la de Letterboxd)"
+  "extChart": {
+    "message": "Distribución de votos en $N$, del 1 al 10",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
-  "faGrant": {
-    "message": "Permitir acceso a FilmAffinity"
+  "extUserScore": {
+    "message": "Usuarios"
+  },
+  "optSources": {
+    "message": "Notas de otras webs"
+  },
+  "optSourcesHelp": {
+    "message": "Salen debajo de la de Letterboxd cuando se desbloquea. Pasa el ratón por encima para verlas sobre 5."
+  },
+  "optImdbHelp": {
+    "message": "Descarga una vez por semana el archivo público de notas de IMDb (unos 9 MB). No incluye gráfica."
+  },
+  "grantAccess": {
+    "message": "Dar permiso para leer estas webs"
+  },
+  "imdbCredit": {
+    "message": "Notas de IMDb: Information courtesy of IMDb (https://www.imdb.com). Used with permission."
   }
 }

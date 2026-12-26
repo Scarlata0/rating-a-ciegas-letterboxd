@@ -61,9 +61,9 @@
     }
   },
   "disclaimer": {
-    "message": "Unofficial extension, not affiliated with Letterboxd or FilmAffinity."
+    "message": "Unofficial extension, not affiliated with Letterboxd or the sites whose ratings it shows."
   },
-  "faVotes": {
+  "extVotes": {
     "message": "$N$ votes",
     "placeholders": {
       "n": {
@@ -71,22 +71,57 @@
       }
     }
   },
-  "faLoading": {
+  "extLoading": {
     "message": "Looking up the rating…"
   },
-  "faNone": {
-    "message": "No rating on FilmAffinity."
+  "extNone": {
+    "message": "No rating on $N$.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
-  "faError": {
-    "message": "Couldn't read FilmAffinity. Open it from the link above."
+  "extError": {
+    "message": "Couldn't read $N$. Open it from the link above.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
-  "faChart": {
-    "message": "FilmAffinity vote distribution, from 1 to 10"
+  "extPermission": {
+    "message": "Access to $N$ hasn't been allowed. Allow it from the extension's icon.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
-  "optFilmAffinity": {
-    "message": "Also show the FilmAffinity rating (hidden until the Letterboxd one unlocks)"
+  "extChart": {
+    "message": "$N$ vote distribution, from 1 to 10",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   },
-  "faGrant": {
-    "message": "Allow access to FilmAffinity"
+  "extUserScore": {
+    "message": "Users"
+  },
+  "optSources": {
+    "message": "Ratings from other sites"
+  },
+  "optSourcesHelp": {
+    "message": "Shown below the Letterboxd one once it unlocks. Hover them to see them out of 5."
+  },
+  "optImdbHelp": {
+    "message": "Downloads IMDb's public ratings file once a week (about 9 MB). It has no chart."
+  },
+  "grantAccess": {
+    "message": "Allow reading these sites"
+  },
+  "imdbCredit": {
+    "message": "IMDb ratings: Information courtesy of IMDb (https://www.imdb.com). Used with permission."
   }
 }

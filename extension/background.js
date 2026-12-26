@@ -1,53 +1,113 @@
-// Fetches FilmAffinity data for the content script, which can't make cross-origin requests itself.
-// It only accepts the three fixed requests below, and never contacts a host other than Wikidata and FilmAffinity.
+// Makes the requests to other sites for the content script, which can't make them itself.
+// It only accepts the fixed requests below, and never contacts a host that isn't listed here.
 "use strict";
 
 const api = typeof browser !== "undefined" ? browser : chrome;
-const FA = "https://www.filmaffinity.com";
+const DAY = 864e5;
 
-async function get(url, accept) {
+const region = (lang) => (lang === "es" ? "es" : "us");
+const FILM_PAGES = {
+  filmaffinity: { id: /^\d+$/, url: (id, lang) => `https://www.filmaffinity.com/${region(lang)}/film${id}.html` },
+  rottentomatoes: { id: /^(m|tv)\/[\w-]+$/, url: (id) => `https://www.rottentomatoes.com/${id}` },
+  metacritic: { id: /^(movie|tv)\/[\w!-]+$/, url: (id) => `https://www.metacritic.com/${id}/` },
+};
+const WIKIDATA = "https://query.wikidata.org/sparql";
+const IMDB_RATINGS = "https://datasets.imdbws.com/title.ratings.tsv.gz";
+
+async function get(url, accept, timeout = 15000) {
+  const origin = new URL(url).origin + "/*";
+  if (!(await new Promise((ok) => api.permissions.contains({ origins: [origin] }, ok)))) throw new Error("permission");
   const res = await fetch(url, {
     credentials: "omit",
     referrerPolicy: "no-referrer",
     headers: { Accept: accept },
-    signal: AbortSignal.timeout(15000),
+    signal: AbortSignal.timeout(timeout),
   });
-  if (!res.ok) throw new Error("HTTP " + res.status);
+  // 202 is what a "prove you're not a robot" page comes with.
+  if (res.status !== 200) throw new Error("HTTP " + res.status);
   return res;
 }
 
-const region = (lang) => (lang === "es" ? "es" : "us");
+const page = async (url) => {
+  const res = await get(url, "text/html");
+  return { url: res.url, html: await res.text() };
+};
+
+// IMDb publishes every rating in one daily file (about 9 MB), which is kept for a week.
+async function loadImdbRatings() {
+  const cache = await caches.open("imdb").catch(() => null); // Not available in some private modes.
+  const hit = cache && (await cache.match(IMDB_RATINGS));
+  if (hit && Date.now() - Number(hit.headers.get("x-saved")) < 7 * DAY) return hit.arrayBuffer();
+  try {
+    const data = await (await get(IMDB_RATINGS, "*/*", 120000)).arrayBuffer();
+    if (cache) await cache.put(IMDB_RATINGS, new Response(data, { headers: { "x-saved": String(Date.now()) } })).catch(() => {});
+    return data;
+  } catch (err) {
+    if (hit) return hit.arrayBuffer();
+    throw err;
+  }
+}
+
+let imdbFile = null; // Shared by tabs that ask at the same time.
+const imdbRatings = () => (imdbFile ??= loadImdbRatings().finally(() => { imdbFile = null; }));
 
 const handlers = {
-  // IMDb / TMDB / Letterboxd id -> FilmAffinity id, through Wikidata.
+  // IMDb / TMDB / Letterboxd id -> the film's id on every site, through Wikidata.
   async resolve({ imdb, tmdb, slug }) {
     const by = [];
     if (/^tt\d+$/.test(imdb || "")) by.push(`{ ?f wdt:P345 "${imdb}" }`);
     if (/^\d+$/.test(tmdb || "")) by.push(`{ ?f wdt:P4947 "${tmdb}" }`);
     if (/^[a-z0-9-]+$/.test(slug || "")) by.push(`{ ?f wdt:P6127 "${slug}" }`);
-    if (!by.length) return [];
-    const query = `SELECT DISTINCT ?id WHERE { ${by.join(" UNION ")} ?f wdt:P480 ?id }`;
-    const url = "https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(query);
-    const json = await (await get(url, "application/sparql-results+json")).json();
-    return json.results.bindings.map((b) => b.id.value).filter((id) => /^\d+$/.test(id));
+    if (!by.length) return {};
+    const props = { filmaffinity: "P480", imdb: "P345", rottentomatoes: "P1258", metacritic: "P1712" };
+    const optional = Object.entries(props).map(([k, p]) => `OPTIONAL { ?f wdt:${p} ?${k} }`).join(" ");
+    const query = `SELECT DISTINCT * WHERE { { SELECT DISTINCT ?f WHERE { ${by.join(" UNION ")} } } ${optional} }`;
+    const res = await get(`${WIKIDATA}?format=json&query=${encodeURIComponent(query)}`, "application/sparql-results+json");
+    const ids = {};
+    for (const row of (await res.json()).results.bindings) {
+      for (const k of Object.keys(props)) if (row[k]) ids[k] ??= row[k].value;
+    }
+    return ids;
   },
 
-  async film({ id, lang }) {
-    if (!/^\d+$/.test(id)) throw new Error("bad id");
-    const res = await get(`${FA}/${region(lang)}/film${id}.html`, "text/html");
-    return { url: res.url, html: await res.text() };
+  async film({ source, id, lang }) {
+    const site = Object.hasOwn(FILM_PAGES, source) && FILM_PAGES[source];
+    if (!site || !site.id.test(id)) throw new Error("bad id");
+    return page(site.url(id, lang));
   },
 
-  async search({ title, lang }) {
-    const url = `${FA}/${region(lang)}/search.php?stype=title&stext=${encodeURIComponent(String(title).slice(0, 200))}`;
-    const res = await get(url, "text/html");
-    return { url: res.url, html: await res.text() };
+  async searchFilmAffinity({ title, lang }) {
+    const text = encodeURIComponent(String(title).slice(0, 200));
+    return page(`https://www.filmaffinity.com/${region(lang)}/search.php?stype=title&stext=${text}`);
+  },
+
+  async imdb({ id }) {
+    if (!/^tt\d+$/.test(id)) throw new Error("bad id");
+    const lines = new Blob([await imdbRatings()]).stream()
+      .pipeThrough(new DecompressionStream("gzip"))
+      .pipeThrough(new TextDecoderStream())
+      .getReader();
+    const wanted = `\n${id}\t`;
+    let text = "";
+    for (;;) {
+      const { value, done } = await lines.read();
+      text += value || "";
+      const at = text.indexOf(wanted);
+      const end = at < 0 ? -1 : text.indexOf("\n", at + 1);
+      if (end > 0 || (done && at >= 0)) {
+        lines.cancel().catch(() => {});
+        const [, avg, votes] = text.slice(at + 1, end > 0 ? end : undefined).split("\t");
+        return { avg: Number(avg), votes: Number(votes) };
+      }
+      if (done) return null;
+      if (at < 0) text = text.slice(-wanted.length);
+    }
   },
 };
 
 api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  if (sender.id !== api.runtime.id || !msg || !Object.hasOwn(handlers, msg.fa)) return false;
-  handlers[msg.fa](msg).then(
+  if (sender.id !== api.runtime.id || !msg || !Object.hasOwn(handlers, msg.ask)) return false;
+  handlers[msg.ask](msg).then(
     (data) => sendResponse({ ok: true, data }),
     (err) => sendResponse({ ok: false, error: String((err && err.message) || err) })
   );

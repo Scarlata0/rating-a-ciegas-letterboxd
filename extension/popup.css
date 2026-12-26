@@ -10,3 +10,7 @@ button[hidden] { display: none; }
 button:disabled { opacity: .5; cursor: default; }
 .muted { color: #678; }
 .small { font-size: 11px; margin: 10px 0 0; }
+fieldset { margin: 4px 0 12px; padding: 10px 0 0; border: 0; border-top: 1px solid #2c3440; }
+legend { padding: 0 8px 0 0; color: #fff; font-weight: 600; }
+fieldset .small { margin: 0 0 10px; }
+.opt small { display: block; }

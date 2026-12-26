@@ -19,11 +19,15 @@
     <span data-i18n="optRemember"></span>
   </label>
 
-  <label class="opt">
-    <input type="checkbox" id="showFilmAffinity">
-    <span data-i18n="optFilmAffinity"></span>
-  </label>
-  <button type="button" id="faGrant" data-i18n="faGrant" hidden></button>
+  <fieldset>
+    <legend data-i18n="optSources"></legend>
+    <p class="muted small" data-i18n="optSourcesHelp"></p>
+    <label class="opt"><input type="checkbox" name="source" value="filmaffinity"><span>FilmAffinity</span></label>
+    <label class="opt"><input type="checkbox" name="source" value="imdb"><span>IMDb<small class="muted" data-i18n="optImdbHelp"></small></span></label>
+    <label class="opt"><input type="checkbox" name="source" value="rottentomatoes"><span>Rotten Tomatoes</span></label>
+    <label class="opt"><input type="checkbox" name="source" value="metacritic"><span>Metacritic</span></label>
+    <button type="button" id="grant" data-i18n="grantAccess" hidden></button>
+  </fieldset>
 
   <div class="row">
     <button type="button" id="relock" data-i18n="relock"></button>
@@ -32,6 +36,7 @@
 
   <p class="muted small" id="watchedCount"></p>
   <p class="muted small" data-i18n="disclaimer"></p>
+  <p class="muted small" id="imdbCredit" data-i18n="imdbCredit" hidden></p>
   <script src="popup.js"></script>
 </body>
 </html>

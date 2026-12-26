@@ -4,16 +4,16 @@
 
 Browser extension for Chrome and Firefox (desktop and Android) that hides a film's average rating on Letterboxd until you log it or choose to reveal it, like a spoiler warning.
 
-*Unofficial extension, not affiliated with Letterboxd or FilmAffinity.*
+*Unofficial extension, not affiliated with Letterboxd, FilmAffinity, IMDb, Rotten Tomatoes or Metacritic.*
 
 ## English
 
 - On every film page (`letterboxd.com/film/…`) the average rating and the ratings chart are hidden behind a notice, before the page is painted.
 - When the film is marked as watched in your account (logged, rated or ticked), the rating shows up on its own, instantly.
 - To see it earlier: **Show rating** → **Yes, show me**.
-- Once the rating is visible, a FilmAffinity block below it shows that site's average, vote count and 1–10 chart, drawn in Letterboxd's style. Hover it (or tap it on a phone) to see the score out of 5. It stays hidden, and nothing is requested, until the Letterboxd rating unlocks. It can be turned off.
-- Options (toolbar icon): also hide other members' stars in reviews and friends' activity (on by default); remember films you revealed manually.
-- No analytics, no servers of ours, no remote code. The FilmAffinity block asks Wikidata and FilmAffinity about the film you unlocked, without cookies. See [PRIVACY.md](PRIVACY.md).
+- Once the rating is visible, the ones from other sites show up below it in the same style: **FilmAffinity** (average, votes and 1–10 chart; the only one on by default), **IMDb** (average and votes), **Rotten Tomatoes** and **Metacritic** (critics and users). Hover a block (or tap it on a phone) to see its score out of 5. Nothing is requested until the Letterboxd rating unlocks.
+- Options (toolbar icon): choose which sites to show (the browser asks for access when you add one); also hide other members' stars in reviews and friends' activity (on by default); remember films you revealed manually.
+- No analytics, no servers of ours, no remote code. To show other sites' ratings, it asks Wikidata and the sites you chose about the film you unlocked, without cookies. See [PRIVACY.md](PRIVACY.md).
 
 ### Install from source
 - **Chrome / Edge / Brave:** `chrome://extensions` → enable *Developer mode* → *Load unpacked* → pick the `extension/` folder.
@@ -31,9 +31,9 @@ Store screenshots and promo images are generated with `node store/generate-image
 - En la ficha de cada película, la nota media y la gráfica de puntuaciones quedan ocultas tras un aviso, antes de que la página se pinte.
 - Cuando la película está marcada como vista en tu cuenta (registrada, puntuada o con el ojo), la nota aparece sola, al momento.
 - Para verla antes: **Mostrar puntuación** → **Sí, enséñamela**.
-- Con la nota ya visible, debajo aparece un bloque de FilmAffinity con su media, sus votos y su gráfica del 1 al 10, al estilo de Letterboxd. Al pasar el ratón por encima (o tocarlo en el móvil) la nota pasa a ser sobre 5. Sigue oculto, y no se consulta nada, hasta que se desbloquea la nota de Letterboxd. Se puede desactivar.
-- Opciones (icono de la extensión): ocultar también las estrellas de otros usuarios en reseñas y actividad de amigos (activado por defecto); recordar las películas que desvelas a mano.
-- Sin analíticas, sin servidores propios y sin código remoto. El bloque de FilmAffinity consulta a Wikidata y a FilmAffinity la película que has desbloqueado, sin cookies. Ver [PRIVACY.md](PRIVACY.md).
+- Con la nota ya visible, debajo aparecen las de otras webs con el mismo estilo: **FilmAffinity** (media, votos y gráfica del 1 al 10; la única activada por defecto), **IMDb** (media y votos), **Rotten Tomatoes** y **Metacritic** (crítica y usuarios). Al pasar el ratón por encima (o tocar en el móvil) la nota pasa a ser sobre 5. No se consulta nada hasta que se desbloquea la nota de Letterboxd.
+- Opciones (icono de la extensión): elegir qué webs se muestran (el navegador pide permiso al añadir una); ocultar también las estrellas de otros usuarios en reseñas y actividad de amigos (activado por defecto); recordar las películas que desvelas a mano.
+- Sin analíticas, sin servidores propios y sin código remoto. Para mostrar las notas de otras webs, consulta a Wikidata y a las webs elegidas la película que has desbloqueado, sin cookies. Ver [PRIVACY.md](PRIVACY.md).
 
 Instalación desde el código y empaquetado: igual que en la sección en inglés. Los textos de las fichas de tienda están en [store/LISTING.es.md](store/LISTING.es.md).
 
@@ -42,3 +42,5 @@ The Letterboxd Android app can be patched with the same behaviour. See [android/
 
 ## License
 [MIT](LICENSE)
+
+IMDb ratings: Information courtesy of IMDb (https://www.imdb.com). Used with permission. They come from its [non-commercial datasets](https://developer.imdb.com/non-commercial-datasets/) and are downloaded by each user's browser; none are included here.
