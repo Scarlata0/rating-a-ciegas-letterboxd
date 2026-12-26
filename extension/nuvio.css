@@ -1,0 +1,44 @@
+/* Botón «Go to Nuvio»: cuatro columnas donde Letterboxd tiene tres, cada una según lo largo de su texto */
+#userpanel .actions-row1.lbxr-has-nuvio {
+  grid-template-columns: 52fr 38fr 58fr 68fr;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#userpanel .actions-row1.lbxr-has-nuvio [class*="_label"],
+.lbxr-nuvio span {
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+#userpanel .lbxr-nuvio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 58px;
+  padding-top: 3px;
+  box-sizing: border-box;
+  color: #cde;
+  text-decoration: none;
+}
+
+.lbxr-nuvio span {
+  line-height: 16px;
+}
+
+.lbxr-nuvio svg {
+  fill: none;
+  stroke: #9ab;
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+}
+
+#userpanel .lbxr-nuvio:hover {
+  color: #fff;
+}
+
+.lbxr-nuvio:hover svg {
+  stroke: #fff;
+}

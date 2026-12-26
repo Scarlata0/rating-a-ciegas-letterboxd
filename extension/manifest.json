@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_extName__",
   "short_name": "__MSG_extShortName__",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "__MSG_extDescription__",
   "default_locale": "en",
   "icons": {
@@ -36,12 +36,14 @@
         "https://letterboxd.com/film/*"
       ],
       "css": [
-        "content.css"
+        "content.css",
+        "nuvio.css"
       ],
       "js": [
         "parsers.js",
         "sources.js",
-        "content.js"
+        "content.js",
+        "nuvio.js"
       ],
       "run_at": "document_start"
     }
