@@ -25,22 +25,60 @@
     return new Promise((resolve) => api.storage.local.set(obj, () => resolve()));
   }
 
-  // true = vista, false = no vista, null = no se puede saber (sin sesión o panel aún sin cargar)
-  function readWatchedState() {
-    const panel = document.getElementById("userpanel");
-    if (!panel) return null;
-
-    const watch = panel.querySelector(".action.-watch");
-    if (watch) return watch.classList.contains("-on");
-
-    const row = panel.querySelector(".actions-row1");
-    if (row) {
-      const first = (row.innerText || row.textContent || "").trim().toLowerCase().split(/\s*\n\s*/)[0];
-      if (first === "watched" || first === "reviewed") return true;
-      if (first === "watch") return false;
-    }
-    return null;
+  // What the panel's first button says: "Watch" until the film is watched, logged or reviewed.
+  function panelLabel() {
+    const row = document.querySelector("#userpanel .actions-row1");
+    const label = row && (row.querySelector('.-watch [class*="_label"]') || row);
+    return (label && label.textContent.trim().toLowerCase().split(/\s+/)[0]) || null;
   }
+
+  // The button is drawn late, but its data arrives in the panel's HTML.
+  function watchedData(node) {
+    const target = node.querySelector(".-watch [data-is-watched]");
+    if (!target) return null;
+    const { isWatched, logEntryCount, reviewCount } = target.dataset;
+    return isWatched === "true" || Number(logEntryCount) > 0 || Number(reviewCount) > 0;
+  }
+
+  let asked = null; // { watched, label }: Letterboxd's own answer, and what the button said at the time.
+
+  // true = watched, false = not watched, null = can't tell (signed out, or the panel hasn't loaded)
+  function readWatchedState() {
+    if (document.querySelector("#my-reviews .production-viewing")) return true;
+    const label = panelLabel();
+    // The button can lag behind after logging from the dialog, so the answer counts until the button changes.
+    if (asked && (label === null || label === asked.label)) return asked.watched;
+    if (["watched", "logged", "reviewed", "rewatched"].includes(label)) return true;
+    if (label === "watch") return false;
+    const panel = document.getElementById("userpanel");
+    return panel && watchedData(panel);
+  }
+
+  // Asks Letterboxd for the user's panel without waiting for the page to do it.
+  async function askWatched() {
+    if (!/^\/film\/[^/]+\/?$/.test(location.pathname)) return;
+    try {
+      const res = await fetch(`/csi/film/${slug}/sidebar-user-actions/?esiAllowUser=true`, { credentials: "include", cache: "no-store" });
+      if (!res.ok) return;
+      const watched = watchedData(new DOMParser().parseFromString(await res.text(), "text/html"));
+      if (watched === null) return;
+      asked = { watched, label: panelLabel() };
+      update();
+    } catch {
+      // The page's own panel will tell.
+    }
+  }
+
+  // Marking, rating or logging the film happens in the panel or in a dialog. Asks again shortly after.
+  let recheck = [];
+  function askSoon(ev) {
+    if (watchedNow) return;
+    if (ev.type === "click" && !(ev.target instanceof Element && ev.target.closest('#userpanel, dialog, [role="dialog"], [class*="modal"]'))) return;
+    recheck.forEach(clearTimeout);
+    recheck = [700, 2500].map((ms) => setTimeout(() => { if (!watchedNow) askWatched(); }, ms));
+  }
+  document.addEventListener("click", askSoon, true);
+  document.addEventListener("submit", askSoon, true);
 
   function applyClasses() {
     const unlocked = watchedNow || revealedThisVisit || (settings.rememberReveals && !!revealedCache[slug]);
@@ -152,9 +190,13 @@
   new MutationObserver(scheduleUpdate).observe(root, {
     childList: true,
     subtree: true,
+    characterData: true, // The button's text changes in place when the film is marked.
     attributes: true,
-    attributeFilter: ["class"],
+    attributeFilter: ["class", "data-is-watched"],
   });
+
+  // The other sites' blocks wait for the whole page, and nothing else may change after it loads.
+  document.addEventListener("DOMContentLoaded", scheduleUpdate);
 
   api.storage.onChanged.addListener((changes, area) => {
     if (area !== "local") return;
@@ -177,5 +219,6 @@
     revealedCache = data.revealed || {};
     ready = true;
     update();
+    if (!watchedNow) askWatched();
   });
 })();

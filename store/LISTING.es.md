@@ -5,8 +5,8 @@ Todo lo que hay que copiar y pegar al subir la extensión. Imágenes en `images/
 ## Paquetes
 | Tienda | Archivo |
 |---|---|
-| Chrome Web Store | `dist/rating-a-ciegas-chrome-1.2.0.zip` |
-| Firefox Add-ons (AMO) | `dist/rating-a-ciegas-firefox-1.2.0.zip` |
+| Chrome Web Store | `dist/rating-a-ciegas-chrome-1.3.2.zip` |
+| Firefox Add-ons (AMO) | `dist/rating-a-ciegas-firefox-1.3.2.zip` |
 
 El nombre, la descripción corta y los textos de la extensión salen solos en español o inglés según el idioma del navegador (`_locales/`).
 
@@ -71,7 +71,7 @@ Unofficial extension, not affiliated with Letterboxd, FilmAffinity, IMDb, Rotten
 ## Chrome Web Store (chrome.google.com/webstore/devconsole)
 Hace falta una cuenta de desarrollador (pago único de 5 USD, lo haces tú).
 
-**Pestaña Paquete:** sube `rating-a-ciegas-chrome-1.2.0.zip`.
+**Pestaña Paquete:** sube `rating-a-ciegas-chrome-1.3.2.zip`.
 
 **Ficha de Play Store → Store listing**
 - Categoría: Entretenimiento (Entertainment). Alternativa: Herramientas de búsqueda / Funcionales.
@@ -87,7 +87,7 @@ Hace falta una cuenta de desarrollador (pago único de 5 USD, lo haces tú).
 - Justificación de `storage`: `Guarda localmente los ajustes del usuario y la lista de películas vistas o desveladas para saber cuándo mostrar la nota.` (EN: `Stores the user's settings and the list of watched/revealed films locally, to know when the rating can be shown.`)
 - Justificación del permiso de host (`https://letterboxd.com/film/*`): `El script de contenido solo actúa en las fichas de película de Letterboxd para ocultar la nota y mostrar el aviso.` (EN: `The content script only runs on Letterboxd film pages to hide the rating and show the notice.`)
 - Justificación de los permisos de host (`*.filmaffinity.com`, `query.wikidata.org`): `Leer la nota de FilmAffinity de la película abierta y localizar su ficha a partir del identificador de IMDb, TMDB o Letterboxd.` (EN: `Read the FilmAffinity rating of the open film and find its page from the IMDb, TMDB or Letterboxd identifier.`)
-- Justificación de los permisos opcionales (`datasets.imdbws.com`, `*.rottentomatoes.com`, `*.metacritic.com`): `Leer la nota en IMDb, Rotten Tomatoes o Metacritic. Solo se piden si el usuario activa esa web en las opciones.` (EN: `Read the rating on IMDb, Rotten Tomatoes or Metacritic. Only requested when the user turns that site on in the options.`)
+- Justificación de los permisos opcionales (`api.graphql.imdb.com`, `datasets.imdbws.com`, `*.rottentomatoes.com`, `*.metacritic.com`): `Leer la nota en IMDb, Rotten Tomatoes o Metacritic. Solo se piden si el usuario activa esa web en las opciones.` (EN: `Read the rating on IMDb, Rotten Tomatoes or Metacritic. Only requested when the user turns that site on in the options.`)
 - ¿Usa código remoto? **No.**
 - Uso de datos: marca **Historial web** (la película desbloqueada se consulta en Wikidata y en las webs elegidas). Marca las tres certificaciones (no se venden datos, no se usan para otros fines, no para créditos).
 - URL de la política de privacidad: publica `PRIVACY.md` (p. ej. en un Gist o GitHub Pages) y pega el enlace.
@@ -99,7 +99,7 @@ Hace falta una cuenta de desarrollador (pago único de 5 USD, lo haces tú).
 ## Firefox Add-ons (addons.mozilla.org/developers)
 Cuenta gratuita de Firefox. Si ya subiste antes una versión «sin listar» con el mismo id (`rating-a-ciegas@scarlata`), sube esta como **nueva versión** de ese mismo complemento y cambia la visibilidad a «En este sitio».
 
-1. **Submit a New Add-on** → «En este sitio» (listado) → sube `rating-a-ciegas-firefox-1.2.0.zip`.
+1. **Submit a New Add-on** → «En este sitio» (listado) → sube `rating-a-ciegas-firefox-1.3.2.zip`.
 2. Compatibilidad: Firefox y Firefox para Android.
 3. ¿Código fuente? **No** hace falta: el código no está minificado ni compilado.
 4. Ficha:
@@ -109,5 +109,5 @@ Cuenta gratuita de Firefox. Si ya subiste antes una versión «sin listar» con 
    - Etiquetas: letterboxd, movies, spoilers, ratings.
    - Licencia: recomiendo **MIT** (la eliges tú).
    - Política de privacidad: pega el texto de `PRIVACY.md`.
-   - Notas para el revisor: `No remote code. Content script on https://letterboxd.com/film/*, storage.local for settings and cache. Once a rating is unlocked, the background script looks the film up on query.wikidata.org and www.filmaffinity.com (no cookies) and the FilmAffinity block appears below the Letterboxd chart. IMDb (official title.ratings.tsv.gz dataset, cached for a week), Rotten Tomatoes and Metacritic are off by default; turning one on in the popup requests its optional host permission. To test: open https://letterboxd.com/film/parasite-2019/ — the Ratings section shows a notice; "Show rating" → "Yes, show me" reveals it. If logged in, a film marked as watched shows the rating directly.`
+   - Notas para el revisor: `No remote code. Content script on https://letterboxd.com/film/*, storage.local for settings and cache. Once a rating is unlocked, the background script looks the film up on query.wikidata.org and www.filmaffinity.com (no cookies) and the FilmAffinity block appears below the Letterboxd chart. IMDb (api.graphql.imdb.com, falling back to the official title.ratings.tsv.gz dataset, cached for a week), Rotten Tomatoes and Metacritic are off by default; turning one on in the popup requests its optional host permission. To test: open https://letterboxd.com/film/parasite-2019/ — the Ratings section shows a notice; "Show rating" → "Yes, show me" reveals it. If logged in, a film marked as watched shows the rating directly.`
 5. Imágenes: icono 128 sale del paquete; capturas `captura-*.png` (AMO admite 1280×800).

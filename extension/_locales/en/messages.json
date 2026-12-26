@@ -116,7 +116,7 @@
     "message": "Shown below the Letterboxd one once it unlocks. Hover them to see them out of 5."
   },
   "optImdbHelp": {
-    "message": "Downloads IMDb's public ratings file once a week (about 9 MB). It has no chart."
+    "message": "IMDb rating and chart. If it doesn't answer, its public ratings file is used (about 9 MB, no chart)."
   },
   "grantAccess": {
     "message": "Allow reading these sites"

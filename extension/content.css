@@ -101,9 +101,21 @@ html:not(.lbxr-unlocked) .lbxr-ext-all {
   --badge: #4682b4;
   --badge-text: #fff;
   --star: #5fa8e0;
-  margin-top: 20px;
   color: #9ab;
   font-size: 13px;
+}
+
+/* Letterboxd's own rules remove the margin of the first section in a group, and win over ours.
+   The container sets the spacing instead. */
+.lbxr-ext-all {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-top: 32px;
+}
+
+.lbxr-ext-all > .lbxr-ext {
+  margin: 0 !important;
 }
 
 .lbxr-ext-imdb {

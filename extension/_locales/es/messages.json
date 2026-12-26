@@ -116,7 +116,7 @@
     "message": "Salen debajo de la de Letterboxd cuando se desbloquea. Pasa el ratón por encima para verlas sobre 5."
   },
   "optImdbHelp": {
-    "message": "Descarga una vez por semana el archivo público de notas de IMDb (unos 9 MB). No incluye gráfica."
+    "message": "Nota y gráfica de IMDb. Si no responde, se usa su archivo público de notas (unos 9 MB, sin gráfica)."
   },
   "grantAccess": {
     "message": "Dar permiso para leer estas webs"

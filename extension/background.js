@@ -14,13 +14,14 @@ const FILM_PAGES = {
 const WIKIDATA = "https://query.wikidata.org/sparql";
 const IMDB_RATINGS = "https://datasets.imdbws.com/title.ratings.tsv.gz";
 
-async function get(url, accept, timeout = 15000) {
+async function get(url, accept, timeout = 15000, post = {}) {
   const origin = new URL(url).origin + "/*";
   if (!(await new Promise((ok) => api.permissions.contains({ origins: [origin] }, ok)))) throw new Error("permission");
   const res = await fetch(url, {
     credentials: "omit",
     referrerPolicy: "no-referrer",
-    headers: { Accept: accept },
+    ...post,
+    headers: { Accept: accept, ...post.headers },
     signal: AbortSignal.timeout(timeout),
   });
   // 202 is what a "prove you're not a robot" page comes with.
@@ -51,7 +52,33 @@ async function loadImdbRatings() {
 let imdbFile = null; // Shared by tabs that ask at the same time.
 const imdbRatings = () => (imdbFile ??= loadImdbRatings().finally(() => { imdbFile = null; }));
 
+// Average, votes and votes per score (1 to 10) of one title. null when it has no rating.
+// IMDb only allows limited, private and non-commercial use of this API.
+const IMDB_QUERY = `query ($id: ID!) {
+  title(id: $id) {
+    ratingsSummary { aggregateRating voteCount }
+    aggregateRatingsBreakdown { histogram { histogramValues { rating voteCount } } }
+  }
+}`;
+async function imdbFromApi(id) {
+  const res = await get("https://api.graphql.imdb.com/", "application/json", 15000, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-imdb-client-name": "blind-rating-for-letterboxd" },
+    body: JSON.stringify({ query: IMDB_QUERY, variables: { id } }),
+  });
+  const title = (await res.json())?.data?.title;
+  if (!title) throw new Error("no data");
+  const { aggregateRating: avg, voteCount: votes } = title.ratingsSummary || {};
+  if (!avg) return null;
+  const counts = Array(10).fill(0);
+  for (const v of title.aggregateRatingsBreakdown?.histogram?.histogramValues || []) {
+    if (v.rating >= 1 && v.rating <= 10) counts[v.rating - 1] = v.voteCount;
+  }
+  return { avg, votes, counts: counts.some(Boolean) ? counts : null };
+}
+
 const handlers = {
+
   // IMDb / TMDB / Letterboxd id -> the film's id on every site, through Wikidata.
   async resolve({ imdb, tmdb, slug }) {
     const by = [];
@@ -83,6 +110,11 @@ const handlers = {
 
   async imdb({ id }) {
     if (!/^tt\d+$/.test(id)) throw new Error("bad id");
+    try {
+      return await imdbFromApi(id);
+    } catch {
+      // Without access or an answer, the public file still has the average and votes.
+    }
     const lines = new Blob([await imdbRatings()]).stream()
       .pipeThrough(new DecompressionStream("gzip"))
       .pipeThrough(new TextDecoderStream())
