@@ -136,8 +136,25 @@
     } catch (err) {
       states[source] = { status: err.message === "permission" ? "permission" : "error" };
     }
+    if (source === "imdb") await addImdbChart();
     render();
   }
+
+  // IMDb's file has no votes per score. They come from its ratings page, once the user has opened it (see imdb.js).
+  let canChart = false;
+  async function addImdbChart() {
+    const state = states.imdb;
+    if (!state || state.status !== "ok") return;
+    canChart = await ask("canReadImdbPages").catch(() => false);
+    const { imdbCharts = {} } = await storage("get", ["imdbCharts"]);
+    const counts = imdbCharts[state.id]?.counts;
+    if (!counts) return;
+    const top = Math.max(...counts);
+    states.imdb = { ...state, data: { ...state.data, histogram: counts.map((n) => n / top) } };
+  }
+  api.storage.onChanged.addListener((changes, area) => {
+    if (area === "local" && changes.imdbCharts && states.imdb) addImdbChart().then(render);
+  });
 
   /* ---------- Drawing ---------- */
 
@@ -200,6 +217,13 @@
         el("span", "lbxr-ext-star", "★"),
         data.histogram ? chart(data.histogram, name) : track(data.scores[0]),
         el("div", "lbxr-ext-score", scoreText(data.scores[0]), el("span", "lbxr-ext-star", "★★★★★"))));
+      if (source === "imdb" && !data.histogram && canChart) {
+        const open = el("a", "", t("extImdbChart"));
+        open.href = link(id);
+        open.target = "_blank";
+        open.rel = "noopener noreferrer";
+        box.append(el("p", "lbxr-ext-note", open));
+      }
     }
     return box;
   }

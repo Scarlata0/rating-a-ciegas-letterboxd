@@ -101,9 +101,13 @@ html:not(.lbxr-unlocked) .lbxr-ext-all {
   --badge: #4682b4;
   --badge-text: #fff;
   --star: #5fa8e0;
-  margin-top: 20px;
   color: #9ab;
   font-size: 13px;
+}
+
+/* Letterboxd leaves no margin above the first section of a group */
+.lbxr-ext-all > .lbxr-ext {
+  margin-top: 32px;
 }
 
 .lbxr-ext-imdb {

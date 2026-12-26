@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_extName__",
   "short_name": "__MSG_extShortName__",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "__MSG_extDescription__",
   "default_locale": "en",
   "icons": {
@@ -12,7 +12,8 @@
     "128": "icons/icon128.png"
   },
   "permissions": [
-    "storage"
+    "storage",
+    "scripting"
   ],
   "host_permissions": [
     "https://*.filmaffinity.com/*",
@@ -20,6 +21,7 @@
   ],
   "optional_host_permissions": [
     "https://datasets.imdbws.com/*",
+    "https://www.imdb.com/*",
     "https://*.rottentomatoes.com/*",
     "https://*.metacritic.com/*"
   ],

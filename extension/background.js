@@ -51,7 +51,26 @@ async function loadImdbRatings() {
 let imdbFile = null; // Shared by tabs that ask at the same time.
 const imdbRatings = () => (imdbFile ??= loadImdbRatings().finally(() => { imdbFile = null; }));
 
+// imdb.js reads the chart from IMDb's ratings page when the user opens it. It needs their permission for that site.
+const IMDB_PAGES = { origins: ["https://www.imdb.com/*"] };
+const canReadImdbPages = () => new Promise((ok) => api.permissions.contains(IMDB_PAGES, ok));
+
+async function registerImdbReader() {
+  if (!(await canReadImdbPages())) return;
+  if ((await api.scripting.getRegisteredContentScripts({ ids: ["imdb-chart"] })).length) return;
+  await api.scripting.registerContentScripts([
+    { id: "imdb-chart", js: ["imdb.js"], matches: ["https://www.imdb.com/*/ratings*"], runAt: "document_idle" },
+  ]);
+}
+const setUpImdbReader = () => registerImdbReader().catch(() => {});
+api.permissions.onAdded.addListener(setUpImdbReader);
+api.runtime.onInstalled.addListener(setUpImdbReader);
+api.runtime.onStartup.addListener(setUpImdbReader);
+
 const handlers = {
+  canReadImdbPages,
+
+
   // IMDb / TMDB / Letterboxd id -> the film's id on every site, through Wikidata.
   async resolve({ imdb, tmdb, slug }) {
     const by = [];
