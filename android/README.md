@@ -4,6 +4,8 @@ The Letterboxd Android app cannot load browser extensions, so this folder holds 
 
 After patching, the ratings section of every film page shows a box with **Show rating** (green button) → **Are you sure?** → **Yes, show me**, like the browser extension. If the film is already marked as watched, or you log it while on the page, the rating appears on its own.
 
+Once the rating is visible, a FilmAffinity block appears below it (average, votes and 1–10 chart). The film is looked up on Wikidata and then read from filmaffinity.com in an off-screen WebView; nothing is requested while the rating is hidden. Tap the block to open the film on FilmAffinity.
+
 Tested with Letterboxd 3.6.13 (Android 12+). Other versions may need changes; the script stops with a clear message if the code it hooks has changed.
 
 ## What you need
@@ -32,6 +34,7 @@ Then sign in again in the app.
 - Google Play will not update the patched app. When a new version comes out, install it from Play, pull it again and repeat. Keep your `.jks` key: using the same key lets you reinstall over the patched app without losing your session.
 - Signing in with Google may not work in the patched app; Letterboxd username and password does.
 - How it works: `patch.py` decodes only the code (`apktool d -r`, resources untouched), adds the classes in `smali/` and one call at the end of `RatingsHistogramFragment.updateFragment$app`, rebuilds with `--api-level 34`, and swaps only the two changed `.dex` files into the original `base.apk`.
+- The FilmAffinity block is written in Java (`src/`). After editing it, run `build-smali.sh` to regenerate its files in `smali/`.
 
 ---
 
@@ -40,6 +43,8 @@ Then sign in again in the app.
 La app de Android no admite extensiones, así que aquí hay un **parche que aplicas a tu propia copia de la app**. No se incluye ningún APK ni código de Letterboxd.
 
 Tras parchearla, la sección de puntuaciones de cada película muestra un recuadro con **Mostrar puntuación** (botón verde) → **¿Seguro?** → **Sí, enséñamela**. Si la película ya está marcada como vista, o la registras en la ficha, la nota aparece sola.
+
+Con la nota ya visible, debajo sale un bloque de FilmAffinity (media, votos y gráfica del 1 al 10). Mientras la nota está oculta no se consulta nada. Si lo tocas, se abre la ficha en FilmAffinity.
 
 Los pasos son los mismos de arriba: saca las piezas con `adb`, ejecuta `patch.py`, desinstala la oficial e instala las piezas parcheadas con `adb install-multiple`. Google Play no actualizará la app parcheada; guarda tu clave `.jks` para poder actualizarla sin desinstalar.
 

@@ -24,6 +24,7 @@
 
     :reveal
     invoke-static {p1}, Lcom/scarlata/blind/Blind;->show(Lcom/letterboxd/letterboxd/databinding/FragmentFilmRatingsBinding;)V
+    invoke-static {p0, v0}, Lcom/scarlata/blind/FilmAffinity;->attach(Ljava/lang/Object;Landroid/widget/LinearLayout;)V
     return-void
 
     :hide

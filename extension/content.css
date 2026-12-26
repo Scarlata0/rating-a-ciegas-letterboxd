@@ -147,7 +147,7 @@ html.lbxr-fa-off .lbxr-fa {
 
 .lbxr-fa-star {
   color: #5fa8e0;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   letter-spacing: 0;
 }
@@ -157,7 +157,7 @@ html.lbxr-fa-off .lbxr-fa {
   flex: 1;
   align-items: flex-end;
   gap: 1px;
-  height: 54px;
+  height: 44px;
 }
 
 .lbxr-fa-bar {
@@ -180,7 +180,7 @@ html.lbxr-fa-off .lbxr-fa {
 
 .lbxr-fa-avg {
   color: #89a;
-  font-size: 27px;
+  font-size: 22px;
   font-weight: 300;
   line-height: 1;
 }
