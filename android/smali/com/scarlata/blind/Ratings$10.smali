@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 578
+    .line 631
     iput-object p1, p0, Lcom/scarlata/blind/Ratings$10;->val$c:Landroid/content/Context;
 
     iput-object p2, p0, Lcom/scarlata/blind/Ratings$10;->val$url:Ljava/lang/String;
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 581
+    .line 634
     :try_start_0
     iget-object p1, p0, Lcom/scarlata/blind/Ratings$10;->val$c:Landroid/content/Context;
 

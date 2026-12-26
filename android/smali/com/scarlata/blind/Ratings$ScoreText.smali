@@ -26,10 +26,10 @@
 .method constructor <init>(Landroid/content/Context;Lorg/json/JSONObject;)V
     .locals 10
 
-    .line 736
+    .line 837
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 737
+    .line 838
     const-string v0, "value"
 
     invoke-virtual {p2, v0}, Lorg/json/JSONObject;->optDouble(Ljava/lang/String;)D
@@ -42,7 +42,7 @@
 
     move-result-wide v2
 
-    .line 738
+    .line 839
     invoke-static {}, Lcom/scarlata/blind/Ratings;->access$1100()Ljava/util/Locale;
 
     move-result-object v4
@@ -53,7 +53,7 @@
 
     const/4 v5, 0x2
 
-    .line 739
+    .line 840
     invoke-virtual {v4, v5}, Ljava/text/NumberFormat;->setMaximumFractionDigits(I)V
 
     const-wide/high16 v6, 0x4024000000000000L    # 10.0
@@ -73,11 +73,11 @@
     :cond_0
     move v6, v8
 
-    .line 740
+    .line 841
     :goto_0
     invoke-virtual {v4, v6}, Ljava/text/NumberFormat;->setMinimumFractionDigits(I)V
 
-    .line 741
+    .line 842
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
@@ -114,10 +114,10 @@
 
     iput-object p2, p0, Lcom/scarlata/blind/Ratings$ScoreText;->own:Ljava/lang/String;
 
-    .line 742
+    .line 843
     invoke-virtual {v4, v7}, Ljava/text/NumberFormat;->setMinimumFractionDigits(I)V
 
-    .line 743
+    .line 844
     new-instance p2, Landroid/text/SpannableString;
 
     new-instance v6, Ljava/lang/StringBuilder;
@@ -148,7 +148,7 @@
 
     iput-object p2, p0, Lcom/scarlata/blind/Ratings$ScoreText;->of5:Landroid/text/SpannableString;
 
-    .line 744
+    .line 845
     new-instance v0, Landroid/text/style/RelativeSizeSpan;
 
     const v1, 0x3f19999a    # 0.6f
@@ -169,7 +169,7 @@
 
     const/high16 p2, 0x41900000    # 18.0f
 
-    .line 745
+    .line 846
     const-string v0, "graphik_app_extra_light"
 
     const v1, -0x665545
@@ -180,10 +180,10 @@
 
     iput-object p1, p0, Lcom/scarlata/blind/Ratings$ScoreText;->view:Landroid/widget/TextView;
 
-    .line 746
+    .line 847
     invoke-virtual {p1, v7}, Landroid/widget/TextView;->setMaxLines(I)V
 
-    .line 747
+    .line 848
     invoke-virtual {p0, v8}, Lcom/scarlata/blind/Ratings$ScoreText;->show(Z)V
 
     return-void
@@ -194,7 +194,7 @@
 .method show(Z)V
     .locals 2
 
-    .line 751
+    .line 852
     iget-object v0, p0, Lcom/scarlata/blind/Ratings$ScoreText;->view:Landroid/widget/TextView;
 
     if-eqz p1, :cond_0
@@ -209,7 +209,7 @@
     :goto_0
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 752
+    .line 853
     iget-object p0, p0, Lcom/scarlata/blind/Ratings$ScoreText;->view:Landroid/widget/TextView;
 
     if-eqz p1, :cond_1

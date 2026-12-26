@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 762
+    .line 863
     iput-object p1, p0, Lcom/scarlata/blind/Ratings$12;->val$back:Ljava/lang/Runnable;
 
     iput-object p2, p0, Lcom/scarlata/blind/Ratings$12;->val$scores:Ljava/util/List;
@@ -47,7 +47,7 @@
 .method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
     .locals 3
 
-    .line 764
+    .line 865
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
     move-result p1
@@ -56,7 +56,7 @@
 
     if-nez p1, :cond_0
 
-    .line 765
+    .line 866
     invoke-static {}, Lcom/scarlata/blind/Ratings;->access$1000()Landroid/os/Handler;
 
     move-result-object p1
@@ -65,7 +65,7 @@
 
     invoke-virtual {p1, p2}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 766
+    .line 867
     iget-object p0, p0, Lcom/scarlata/blind/Ratings$12;->val$scores:Ljava/util/List;
 
     invoke-interface {p0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -89,7 +89,7 @@
 
     goto :goto_0
 
-    .line 767
+    .line 868
     :cond_0
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
@@ -97,7 +97,7 @@
 
     if-ne p1, v0, :cond_1
 
-    .line 768
+    .line 869
     invoke-static {}, Lcom/scarlata/blind/Ratings;->access$1000()Landroid/os/Handler;
 
     move-result-object p1
@@ -110,7 +110,7 @@
 
     goto :goto_1
 
-    .line 769
+    .line 870
     :cond_1
     invoke-virtual {p2}, Landroid/view/MotionEvent;->getActionMasked()I
 
@@ -120,7 +120,7 @@
 
     if-ne p1, p2, :cond_2
 
-    .line 770
+    .line 871
     iget-object p0, p0, Lcom/scarlata/blind/Ratings$12;->val$back:Ljava/lang/Runnable;
 
     invoke-interface {p0}, Ljava/lang/Runnable;->run()V
