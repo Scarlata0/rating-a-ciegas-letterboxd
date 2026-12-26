@@ -1,5 +1,7 @@
 Pone notas de otras webs debajo de la de Letterboxd, cuando ya está desbloqueada: FilmAffinity (media, votos y gráfica) y, si las activas en **⚙ Notas de otras webs**, IMDb (también con gráfica), Rotten Tomatoes y Metacritic. Al presionar un bloque, la nota pasa a ser sobre 5.
 
+La 1.2.0 se probó en un móvil real; **los cambios de la 1.2.1 aún no**, solo en un simulador.
+
 **Cambios en la 1.2.1**
 - FilmAffinity ya carga en el móvil: antes se abría su web móvil, que es distinta, y no se podía leer.
 - Las notas, las estrellas y las gráficas tienen la letra, el tamaño y la alineación de las de Letterboxd.
