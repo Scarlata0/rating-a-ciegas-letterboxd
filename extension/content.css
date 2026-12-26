@@ -184,3 +184,30 @@ html.lbxr-fa-off .lbxr-fa {
   font-weight: 300;
   line-height: 1;
 }
+
+/* Las dos escalas ocupan la misma celda para que nada se mueva al cambiar */
+.lbxr-fa-avg {
+  display: grid;
+  justify-items: center;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.lbxr-fa-of10,
+.lbxr-fa-of5 {
+  grid-area: 1 / 1;
+}
+
+.lbxr-fa-of5 small {
+  font-size: 14px;
+}
+
+.lbxr-fa-of5,
+.lbxr-fa-body:hover .lbxr-fa-of10 {
+  visibility: hidden;
+}
+
+.lbxr-fa-body:hover .lbxr-fa-of5 {
+  visibility: visible;
+  color: #def;
+}

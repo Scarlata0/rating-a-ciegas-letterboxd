@@ -4,7 +4,7 @@ The Letterboxd Android app cannot load browser extensions, so this folder holds 
 
 After patching, the ratings section of every film page shows a box with **Show rating** (green button) → **Are you sure?** → **Yes, show me**, like the browser extension. If the film is already marked as watched, or you log it while on the page, the rating appears on its own.
 
-Once the rating is visible, a FilmAffinity block appears below it (average, votes and 1–10 chart). The film is looked up on Wikidata and then read from filmaffinity.com in an off-screen WebView; nothing is requested while the rating is hidden. Tap the block to open the film on FilmAffinity.
+Once the rating is visible, a FilmAffinity block appears below it (average, votes and 1–10 chart). The film is looked up on Wikidata and then read from filmaffinity.com in an off-screen WebView; nothing is requested while the rating is hidden. Press the chart to see the score out of 5; tap the FilmAffinity badge to open the film there.
 
 Tested with Letterboxd 3.6.13 (Android 12+). Other versions may need changes; the script stops with a clear message if the code it hooks has changed.
 
@@ -44,7 +44,7 @@ La app de Android no admite extensiones, así que aquí hay un **parche que apli
 
 Tras parchearla, la sección de puntuaciones de cada película muestra un recuadro con **Mostrar puntuación** (botón verde) → **¿Seguro?** → **Sí, enséñamela**. Si la película ya está marcada como vista, o la registras en la ficha, la nota aparece sola.
 
-Con la nota ya visible, debajo sale un bloque de FilmAffinity (media, votos y gráfica del 1 al 10). Mientras la nota está oculta no se consulta nada. Si lo tocas, se abre la ficha en FilmAffinity.
+Con la nota ya visible, debajo sale un bloque de FilmAffinity (media, votos y gráfica del 1 al 10). Mientras la nota está oculta no se consulta nada. Al presionar la gráfica, la nota pasa a ser sobre 5; al tocar la etiqueta FilmAffinity se abre su ficha.
 
 Los pasos son los mismos de arriba: saca las piezas con `adb`, ejecuta `patch.py`, desinstala la oficial e instala las piezas parcheadas con `adb install-multiple`. Google Play no actualizará la app parcheada; guarda tu clave `.jks` para poder actualizarla sin desinstalar.
 

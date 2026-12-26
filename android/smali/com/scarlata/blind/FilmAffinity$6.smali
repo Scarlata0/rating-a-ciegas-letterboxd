@@ -30,7 +30,7 @@
 .method constructor <init>([ZLjava/lang/String;Ljava/lang/Runnable;Landroid/webkit/WebView;Lcom/scarlata/blind/FilmAffinity$Result;)V
     .locals 0
 
-    .line 254
+    .line 257
     iput-object p1, p0, Lcom/scarlata/blind/FilmAffinity$6;->val$done:[Z
 
     iput-object p2, p0, Lcom/scarlata/blind/FilmAffinity$6;->val$js:Ljava/lang/String;
@@ -51,7 +51,7 @@
 .method public onPageFinished(Landroid/webkit/WebView;Ljava/lang/String;)V
     .locals 2
 
-    .line 262
+    .line 265
     iget-object v0, p0, Lcom/scarlata/blind/FilmAffinity$6;->val$done:[Z
 
     const/4 v1, 0x0
@@ -62,7 +62,7 @@
 
     return-void
 
-    .line 263
+    .line 266
     :cond_0
     iget-object v0, p0, Lcom/scarlata/blind/FilmAffinity$6;->val$js:Ljava/lang/String;
 
@@ -78,7 +78,7 @@
 .method public shouldInterceptRequest(Landroid/webkit/WebView;Landroid/webkit/WebResourceRequest;)Landroid/webkit/WebResourceResponse;
     .locals 1
 
-    .line 256
+    .line 259
     invoke-interface {p2}, Landroid/webkit/WebResourceRequest;->getUrl()Landroid/net/Uri;
 
     move-result-object p0
@@ -89,7 +89,7 @@
 
     if-eqz p0, :cond_1
 
-    .line 257
+    .line 260
     const-string p1, "filmaffinity.com"
 
     invoke-virtual {p0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -111,7 +111,7 @@
 
     goto :goto_0
 
-    .line 258
+    .line 261
     :cond_1
     new-instance p0, Landroid/webkit/WebResourceResponse;
 

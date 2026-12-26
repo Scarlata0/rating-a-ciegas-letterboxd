@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 137
+    .line 140
     iput-object p1, p0, Lcom/scarlata/blind/FilmAffinity$2;->val$film:Lcom/scarlata/blind/FilmAffinity$Film;
 
     iput-object p2, p0, Lcom/scarlata/blind/FilmAffinity$2;->val$box:Landroid/widget/LinearLayout;
@@ -51,7 +51,7 @@
 .method public run()V
     .locals 3
 
-    .line 140
+    .line 143
     :try_start_0
     iget-object v0, p0, Lcom/scarlata/blind/FilmAffinity$2;->val$film:Lcom/scarlata/blind/FilmAffinity$Film;
 
@@ -66,7 +66,7 @@
     :catch_0
     const/4 v0, 0x0
 
-    .line 142
+    .line 145
     :goto_0
     invoke-static {}, Lcom/scarlata/blind/FilmAffinity;->access$400()Landroid/os/Handler;
 

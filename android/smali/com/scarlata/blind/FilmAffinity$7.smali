@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 298
+    .line 301
     iput-object p1, p0, Lcom/scarlata/blind/FilmAffinity$7;->val$c:Landroid/content/Context;
 
     iput-object p2, p0, Lcom/scarlata/blind/FilmAffinity$7;->val$url:Ljava/lang/String;
@@ -47,7 +47,7 @@
 .method public onClick(Landroid/view/View;)V
     .locals 2
 
-    .line 301
+    .line 304
     :try_start_0
     iget-object p1, p0, Lcom/scarlata/blind/FilmAffinity$7;->val$c:Landroid/content/Context;
 

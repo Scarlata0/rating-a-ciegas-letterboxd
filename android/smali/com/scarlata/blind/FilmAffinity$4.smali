@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 212
+    .line 215
     iput-object p1, p0, Lcom/scarlata/blind/FilmAffinity$4;->val$film:Lcom/scarlata/blind/FilmAffinity$Film;
 
     iput-object p2, p0, Lcom/scarlata/blind/FilmAffinity$4;->val$box:Landroid/widget/LinearLayout;
@@ -53,13 +53,13 @@
 
     const/4 p1, 0x0
 
-    .line 215
+    .line 218
     :try_start_0
     new-instance v0, Lorg/json/JSONObject;
 
     invoke-direct {v0, p2}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
-    .line 216
+    .line 219
     const-string p2, "found"
 
     invoke-virtual {v0, p2}, Lorg/json/JSONObject;->optBoolean(Ljava/lang/String;)Z
@@ -68,14 +68,14 @@
 
     if-eqz p2, :cond_1
 
-    .line 217
+    .line 220
     const-string p2, "ids"
 
     invoke-virtual {v0, p2}, Lorg/json/JSONObject;->getJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 
     move-result-object p2
 
-    .line 218
+    .line 221
     invoke-virtual {p2}, Lorg/json/JSONArray;->length()I
 
     move-result v0
@@ -84,7 +84,7 @@
 
     if-ne v0, v1, :cond_0
 
-    .line 219
+    .line 222
     iget-object v0, p0, Lcom/scarlata/blind/FilmAffinity$4;->val$film:Lcom/scarlata/blind/FilmAffinity$Film;
 
     iget-object v1, p0, Lcom/scarlata/blind/FilmAffinity$4;->val$box:Landroid/widget/LinearLayout;
@@ -101,20 +101,20 @@
 
     return-void
 
-    .line 222
+    .line 225
     :cond_0
     new-instance p2, Lorg/json/JSONObject;
 
     invoke-direct {p2}, Lorg/json/JSONObject;-><init>()V
 
-    .line 223
+    .line 226
     iget-object v0, p0, Lcom/scarlata/blind/FilmAffinity$4;->val$cache:Landroid/content/SharedPreferences;
 
     iget-object v1, p0, Lcom/scarlata/blind/FilmAffinity$4;->val$film:Lcom/scarlata/blind/FilmAffinity$Film;
 
     invoke-static {v0, v1, p2}, Lcom/scarlata/blind/FilmAffinity;->access$500(Landroid/content/SharedPreferences;Lcom/scarlata/blind/FilmAffinity$Film;Lorg/json/JSONObject;)V
 
-    .line 224
+    .line 227
     iget-object v0, p0, Lcom/scarlata/blind/FilmAffinity$4;->val$film:Lcom/scarlata/blind/FilmAffinity$Film;
 
     iget-object v1, p0, Lcom/scarlata/blind/FilmAffinity$4;->val$box:Landroid/widget/LinearLayout;
@@ -123,7 +123,7 @@
 
     goto :goto_0
 
-    .line 216
+    .line 219
     :cond_1
     new-instance p2, Ljava/lang/Exception;
 
@@ -135,7 +135,7 @@
     :try_end_0
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 226
+    .line 229
     :catch_0
     iget-object p2, p0, Lcom/scarlata/blind/FilmAffinity$4;->val$film:Lcom/scarlata/blind/FilmAffinity$Film;
 

@@ -186,10 +186,13 @@
         body.append(el("span", "lbxr-fa-star", "★"), bars);
       }
       const score = el("div", "lbxr-fa-score");
-      score.append(
-        el("span", "lbxr-fa-avg", s.avg.toLocaleString(lang, { minimumFractionDigits: 1 })),
-        el("span", "lbxr-fa-star", "★★★★★")
-      );
+      // Out of 10 as on FilmAffinity; hovering (or tapping) the block turns it into Letterboxd's scale.
+      const number = (n) => n.toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+      const avg = el("div", "lbxr-fa-avg");
+      const outOf5 = el("span", "lbxr-fa-of5", number(s.avg / 2));
+      outOf5.append(el("small", "", "/5"));
+      avg.append(el("span", "lbxr-fa-of10", number(s.avg)), outOf5);
+      score.append(avg, el("span", "lbxr-fa-star", "★★★★★"));
       body.append(score);
       box.append(body);
     }

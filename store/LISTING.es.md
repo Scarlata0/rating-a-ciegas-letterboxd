@@ -28,7 +28,7 @@ Cómo funciona
 • En la ficha de cada película, la nota media y la gráfica de puntuaciones quedan ocultas tras un aviso.
 • Cuando registras la película o la marcas como vista, la nota aparece sola, al momento.
 • ¿La quieres ver antes? Pulsa «Mostrar puntuación» y confirma, igual que un aviso de spoiler.
-• Con la nota ya desbloqueada, verás también la de FilmAffinity, con sus votos y su gráfica del 1 al 10.
+• Con la nota ya desbloqueada, verás también la de FilmAffinity, con sus votos y su gráfica del 1 al 10. Pasa el ratón por encima para verla sobre 5.
 
 Opciones
 • Mostrar u ocultar el bloque de FilmAffinity.
@@ -49,7 +49,7 @@ How it works
 • On every film page, the average rating and the ratings chart are hidden behind a notice.
 • Once you log the film or mark it as watched, the rating shows up on its own, instantly.
 • Want to see it earlier? Click "Show rating" and confirm, just like a spoiler warning.
-• Once the rating unlocks, you also get the FilmAffinity one, with its vote count and 1–10 chart.
+• Once the rating unlocks, you also get the FilmAffinity one, with its vote count and 1–10 chart. Hover it to see it out of 5.
 
 Options
 • Show or hide the FilmAffinity block.

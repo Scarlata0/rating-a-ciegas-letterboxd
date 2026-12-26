@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 96
+    .line 99
     iput-object p1, p0, Lcom/scarlata/blind/FilmAffinity$1;->val$fragment:Ljava/lang/Object;
 
     iput-object p2, p0, Lcom/scarlata/blind/FilmAffinity$1;->val$box:Landroid/widget/LinearLayout;
@@ -51,7 +51,7 @@
 .method public run()V
     .locals 2
 
-    .line 97
+    .line 100
     iget-object v0, p0, Lcom/scarlata/blind/FilmAffinity$1;->val$fragment:Ljava/lang/Object;
 
     iget-object v1, p0, Lcom/scarlata/blind/FilmAffinity$1;->val$box:Landroid/widget/LinearLayout;

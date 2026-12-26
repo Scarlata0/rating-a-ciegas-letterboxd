@@ -37,10 +37,10 @@
         }
     .end annotation
 
-    .line 106
+    .line 109
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 103
+    .line 106
     const-string v0, ""
 
     iput-object v0, p0, Lcom/scarlata/blind/FilmAffinity$Film;->key:Ljava/lang/String;
@@ -53,7 +53,7 @@
 
     iput-object v0, p0, Lcom/scarlata/blind/FilmAffinity$Film;->original:Ljava/lang/String;
 
-    .line 107
+    .line 110
     const-string v0, "getId"
 
     invoke-static {p1, v0}, Lcom/scarlata/blind/FilmAffinity;->access$100(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -66,7 +66,7 @@
 
     iput-object v0, p0, Lcom/scarlata/blind/FilmAffinity$Film;->key:Ljava/lang/String;
 
-    .line 108
+    .line 111
     const-string v0, "getName"
 
     invoke-static {p1, v0}, Lcom/scarlata/blind/FilmAffinity;->access$100(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -79,7 +79,7 @@
 
     iput-object v0, p0, Lcom/scarlata/blind/FilmAffinity$Film;->title:Ljava/lang/String;
 
-    .line 109
+    .line 112
     const-string v0, "getOriginalName"
 
     invoke-static {p1, v0}, Lcom/scarlata/blind/FilmAffinity;->access$100(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -88,14 +88,14 @@
 
     if-eqz v0, :cond_0
 
-    .line 110
+    .line 113
     invoke-virtual {v0}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
     move-result-object v0
 
     iput-object v0, p0, Lcom/scarlata/blind/FilmAffinity$Film;->original:Ljava/lang/String;
 
-    .line 111
+    .line 114
     :cond_0
     const-string v0, "getReleaseYear"
 
@@ -105,7 +105,7 @@
 
     if-eqz v0, :cond_1
 
-    .line 112
+    .line 115
     check-cast v0, Ljava/lang/Number;
 
     invoke-virtual {v0}, Ljava/lang/Number;->intValue()I
@@ -114,7 +114,7 @@
 
     iput v0, p0, Lcom/scarlata/blind/FilmAffinity$Film;->year:I
 
-    .line 113
+    .line 116
     :cond_1
     const-string v0, "getLinks"
 
@@ -122,12 +122,12 @@
 
     move-result-object p1
 
-    .line 114
+    .line 117
     instance-of v0, p1, Ljava/util/List;
 
     if-eqz v0, :cond_4
 
-    .line 115
+    .line 118
     check-cast p1, Ljava/util/List;
 
     invoke-interface {p1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
@@ -146,7 +146,7 @@
 
     move-result-object v0
 
-    .line 116
+    .line 119
     const-string v1, "getUrl"
 
     invoke-static {v0, v1}, Lcom/scarlata/blind/FilmAffinity;->access$100(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
@@ -157,7 +157,7 @@
 
     move-result-object v0
 
-    .line 117
+    .line 120
     const-string v1, "imdb\\.com/title/(tt\\d+)"
 
     invoke-static {v1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
@@ -168,7 +168,7 @@
 
     move-result-object v1
 
-    .line 118
+    .line 121
     invoke-virtual {v1}, Ljava/util/regex/Matcher;->find()Z
 
     move-result v2
@@ -183,7 +183,7 @@
 
     iput-object v1, p0, Lcom/scarlata/blind/FilmAffinity$Film;->imdb:Ljava/lang/String;
 
-    .line 119
+    .line 122
     :cond_3
     const-string v1, "themoviedb\\.org/movie/(\\d+)"
 
@@ -195,7 +195,7 @@
 
     move-result-object v0
 
-    .line 120
+    .line 123
     invoke-virtual {v0}, Ljava/util/regex/Matcher;->find()Z
 
     move-result v1

@@ -9,7 +9,10 @@ import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.SpannableString;
+import android.text.style.RelativeSizeSpan;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -295,14 +298,14 @@ public final class FilmAffinity {
         final Context c = box.getContext();
         box.removeAllViews();
         final String url = data != null && data.has("id") ? FA + "film" + data.optString("id") + ".html" : searchUrl(film);
-        box.setOnClickListener(new View.OnClickListener() {
+        View.OnClickListener open = new View.OnClickListener() {
             @Override public void onClick(View v) {
                 try {
                     c.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
                 } catch (Exception ignored) {
                 }
             }
-        });
+        };
 
         LinearLayout header = row(c);
         header.setGravity(Gravity.CENTER_VERTICAL);
@@ -326,6 +329,10 @@ public final class FilmAffinity {
         ll.setMargins(0, dp(c, 5), 0, dp(c, 10));
         box.addView(line, ll);
 
+        // With a rating, only the header opens FilmAffinity: pressing the chart switches the scale.
+        header.setOnClickListener(open);
+        box.setOnClickListener(rated ? null : open);
+        box.setClickable(!rated);
         if (!rated) {
             box.addView(text(c, note != null ? note : "Sin nota en FilmAffinity.", 0xff99aabb, 13));
             return;
@@ -360,12 +367,51 @@ public final class FilmAffinity {
         LinearLayout score = new LinearLayout(c);
         score.setOrientation(LinearLayout.VERTICAL);
         score.setGravity(Gravity.CENTER_HORIZONTAL);
-        TextView avg = text(c, String.format(new Locale("es"), "%.1f", data.optDouble("avg")), 0xff99aabb, 28);
+        final TextView avg = text(c, "", 0xff99aabb, 28);
+        avg.setGravity(Gravity.CENTER_HORIZONTAL);
+        avg.setMaxLines(1);
         avg.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
         score.addView(avg);
         score.addView(text(c, "★★★★★", 0xff5fa8e0, 11));
         body.addView(score);
         box.addView(body);
+        pressForStars(body, avg, data.optDouble("avg"));
+    }
+
+    /** Shows the score out of 10; while the chart is pressed, and a moment after, out of 5 as "3,5/5". */
+    @SuppressLint("ClickableViewAccessibility")
+    private static void pressForStars(View body, final TextView avg, double score) {
+        NumberFormat f = NumberFormat.getNumberInstance(new Locale("es"));
+        f.setMinimumFractionDigits(1);
+        f.setMaximumFractionDigits(2);
+        final String of10 = f.format(score);
+        final SpannableString of5 = new SpannableString(f.format(score / 2) + "/5");
+        of5.setSpan(new RelativeSizeSpan(0.6f), of5.length() - 2, of5.length(), 0);
+        // Wide enough for both, so the chart doesn't move.
+        avg.setText(of5);
+        avg.measure(0, 0);
+        avg.setMinWidth(avg.getMeasuredWidth());
+        avg.setText(of10);
+        final Runnable back = new Runnable() {
+            @Override public void run() {
+                avg.setText(of10);
+                avg.setTextColor(0xff99aabb);
+            }
+        };
+        body.setOnTouchListener(new View.OnTouchListener() {
+            @Override public boolean onTouch(View v, MotionEvent e) {
+                if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                    MAIN.removeCallbacks(back);
+                    avg.setText(of5);
+                    avg.setTextColor(0xffddeeff);
+                } else if (e.getActionMasked() == MotionEvent.ACTION_UP) {
+                    MAIN.postDelayed(back, 1200);
+                } else if (e.getActionMasked() == MotionEvent.ACTION_CANCEL) {
+                    back.run();
+                }
+                return true;
+            }
+        });
     }
 
     private static LinearLayout row(Context c) {

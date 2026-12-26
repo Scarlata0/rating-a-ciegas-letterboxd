@@ -52,7 +52,7 @@
         }
     .end annotation
 
-    .line 263
+    .line 266
     iput-object p1, p0, Lcom/scarlata/blind/FilmAffinity$6$1;->this$0:Lcom/scarlata/blind/FilmAffinity$6;
 
     iput-object p2, p0, Lcom/scarlata/blind/FilmAffinity$6$1;->val$finished:Ljava/lang/String;
@@ -75,7 +75,7 @@
         }
     .end annotation
 
-    .line 263
+    .line 266
     check-cast p1, Ljava/lang/String;
 
     invoke-virtual {p0, p1}, Lcom/scarlata/blind/FilmAffinity$6$1;->onReceiveValue(Ljava/lang/String;)V
@@ -86,7 +86,7 @@
 .method public onReceiveValue(Ljava/lang/String;)V
     .locals 3
 
-    .line 265
+    .line 268
     iget-object v0, p0, Lcom/scarlata/blind/FilmAffinity$6$1;->this$0:Lcom/scarlata/blind/FilmAffinity$6;
 
     iget-object v0, v0, Lcom/scarlata/blind/FilmAffinity$6;->val$done:[Z
@@ -99,7 +99,7 @@
 
     return-void
 
-    .line 266
+    .line 269
     :cond_0
     iget-object v0, p0, Lcom/scarlata/blind/FilmAffinity$6$1;->this$0:Lcom/scarlata/blind/FilmAffinity$6;
 
@@ -109,7 +109,7 @@
 
     aput-boolean v2, v0, v1
 
-    .line 267
+    .line 270
     invoke-static {}, Lcom/scarlata/blind/FilmAffinity;->access$400()Landroid/os/Handler;
 
     move-result-object v0
@@ -120,14 +120,14 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->removeCallbacks(Ljava/lang/Runnable;)V
 
-    .line 268
+    .line 271
     iget-object v0, p0, Lcom/scarlata/blind/FilmAffinity$6$1;->this$0:Lcom/scarlata/blind/FilmAffinity$6;
 
     iget-object v0, v0, Lcom/scarlata/blind/FilmAffinity$6;->val$web:Landroid/webkit/WebView;
 
     invoke-virtual {v0}, Landroid/webkit/WebView;->destroy()V
 
-    .line 269
+    .line 272
     iget-object v0, p0, Lcom/scarlata/blind/FilmAffinity$6$1;->this$0:Lcom/scarlata/blind/FilmAffinity$6;
 
     iget-object v0, v0, Lcom/scarlata/blind/FilmAffinity$6;->val$result:Lcom/scarlata/blind/FilmAffinity$Result;
