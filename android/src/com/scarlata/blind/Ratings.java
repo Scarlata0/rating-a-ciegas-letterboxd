@@ -7,12 +7,14 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.SpannableString;
 import android.text.style.RelativeSizeSpan;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
@@ -20,6 +22,7 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -66,6 +69,10 @@ public final class Ratings {
     private static final long DAY = 86400000L;
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static final Locale ES = new Locale("es");
+    private static final String REGULAR = "graphik_app_regular";
+    private static final String SEMIBOLD = "graphik_app_semibold";
+    private static final String EXTRA_LIGHT = "graphik_app_extra_light";
+    private static final int STAR = 11; // Side of Letterboxd's star icons, in sp.
 
     /*
      * Each reader runs in the site's page and returns
@@ -228,15 +235,12 @@ public final class Ratings {
             all.addView(box, lp);
             start(film, source, box);
         }
-        TextView options = text(c, "⚙ Notas de otras webs", 0xff667788, 12);
+        TextView options = text(c, "⚙ Notas de otras webs", 0xff667788, 12, REGULAR);
         options.setPadding(0, dp(c, 14), 0, dp(c, 8));
         options.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { choose(all, film); }
         });
         all.addView(options);
-        if (chosen.contains("imdb")) {
-            all.addView(text(c, "Information courtesy of IMDb (https://www.imdb.com). Used with permission.", 0xff556677, 10));
-        }
     }
 
     private static void choose(final LinearLayout all, final Film film) {
@@ -497,6 +501,9 @@ public final class Ratings {
         final String site = Uri.parse(url).getHost().replaceFirst("^www\\.", "");
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setBlockNetworkImage(true);
+        // The readers know the desktop pages: ask for them the way Chrome's "Desktop site" does.
+        // Without this FilmAffinity redirects to m.filmaffinity.com, whose pages are different.
+        web.getSettings().setUserAgentString(desktop(web.getSettings().getUserAgentString()));
         web.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest q) {
                 String host = q.getUrl().getHost();
@@ -518,6 +525,10 @@ public final class Ratings {
             }
         });
         web.loadUrl(url);
+    }
+
+    static String desktop(String userAgent) {
+        return userAgent.replace(" Mobile ", " ");
     }
 
     private static SharedPreferences cache(Context c) {
@@ -575,15 +586,14 @@ public final class Ratings {
 
         LinearLayout header = row(c);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        TextView name = text(c, source.name, source.badgeText, 11);
-        name.setTypeface(Typeface.DEFAULT_BOLD);
+        TextView name = text(c, source.name, source.badgeText, 11, SEMIBOLD);
         name.setBackground(rounded(source.badge, dp(c, 3)));
         name.setPadding(dp(c, 6), dp(c, 2), dp(c, 6), dp(c, 2));
         header.addView(name);
         header.addView(new View(c), new LinearLayout.LayoutParams(0, 1, 1f));
         JSONArray scores = note != null || data == null ? null : data.optJSONArray("scores");
         if (scores != null && data.optInt("votes") > 0) {
-            header.addView(text(c, NumberFormat.getIntegerInstance(ES).format(data.optInt("votes")) + " votos", 0xff667788, 11));
+            header.addView(text(c, NumberFormat.getIntegerInstance(ES).format(data.optInt("votes")) + " votos", 0xff667788, 12, REGULAR));
         }
         box.addView(header);
         View line = new View(c);
@@ -597,7 +607,7 @@ public final class Ratings {
         box.setOnClickListener(scores != null ? null : open);
         box.setClickable(scores == null);
         if (scores == null) {
-            box.addView(text(c, note != null ? note : "Sin nota en " + source.name + ".", 0xff99aabb, 13));
+            box.addView(text(c, note != null ? note : "Sin nota en " + source.name + ".", 0xff99aabb, 14, REGULAR));
             return;
         }
 
@@ -605,39 +615,88 @@ public final class Ratings {
         LinearLayout body;
         if (scores.optJSONObject(0).has("label")) {
             body = column(c);
+            // As wide as the longest label, so the bars of every site start at the same point.
+            TextView longest = text(c, "Popcornmeter", 0, 14, REGULAR);
+            int labels = (int) longest.getPaint().measureText("Popcornmeter") + dp(c, 12);
             for (int i = 0; i < scores.length(); i++) {
                 JSONObject s = scores.optJSONObject(i);
                 LinearLayout r = row(c);
                 r.setGravity(Gravity.CENTER_VERTICAL);
                 r.setPadding(0, 0, 0, dp(c, 6));
-                r.addView(text(c, s.optString("label"), 0xff99aabb, 13), new LinearLayout.LayoutParams(dp(c, 96), -2));
+                r.addView(text(c, s.optString("label"), 0xff99aabb, 14, REGULAR), new LinearLayout.LayoutParams(labels, -2));
                 r.addView(track(c, s), new LinearLayout.LayoutParams(0, dp(c, 8), 1f));
-                ScoreText t = new ScoreText(c, s, 20);
+                ScoreText t = new ScoreText(c, s);
                 t.view.setGravity(Gravity.END);
-                t.view.setPadding(dp(c, 10), 0, 0, 0);
-                r.addView(t.view, new LinearLayout.LayoutParams(dp(c, 84), -2));
+                LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(5 * sp(c, STAR), -2);
+                tl.setMarginStart(dp(c, 8));
+                r.addView(t.view, tl);
                 shown.add(t);
                 body.addView(r);
             }
         } else {
             body = row(c);
             body.setGravity(Gravity.BOTTOM);
-            body.addView(text(c, "★", source.star, 11));
+            // Same measures as Letterboxd's own row, so both charts line up (layout/fragment_film_ratings.xml).
+            Drawable star = letterboxdStar(box);
+            body.addView(stars(c, star, source.star, 1));
             JSONArray bars = data.optJSONArray("bars");
-            LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(0, dp(c, bars != null ? 56 : 8), 1f);
-            cl.setMargins(dp(c, 5), 0, dp(c, 5), bars != null ? 0 : dp(c, 2));
-            body.addView(bars != null ? chart(c, bars, dp(c, 56)) : track(c, scores.optJSONObject(0)), cl);
             LinearLayout score = column(c);
-            score.setGravity(Gravity.CENTER_HORIZONTAL);
-            ScoreText t = new ScoreText(c, scores.optJSONObject(0), 28);
+            ScoreText t = new ScoreText(c, scores.optJSONObject(0));
             t.view.setGravity(Gravity.CENTER_HORIZONTAL);
-            score.addView(t.view);
-            score.addView(text(c, "★★★★★", source.star, 11));
-            body.addView(score);
+            t.view.setIncludeFontPadding(true);
+            t.view.setLineHeight(sp(c, 24));
+            t.view.setPadding(0, dp(c, 4), 0, dp(c, 4));
+            score.addView(t.view, new LinearLayout.LayoutParams(-1, -2));
+            LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(-2, -2);
+            sl.setMargins(0, dp(c, 4), 0, 0);
+            score.addView(stars(c, star, source.star, 5), sl);
+            score.measure(0, 0);
+            int height = score.getMeasuredHeight();
+            LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(0, bars != null ? height : dp(c, 8), 1f);
+            cl.setMargins(dp(c, 8), 0, dp(c, 8), bars != null ? 0 : dp(c, 2));
+            body.addView(bars != null ? chart(c, bars, height) : track(c, scores.optJSONObject(0)), cl);
+            body.addView(score, new LinearLayout.LayoutParams(5 * sp(c, STAR), -2));
             shown.add(t);
         }
         box.addView(body);
         pressForStars(body, shown);
+        if (source.key.equals("imdb") && !data.has("bars")) {
+            // The wording IMDb asks for with its public ratings file, which is where a score without chart comes from.
+            TextView notice = text(c, "Information courtesy of IMDb (https://www.imdb.com). Used with permission.", 0xff556677, 10, REGULAR);
+            notice.setPadding(0, dp(c, 8), 0, 0);
+            box.addView(notice);
+        }
+    }
+
+    /** The star icon Letterboxd draws at the start of its own chart, or null. */
+    private static Drawable letterboxdStar(View box) {
+        try {
+            Context c = box.getContext();
+            View icon = box.getRootView().findViewById(c.getResources().getIdentifier("oneStarRating", "id", c.getPackageName()));
+            return ((ImageView) icon).getDrawable();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static LinearLayout stars(Context c, Drawable star, int color, int count) {
+        LinearLayout stars = row(c);
+        int size = sp(c, STAR);
+        for (int i = 0; i < count; i++) {
+            View v;
+            if (star != null && star.getConstantState() != null) {
+                ImageView icon = new ImageView(c);
+                icon.setImageDrawable(star.getConstantState().newDrawable(c.getResources()).mutate());
+                icon.setColorFilter(color); // Letterboxd tints it green the same way, and the copy keeps that.
+                v = icon;
+            } else {
+                TextView t = text(c, "★", color, 9, REGULAR);
+                t.setGravity(Gravity.CENTER);
+                v = t;
+            }
+            stars.addView(v, new LinearLayout.LayoutParams(size, size));
+        }
+        return stars;
     }
 
     private static LinearLayout chart(Context c, JSONArray bars, int height) {
@@ -645,15 +704,12 @@ public final class Ratings {
         chart.setGravity(Gravity.BOTTOM);
         double max = 1;
         for (int i = 0; i < bars.length(); i++) max = Math.max(max, bars.optDouble(i, 0));
-        float r = dp(c, 2);
         for (int i = 0; i < bars.length(); i++) {
             View bar = new View(c);
-            GradientDrawable d = rounded(0xff445566, 0);
-            d.setCornerRadii(new float[]{r, r, r, r, 0, 0, 0, 0});
-            bar.setBackground(d);
+            bar.setBackgroundColor(0xff445566);
             LinearLayout.LayoutParams bl = new LinearLayout.LayoutParams(
-                    0, Math.max(dp(c, 1), (int) (height * bars.optDouble(i, 0) / max)), 1f);
-            bl.setMarginEnd(dp(c, 1));
+                    0, Math.max(1, (int) (height * bars.optDouble(i, 0) / max)), 1f);
+            if (i > 0) bl.setMarginStart(dp(c, 1));
             chart.addView(bar, bl);
         }
         return chart;
@@ -677,7 +733,7 @@ public final class Ratings {
         private final String own;
         private final SpannableString of5;
 
-        ScoreText(Context c, JSONObject score, float sp) {
+        ScoreText(Context c, JSONObject score) {
             double value = score.optDouble("value"), max = score.optDouble("max");
             NumberFormat f = NumberFormat.getNumberInstance(ES);
             f.setMaximumFractionDigits(2);
@@ -686,14 +742,8 @@ public final class Ratings {
             f.setMinimumFractionDigits(1);
             of5 = new SpannableString(f.format(value / max * 5) + "/5");
             of5.setSpan(new RelativeSizeSpan(0.6f), of5.length() - 2, of5.length(), 0);
-            view = text(c, "", 0xff99aabb, sp);
+            view = text(c, "", 0xff99aabb, 18, EXTRA_LIGHT);
             view.setMaxLines(1);
-            view.setTypeface(Typeface.create("sans-serif-light", Typeface.NORMAL));
-            // Wide enough for both, so nothing moves. TextView needs layout params to change after measuring.
-            view.setLayoutParams(new LinearLayout.LayoutParams(-2, -2));
-            view.setText(of5);
-            view.measure(0, 0);
-            view.setMinWidth(view.getMeasuredWidth());
             show(false);
         }
 
@@ -743,13 +793,28 @@ public final class Ratings {
         return l;
     }
 
-    private static TextView text(Context c, String s, int color, float sp) {
+    private static TextView text(Context c, String s, int color, float sp, String font) {
         TextView t = new TextView(c);
         t.setText(s);
         t.setTextColor(color);
         t.setTextSize(sp);
+        t.setTypeface(font(c, font));
         t.setIncludeFontPadding(false);
         return t;
+    }
+
+    /** One of Letterboxd's own fonts, or the closest system one. */
+    private static Typeface font(Context c, String name) {
+        try {
+            return c.getResources().getFont(c.getResources().getIdentifier(name, "font", c.getPackageName()));
+        } catch (Exception e) {
+            if (name.equals(SEMIBOLD)) return Typeface.DEFAULT_BOLD;
+            return Typeface.create(name.equals(EXTRA_LIGHT) ? "sans-serif-light" : "sans-serif", Typeface.NORMAL);
+        }
+    }
+
+    private static int sp(Context c, float v) {
+        return (int) (TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, v, c.getResources().getDisplayMetrics()) + 0.5f);
     }
 
     private static int dp(Context c, float v) {

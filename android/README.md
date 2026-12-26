@@ -58,4 +58,4 @@ Build: open `android/patcher` in Android Studio, or run `./gradlew assembleRelea
 
 `android/patcher/` es una app que hace lo mismo en el móvil: lee la Letterboxd instalada desde Play, la parchea, la firma con una clave guardada en el Keystore del móvil, pide desinstalar la oficial, instala la parcheada y al final ofrece borrarse a sí misma. Android pide confirmación en cada instalación y desinstalación. Si la Letterboxd instalada ya está parcheada, solo cambia nuestro código por el actual, y si la clave es la misma la actualiza sin desinstalar ni cerrar tu sesión.
 
-IMDb ratings: Information courtesy of IMDb (https://www.imdb.com). Used with permission.
+IMDb ratings are read from its API, whose terms only allow limited private and non-commercial use; this project has no agreement with IMDb. When the API does not answer, the score comes from its [non-commercial datasets](https://developer.imdb.com/non-commercial-datasets/), shown with the notice they ask for: Information courtesy of IMDb (https://www.imdb.com). Used with permission.
