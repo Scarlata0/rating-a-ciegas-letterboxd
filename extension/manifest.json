@@ -21,7 +21,6 @@
   "background": {
     "service_worker": "background.js",
     "scripts": [
-      "filmaffinity.js",
       "background.js"
     ]
   },

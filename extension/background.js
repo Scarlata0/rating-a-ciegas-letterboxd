@@ -1,11 +1,9 @@
 // Fetches FilmAffinity data for the content script, which can't make cross-origin requests itself.
-// It only accepts the four fixed requests below, and never contacts a host other than Wikidata and FilmAffinity.
+// It only accepts the three fixed requests below, and never contacts a host other than Wikidata and FilmAffinity.
 "use strict";
 
 const api = typeof browser !== "undefined" ? browser : chrome;
 const FA = "https://www.filmaffinity.com";
-// Chrome runs this file as a service worker; Firefox loads filmaffinity.js first (see manifest).
-if (typeof LbxrFA === "undefined") importScripts("filmaffinity.js");
 
 async function get(url, accept) {
   const res = await fetch(url, {
@@ -44,18 +42,6 @@ const handlers = {
     const url = `${FA}/${region(lang)}/search.php?stype=title&stext=${encodeURIComponent(String(title).slice(0, 200))}`;
     const res = await get(url, "text/html");
     return { url: res.url, html: await res.text() };
-  },
-
-  // FilmAffinity only publishes the vote distribution as a picture, so the bars are measured here.
-  async chart({ url }) {
-    const u = new URL(url);
-    if (u.protocol !== "https:" || !/(^|\.)filmaffinity\.com$/.test(u.hostname)) throw new Error("bad host");
-    const bitmap = await createImageBitmap(await (await get(u.href, "image/*")).blob());
-    const { width, height } = bitmap;
-    if (width > 2000 || height > 2000) throw new Error("bad size");
-    const ctx = new OffscreenCanvas(width, height).getContext("2d");
-    ctx.drawImage(bitmap, 0, 0);
-    return LbxrFA.readChart(ctx.getImageData(0, 0, width, height));
   },
 };
 

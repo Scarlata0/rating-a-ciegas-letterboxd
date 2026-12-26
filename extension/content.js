@@ -111,10 +111,8 @@
     }
     if (!ids.length) return { status: "none" };
     const page = await ask({ fa: "film", id: ids[0] });
-    const data = LbxrFA.parseFilm(parseHtml(page.html), page.url);
-    if (!data.avg) return { status: "none", id: ids[0] };
-    const histogram = data.chartUrl ? await ask({ fa: "chart", url: data.chartUrl }).catch(() => null) : null;
-    return { status: "ok", id: ids[0], avg: data.avg, votes: data.votes, histogram };
+    const data = LbxrFA.parseFilm(parseHtml(page.html), page.html);
+    return { status: data.avg ? "ok" : "none", id: ids[0], ...data };
   }
 
   function ensureFilmAffinity() {
