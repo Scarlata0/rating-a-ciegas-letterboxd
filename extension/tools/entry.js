@@ -141,7 +141,7 @@
   }
 
   function pencil() {
-    const slug = location.pathname.match(/^\/film\/([\w-]+)\/?$/)?.[1], { tmdbId, tmdbType } = document.body?.dataset || {};
+    const slug = location.pathname.match(/^\/film\/([\w-]+)\/?$/)?.[1], link = document.querySelector('a[href*="themoviedb.org/"]')?.href.match(/\/(movie|tv)\/(\d+)/), { tmdbId = link?.[2], tmdbType } = document.body?.dataset || {};
     const column = document.getElementById("js-poster-col");
     if (!slug || !tmdbId || !column || column.querySelector(".lbxu-pencil")) return;
     const place = column.querySelector(".poster-list") || column;
@@ -152,7 +152,7 @@
       onclick: (e) => {
         e.preventDefault();
         e.stopPropagation();
-        picker(slug, tmdbType === "tv" ? "tv" : "movie", tmdbId);
+        picker(slug, link?.[1] || (tmdbType === "tv" ? "tv" : "movie"), link?.[2] || tmdbId);
       },
     }, "✎"));
   }

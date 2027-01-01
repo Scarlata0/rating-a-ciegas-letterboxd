@@ -100,7 +100,7 @@ var U = globalThis.LbxU || (globalThis.LbxU = {});
     return f;
   };
   U.url = (f) => `https://letterboxd.com/film/${f.slug}/`;
-  U.by = (f) => f.directors.map((d) => d.name).join(", ");
+  U.by = (f) => f.directors.slice(0, 3).map((d) => d.name).join(", ") + (f.directors.length > 3 ? " y más" : "");
 
   // The posters of a page, in order.
   U.grid = (doc) => {
@@ -149,6 +149,21 @@ var U = globalThis.LbxU || (globalThis.LbxU = {});
     return COUNTRY.get(name) || "";
   }
 
+  // The page lists the original language first; its hidden data mixes it with every other one that's heard.
+  const LANGUAGE = new Map();
+  function languageCode(doc, all) {
+    if (!LANGUAGE.size) {
+      const names = new Intl.DisplayNames(["en"], { type: "language", fallback: "none" });
+      for (let a = 97; a < 123; a++) for (let b = 97; b < 123; b++) {
+        const code = String.fromCharCode(a, b), said = names.of(code);
+        if (said && !LANGUAGE.has(said)) LANGUAGE.set(said, code);
+      }
+      for (const [n, c] of [["Mandarin", "zh"], ["Cantonese", "yue"], ["Persian (Farsi)", "fa"], ["Greek (modern)", "el"], ["Norwegian Bokmål", "no"], ["Hebrew (modern)", "he"], ["No spoken language", "zxx"]]) LANGUAGE.set(n, c);
+    }
+    const name = doc.querySelector('a[href*="/films/language/"]')?.textContent.trim();
+    return LANGUAGE.get(name) || (all.length === 1 ? all[0] : "");
+  }
+
   const last = (href) => href.replace(/\/$/, "").split("/").pop();
   const ROLES = { writer: "writers", story: "writers", composer: "composers", cinematography: "camera", "original-writer": "authors" };
 
@@ -176,11 +191,11 @@ var U = globalThis.LbxU || (globalThis.LbxU = {});
       directors: [].concat(data.director || []).map((x) => ({ slug: last(x.sameAs || ""), name: x.name })),
       rating: Number(data.aggregateRating?.ratingValue) || 0,
       image: /film-poster|\/upload\//.test(data.image || "") ? data.image : "",
-      language: [].concat(data.inLanguage || [])[0] || "",
+      language: languageCode(doc, [].concat(data.inLanguage || [])),
       countries: [].concat(data.countryOfOrigin || []).map((x) => countryCode(x.name)).filter(Boolean),
       original: doc.querySelector(".originalname")?.textContent.trim() || "",
       tmdb: doc.body.dataset.tmdbId || "",
-      tv: doc.body.dataset.tmdbType === "tv",
+      tv: doc.body.dataset.tmdbType === "tv" || !!doc.querySelector('a[href*="themoviedb.org/tv/"]'),
       imdb: doc.querySelector('a[href*="imdb.com/title/tt"]')?.href.match(/tt\d+/)?.[0] || "",
       saga: [...doc.querySelectorAll('a[href*="/films/in/"]')].map((a) => a.getAttribute("href").match(/\/films\/in\/([^/]+)/)?.[1])[0] || "",
       actors: [...doc.querySelectorAll('.cast-list a[href^="/actor/"]')].slice(0, 7).map(person),
@@ -253,7 +268,7 @@ var U = globalThis.LbxU || (globalThis.LbxU = {});
   function members(doc) {
     const all = new Map();
     for (const a of doc.querySelectorAll("#content a[href], .results a[href], .person-table a[href], body > a[href], a.name[href]")) {
-      const user = a.getAttribute("href").match(/^\/([A-Za-z0-9_]{2,15})\/$/)?.[1], name = a.textContent.trim();
+      const user = a.getAttribute("href").match(/^\/([A-Za-z0-9_]{2,15})\/$/)?.[1], name = [...a.childNodes].filter((n) => !n.classList?.contains("badge")).map((n) => n.textContent).join("").trim();
       if (user && name && (a.matches(".name") || a.closest("h3, h2, .title-3, .person-summary")) && !all.has(user)) all.set(user, { user, name });
     }
     return [...all.values()];
