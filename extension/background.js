@@ -77,7 +77,55 @@ async function imdbFromApi(id) {
   return { avg, votes, counts: counts.some(Boolean) ? counts : null };
 }
 
+// Rows of a Wikidata query, as plain objects.
+async function wikidata(query) {
+  const res = await get(WIKIDATA, "application/sparql-results+json", 20000, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: "query=" + encodeURIComponent(query),
+  });
+  return (await res.json()).results.bindings.map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, v.value])));
+}
+
+const TOOLS = ["lib", "atlas", "choose", "facts", "routes", "tools"].map((f) => `tools/${f}.js`);
+
 const handlers = {
+
+  // The tools weigh more than the rest together, so a page only gets them when they're opened.
+  async load(msg, tab) {
+    await api.scripting.executeScript({ target: { tabId: tab.id }, files: TOOLS });
+  },
+
+  // The films of the map, as text: Chrome's messages can't carry bytes.
+  async atlas() {
+    const bytes = new Uint8Array(await (await fetch(api.runtime.getURL("tools/atlas.bin"))).arrayBuffer());
+    let text = "";
+    for (let i = 0; i < bytes.length; i += 32768) text += String.fromCharCode(...bytes.subarray(i, i + 32768));
+    return btoa(text);
+  },
+
+  // Prizes, subjects and what the films are based on.
+  async facts({ ids }) {
+    const values = ids.filter((i) => /^tt\d+$/.test(i)).slice(0, 120).map((i) => `"${i}"`).join(" ");
+    if (!values) return [];
+    // In the order it's written: left to itself, Wikidata chooses one that can take a minute.
+    return wikidata(`SELECT DISTINCT ?i ?k ?l ?w WHERE { hint:Query hint:optimizer "None" . VALUES ?i { ${values} } ?f wdt:P345 ?i .
+      { VALUES (?p ?k) { (wdt:P166 "won") (wdt:P1411 "up") (wdt:P921 "about") (wdt:P144 "from") } ?f ?p ?v . }
+      UNION { ?s pq:P1686 ?f ; ps:P166 ?v . ?h p:P166 ?s ; wdt:P31 wd:Q5 ; rdfs:label ?w . FILTER(LANG(?w) IN ("es", "mul")) BIND("won" AS ?k) }
+      ?v rdfs:label ?l . FILTER(LANG(?l) = "es") }`);
+  },
+
+  // Original language of films, by their name in Letterboxd's addresses.
+  async languages({ slugs }) {
+    const values = slugs.filter((s) => /^[a-z0-9-]+$/.test(s)).slice(0, 400).map((s) => `"${s}"`).join(" ");
+    return values ? wikidata(`SELECT DISTINCT ?s ?c WHERE { VALUES ?s { ${values} } ?f wdt:P6127 ?s ; wdt:P364 ?l . ?l wdt:P218 ?c . }`) : [];
+  },
+
+  // The page of TMDB with a film's posters, when choosing one.
+  async tmdb({ type, id, language }) {
+    if (!/^(movie|tv)$/.test(type) || !/^\d+$/.test(id) || !/^[A-Za-z-]{2,7}$/.test(language)) throw new Error("bad id");
+    return (await get(`https://www.themoviedb.org/${type}/${id}/images/posters?image_language=${language}`, "text/html", 20000)).text();
+  },
 
   // IMDb / TMDB / Letterboxd id -> the film's id on every site, through Wikidata.
   async resolve({ imdb, tmdb, slug }) {
@@ -139,7 +187,7 @@ const handlers = {
 
 api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (sender.id !== api.runtime.id || !msg || !Object.hasOwn(handlers, msg.ask)) return false;
-  handlers[msg.ask](msg).then(
+  handlers[msg.ask](msg, sender.tab).then(
     (data) => sendResponse({ ok: true, data }),
     (err) => sendResponse({ ok: false, error: String((err && err.message) || err) })
   );

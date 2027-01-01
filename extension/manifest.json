@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_extName__",
   "short_name": "__MSG_extShortName__",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "__MSG_extDescription__",
   "default_locale": "en",
   "icons": {
@@ -12,11 +12,15 @@
     "128": "icons/icon128.png"
   },
   "permissions": [
-    "storage"
+    "storage",
+    "unlimitedStorage",
+    "scripting"
   ],
   "host_permissions": [
+    "https://letterboxd.com/*",
     "https://*.filmaffinity.com/*",
-    "https://query.wikidata.org/*"
+    "https://query.wikidata.org/*",
+    "https://www.themoviedb.org/*"
   ],
   "optional_host_permissions": [
     "https://api.graphql.imdb.com/*",
@@ -43,6 +47,15 @@
         "sources.js",
         "content.js",
         "nuvio.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://letterboxd.com/*"
+      ],
+      "js": [
+        "tools/entry.js"
       ],
       "run_at": "document_start"
     }

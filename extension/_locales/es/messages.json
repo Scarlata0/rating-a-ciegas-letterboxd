@@ -61,7 +61,7 @@
     }
   },
   "disclaimer": {
-    "message": "Extensión no oficial, sin relación con Letterboxd ni con las webs de las que muestra notas."
+    "message": "Extensión no oficial, sin relación con Letterboxd ni con las webs de las que muestra notas. Los pósters vienen de TMDB, que no avala esta extensión."
   },
   "extVotes": {
     "message": "$N$ votos",
@@ -126,5 +126,77 @@
   },
   "nuvioTitle": {
     "message": "Abrir esta película en la app Nuvio"
+  },
+  "close": {
+    "message": "Cerrar"
+  },
+  "optExtras": {
+    "message": "Más para Letterboxd"
+  },
+  "optPosters": {
+    "message": "Elegir los pósters"
+  },
+  "optPostersHelp": {
+    "message": "Con el lápiz ✎ del póster. Solo los cambia en este navegador."
+  },
+  "optTools": {
+    "message": "Utilidades"
+  },
+  "optToolsHelp": {
+    "message": "¿Qué vemos?, mapa de películas y rutas de directores, en el menú de Letterboxd."
+  },
+  "openTools": {
+    "message": "Abrir las utilidades"
+  },
+  "grantExtras": {
+    "message": "Activar en todo Letterboxd"
+  },
+  "posterChange": {
+    "message": "Cambiar el póster en este navegador"
+  },
+  "posterTitle": {
+    "message": "Elige un póster"
+  },
+  "posterLooking": {
+    "message": "Buscando en TMDB…"
+  },
+  "posterMore": {
+    "message": "Buscando más pósters…"
+  },
+  "posterNone": {
+    "message": "TMDB no tiene pósters de esta película."
+  },
+  "posterError": {
+    "message": "No se ha podido leer TMDB. Prueba otra vez en un rato."
+  },
+  "posterPermission": {
+    "message": "Falta el permiso para leer TMDB. Pulsa el icono de la extensión y luego «Activar en todo Letterboxd»."
+  },
+  "posterOriginal": {
+    "message": "Volver al original"
+  },
+  "posterNumber": {
+    "message": "Póster $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "posterCount": {
+    "message": "$N$ pósters de TMDB. Solo cambia en este navegador.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "posterLanguages": {
+    "message": "Más idiomas (quedan $N$)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }
