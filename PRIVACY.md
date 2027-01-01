@@ -1,23 +1,27 @@
 # Política de privacidad / Privacy policy — Rating a ciegas para Letterboxd (Blind Rating for Letterboxd)
 
-_Última actualización / Last updated: 26 de diciembre de 2026_
+_Última actualización / Last updated: 1 de enero de 2027_
 
 ## Español
-El autor de esta extensión no recibe, recoge ni vende ningún dato. La única información que sale de tu navegador es la consulta de notas en otras webs que se explica abajo.
+El autor de esta extensión no recibe, recoge ni vende ningún dato. La única información que sale de tu navegador son las consultas a otras webs que se explican abajo.
 
-- Funciona dentro de las páginas de películas de letterboxd.com (`https://letterboxd.com/film/*`), donde pregunta a la propia Letterboxd, con tu sesión, si ya has visto la película.
+- Funciona dentro de letterboxd.com. En las páginas de películas pregunta a la propia Letterboxd, con tu sesión, si ya has visto la película. Solo lee: no cambia nada en tu cuenta.
 - Guarda en tu propio navegador (almacenamiento local de la extensión) tus ajustes, la lista de películas que ha detectado como vistas y, si lo activas, las que has desvelado a mano. También guarda las últimas notas de otras webs consultadas y, si activas IMDb, su archivo público de notas. Estos datos no salen de tu dispositivo y se borran al desinstalar la extensión.
 - **Notas de otras webs** (por defecto solo FilmAffinity; se eligen en el icono de la extensión): cuando se desbloquea la nota de una película, la extensión pide a query.wikidata.org su ficha en esas webs (con el identificador de IMDb, TMDB o Letterboxd de la película) y a cada web elegida (filmaffinity.com, rottentomatoes.com, metacritic.com) la página de la película, para leer su nota; si FilmAffinity no la tiene enlazada, busca por título. Esas webs reciben la película consultada y, como en cualquier visita, tu dirección IP. No se envían cookies, tu usuario ni ningún otro dato. Si no hay ninguna web elegida, no se consulta nada.
 - **IMDb**: si la activas, la extensión pide a api.graphql.imdb.com la nota, los votos y la gráfica de cada película desbloqueada. IMDb recibe la película consultada, el nombre de la extensión y tu dirección IP, sin cookies. Si no responde, la extensión descarga como mucho una vez por semana su archivo público con todas las notas (datasets.imdbws.com) y busca la película en tu navegador.
+- **Utilidades** («¿Qué vemos?», el mapa de películas y las rutas de directores; se pueden desactivar): cuando las abres, leen en la propia Letterboxd, con tu sesión, las páginas que hacen falta: tu lista de películas vistas con tus notas y «me gusta», la watchlist que elijas, a quién sigues, fichas, directores, búsquedas y pósters. Tus películas vistas, las fichas leídas, tus filtros y tus rutas se guardan solo en tu navegador. Para explicar las rutas y conocer el idioma de las películas, la extensión pregunta a query.wikidata.org por esas películas; Wikidata recibe sus identificadores y tu dirección IP, sin cookies, tu usuario ni tus notas.
+- **Pósters** (se puede desactivar): al pulsar el lápiz de un póster, la extensión pide a www.themoviedb.org la página de pósters de esa película, y las imágenes se cargan de image.tmdb.org. También se cargan de ahí los pósters que hayas elegido. TMDB recibe la película y tu dirección IP. Tu elección se guarda solo en tu navegador.
 - No usa analíticas, cookies propias, servidores del autor ni código remoto.
-- No tiene relación con Letterboxd Limited, Wikidata ni ninguna de las webs citadas.
+- No tiene relación con Letterboxd Limited, Wikidata, TMDB ni ninguna de las webs citadas.
 
 ## English
-The author of this extension does not receive, collect or sell any data. The only information that leaves your browser is the lookup of other sites' ratings described below.
+The author of this extension does not receive, collect or sell any data. The only information that leaves your browser is in the requests to other sites described below.
 
-- It runs on film pages of letterboxd.com (`https://letterboxd.com/film/*`), where it asks Letterboxd itself, with your session, whether you have watched the film.
+- It runs on letterboxd.com. On film pages it asks Letterboxd itself, with your session, whether you have watched the film. It only reads: it changes nothing in your account.
 - It stores in your own browser (the extension's local storage) your settings, the list of films it detected as watched and, if you enable it, the films you revealed manually. It also stores the latest ratings it looked up on other sites and, if you turn IMDb on, its public ratings file. This data never leaves your device and is removed when you uninstall the extension.
 - **Ratings from other sites** (only FilmAffinity by default; chosen from the extension's icon): when a film's rating unlocks, the extension asks query.wikidata.org for the film's page on those sites (using its IMDb, TMDB or Letterboxd identifier) and each chosen site (filmaffinity.com, rottentomatoes.com, metacritic.com) for the film's page, to read its rating; if FilmAffinity isn't linked, it searches by title. Those sites receive the film looked up and, as in any visit, your IP address. No cookies, username or any other data are sent. With no site chosen, nothing is requested.
 - **IMDb**: if you turn it on, the extension asks api.graphql.imdb.com for the rating, votes and chart of each unlocked film. IMDb receives the film looked up, the extension's name and your IP address, without cookies. If it doesn't answer, the extension downloads IMDb's public file with every rating (datasets.imdbws.com) at most once a week and looks the film up in your browser.
+- **Tools** (what to watch, the map of films and director routes; they can be turned off): when you open them, they read from Letterboxd itself, with your session, the pages they need: your watched films with your ratings and likes, the watchlist you choose, who you follow, film and director pages, searches and posters. Your watched films, the film pages read, your filters and your routes are stored only in your browser. To explain the routes and know the films' language, the extension asks query.wikidata.org about those films; Wikidata receives their identifiers and your IP address, without cookies, your username or your ratings.
+- **Posters** (can be turned off): when you click the pencil on a poster, the extension asks www.themoviedb.org for that film's page of posters, and the pictures load from image.tmdb.org. The posters you have chosen load from there too. TMDB receives the film and your IP address. Your choice is stored only in your browser.
 - It uses no analytics, no cookies of its own, no servers run by the author and no remote code.
-- It is not affiliated with Letterboxd Limited, Wikidata or any of the sites named here.
+- It is not affiliated with Letterboxd Limited, Wikidata, TMDB or any of the sites named here.

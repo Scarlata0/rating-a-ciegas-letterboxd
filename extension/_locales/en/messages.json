@@ -61,7 +61,7 @@
     }
   },
   "disclaimer": {
-    "message": "Unofficial extension, not affiliated with Letterboxd or the sites whose ratings it shows."
+    "message": "Unofficial extension, not affiliated with Letterboxd or the sites whose ratings it shows. Posters come from TMDB, which doesn't endorse this extension."
   },
   "extVotes": {
     "message": "$N$ votes",
@@ -126,5 +126,77 @@
   },
   "nuvioTitle": {
     "message": "Open this film in the Nuvio app"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "optExtras": {
+    "message": "More for Letterboxd"
+  },
+  "optPosters": {
+    "message": "Choose your own posters"
+  },
+  "optPostersHelp": {
+    "message": "With the ✎ pencil on the poster. Only changes them in this browser."
+  },
+  "optTools": {
+    "message": "Tools (in Spanish only)"
+  },
+  "optToolsHelp": {
+    "message": "What to watch, a map of films and director routes, in Letterboxd's menu."
+  },
+  "openTools": {
+    "message": "Open the tools"
+  },
+  "grantExtras": {
+    "message": "Turn on across Letterboxd"
+  },
+  "posterChange": {
+    "message": "Change the poster in this browser"
+  },
+  "posterTitle": {
+    "message": "Choose a poster"
+  },
+  "posterLooking": {
+    "message": "Looking on TMDB…"
+  },
+  "posterMore": {
+    "message": "Looking for more posters…"
+  },
+  "posterNone": {
+    "message": "TMDB has no posters for this film."
+  },
+  "posterError": {
+    "message": "TMDB couldn't be read. Try again in a while."
+  },
+  "posterPermission": {
+    "message": "Access to TMDB is missing. Click the extension's icon, then \"Turn on across Letterboxd\"."
+  },
+  "posterOriginal": {
+    "message": "Back to the original"
+  },
+  "posterNumber": {
+    "message": "Poster $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "posterCount": {
+    "message": "$N$ posters from TMDB. Only changes in this browser.",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
+  },
+  "posterLanguages": {
+    "message": "More languages ($N$ left)",
+    "placeholders": {
+      "n": {
+        "content": "$1"
+      }
+    }
   }
 }
